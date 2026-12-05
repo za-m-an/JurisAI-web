@@ -4,36 +4,36 @@ import Link from "next/link";
 export default function LandingPage() {
   return (
     <div className="space-y-16 pb-12">
-      {/* Midnight & Champagne Gold Hero Section */}
-      <section className="editorial-grid-bg rounded-2xl border border-white/[0.08] bg-[#161524] px-8 py-14 sm:px-14 sm:py-20 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      {/* Obsidian-Ink & Champagne Gold Hero Section */}
+      <section className="editorial-grid-bg rounded-2xl border border-white/[0.08] bg-[#121422] px-5 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-lg border border-white/[0.08] bg-[#1A1829] text-xs text-[#B4B0C2]">
+            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#181A2B] text-xs text-[#A9AEC2]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D6A86E]" />
               Bangladesh · United States · European Union
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[4rem] font-serif font-light text-[#F2EFE9] leading-[1.04] tracking-[-0.035em]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[4rem] font-serif font-normal text-[#F2EFE9] leading-[1.06] tracking-[-0.025em]">
               Authoritative legal counsel for every contract you sign.
             </h1>
 
-            <p className="text-lg sm:text-xl text-[#B4B0C2] max-w-xl leading-[1.55] font-normal">
+            <p className="text-base sm:text-lg lg:text-xl text-[#A9AEC2] max-w-xl leading-[1.55] font-normal">
               Juris AI examines commercial agreements against statutory codes,
               identifies unenforceable clauses, prepares institutional legal
               memoranda, and connects you with top-rated advocates in your region.
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-5">
+            <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-5">
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] text-[#12111D] text-sm font-semibold editorial-transition"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] text-[#0D0E18] text-sm font-semibold editorial-transition"
               >
                 <span>Get Started</span>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </Link>
-              <span className="text-xs text-[#8A859C]">
+              <span className="text-xs text-[#858BA3]">
                 Statutory &amp; precedent grounded
               </span>
             </div>

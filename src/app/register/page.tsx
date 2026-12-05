@@ -91,22 +91,22 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-[75vh] flex items-center justify-center py-8">
-      <div className="w-full max-w-lg vellum-card rounded p-8 sm:p-10 space-y-6">
-        <div className="space-y-2 border-b border-[#2E2B44] pb-5">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-[#D6A86E]">
-            New Account Registration
+    <div className="min-h-[75vh] flex items-center justify-center py-6 sm:py-8">
+      <div className="w-full max-w-lg glass-vellum rounded-xl p-6 sm:p-10 space-y-6">
+        <div className="space-y-2 border-b border-white/[0.08] pb-5">
+          <span className="text-xs font-medium text-[#D6A86E]">
+            New account registration
           </span>
-          <h1 className="text-3xl font-serif font-light text-[#F2EFE9]">
+          <h1 className="text-3xl font-serif font-normal text-[#F2EFE9]">
             Create your workspace
           </h1>
-          <p className="text-sm text-[#B4B0C2]">
+          <p className="text-sm text-[#A9AEC2]">
             Configure your primary jurisdiction and begin reviewing legal agreements.
           </p>
         </div>
 
         {error && (
-          <div className="p-3.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#F5A3A8] text-xs font-medium">
+          <div className="p-3.5 rounded-lg bg-[#3B181C]/90 border border-[#6E2830] text-[#F5A3A8] text-xs font-medium">
             {error}
           </div>
         )}

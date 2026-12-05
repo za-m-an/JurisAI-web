@@ -49,8 +49,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-[72vh] flex items-center justify-center py-8">
-      <div className="w-full max-w-md glass-vellum rounded-xl p-8 sm:p-10 space-y-6">
+    <div className="min-h-[72vh] flex items-center justify-center py-6 sm:py-8">
+      <div className="w-full max-w-md glass-vellum rounded-xl p-6 sm:p-10 space-y-6">
         <div className="space-y-2 border-b border-white/[0.08] pb-5">
           <span className="text-xs font-medium text-[#D6A86E]">
             Client Portal
@@ -105,17 +105,17 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] disabled:opacity-60 text-[#12111D] text-sm font-semibold editorial-transition"
+            className="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] disabled:opacity-60 text-[#0D0E18] text-sm font-semibold editorial-transition"
           >
             {submitting ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
-        <div className="pt-4 border-t border-[#2E2B44] text-center space-y-3">
-          <p className="text-xs text-[#B4B0C2]">First time visiting Juris AI?</p>
+        <div className="pt-4 border-t border-white/[0.08] text-center space-y-3">
+          <p className="text-xs text-[#A9AEC2]">First time visiting Juris AI?</p>
           <Link
             href="/register"
-            className="block w-full py-2.5 px-4 rounded-lg border border-[#2E2B44] bg-[#131220] hover:bg-[#1A1829] hover:border-[#D6A86E]/40 text-xs font-medium text-[#F2EFE9] editorial-transition"
+            className="flex items-center justify-center min-h-[44px] w-full py-2.5 px-4 rounded-lg border border-white/[0.08] bg-[#131220] hover:bg-[#1A1829] hover:border-[#D6A86E]/40 text-xs font-medium text-[#F2EFE9] editorial-transition"
           >
             If New User, Go To Registration
           </Link>

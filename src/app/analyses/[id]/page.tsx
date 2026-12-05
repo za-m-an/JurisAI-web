@@ -221,11 +221,11 @@ export default function AnalysisReportPage() {
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
           <button
             type="button"
             onClick={handlePrintLetterheadPdf}
-            className="px-4 py-2 rounded-lg border border-white/[0.08] bg-[#1A1829]/90 hover:bg-[#222036] text-xs font-medium text-[#F2EFE9] editorial-transition flex items-center gap-1.5"
+            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-lg border border-white/[0.08] bg-[#141625]/90 hover:bg-[#1B1E32] text-xs font-medium text-[#F2EFE9] editorial-transition flex items-center gap-1.5"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -236,7 +236,7 @@ export default function AnalysisReportPage() {
           <button
             type="button"
             onClick={handleExpandInCopilot}
-            className="px-5 py-2 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] text-[#12111D] font-semibold text-xs editorial-transition flex items-center gap-1.5"
+            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] text-[#0D0E18] font-semibold text-xs editorial-transition flex items-center gap-1.5"
           >
             <span>Expand</span>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -247,7 +247,7 @@ export default function AnalysisReportPage() {
       </div>
 
       {/* Formal Institutional Letterhead Document Container */}
-      <article className="print-container vellum-card rounded-xl bg-[#1A1829] p-8 sm:p-12 space-y-8">
+      <article className="print-container vellum-card rounded-xl bg-[#141625] p-5 sm:p-8 lg:p-12 space-y-8 overflow-x-hidden">
         {/* Institutional Letterhead Header (Visible on Screen & Print with Color) */}
         <header
           className="print-letterhead-banner border-b-2 pb-6 space-y-3"

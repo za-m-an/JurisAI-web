@@ -145,16 +145,16 @@ export default function HomeWorkspacePage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/analyze"
-              className="px-4 py-2.5 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] text-[#12111D] text-xs font-semibold editorial-transition"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] text-[#0D0E18] text-xs font-semibold editorial-transition"
             >
               Analyze New Document
             </Link>
             <Link
               href="/settings/subscription"
-              className="px-4 py-2.5 rounded-lg border border-white/[0.08] bg-[#131220]/80 hover:bg-[#1A1829] text-xs font-medium text-[#F2EFE9] editorial-transition"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg border border-white/[0.08] bg-[#131220]/80 hover:bg-[#1A1829] text-xs font-medium text-[#F2EFE9] editorial-transition"
             >
               Manage Tier
             </Link>
@@ -316,7 +316,7 @@ export default function HomeWorkspacePage() {
                   <p className="text-sm font-semibold text-[#F2EFE9]">
                     Active Matter: {ongoingCase.docName}
                   </p>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#FEF2F2] text-[#F5A3A8] border border-[#FECACA]">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-[#3B181C] text-[#F5A3A8] border border-[#6E2830]">
                     {ongoingCase.risksCount} Risk Vectors Detected
                   </span>
                 </div>

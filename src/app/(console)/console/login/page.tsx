@@ -183,7 +183,7 @@ export default function ConsoleLoginPage() {
       </div>
 
       {error && (
-        <div className="p-3.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#F5A3A8] text-xs font-medium">
+        <div className="p-3.5 rounded-lg bg-[#3B181C]/90 border border-[#6E2830] text-[#F5A3A8] text-xs font-medium">
           {error}
         </div>
       )}

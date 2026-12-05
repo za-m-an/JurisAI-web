@@ -99,8 +99,8 @@ export default function Navigation() {
     pathname === href || pathname.startsWith(`${href}/`) || (href === "/analyze" && pathname.startsWith("/analyses"));
 
   return (
-    <header className="sticky top-0 z-40 no-print pt-3 px-[4vw] sm:px-[6vw]">
-      <div className="max-w-[90rem] mx-auto glass-vellum rounded-xl px-5 h-14 flex items-center justify-between editorial-transition">
+    <header className="sticky top-0 z-40 no-print pt-3 px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[90rem] mx-auto glass-vellum rounded-xl px-4 sm:px-5 h-14 flex items-center justify-between editorial-transition">
         <div className="flex items-center gap-8">
           <Link
             href={user && !isAdmin ? "/dashboard" : "/"}
@@ -222,11 +222,12 @@ export default function Navigation() {
             <button
               type="button"
               onClick={() => setMobileOpen((o) => !o)}
-              className="md:hidden p-1.5 rounded text-[#B4B0C2] hover:text-[#F2EFE9]"
+              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#B4B0C2] hover:text-[#F2EFE9] hover:bg-white/[0.05] editorial-transition"
               aria-label="Toggle navigation"
+              aria-expanded={mobileOpen}
             >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d={mobileOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d={mobileOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
               </svg>
             </button>
           )}
@@ -234,16 +235,16 @@ export default function Navigation() {
       </div>
 
       {mobileOpen && user && !isAdmin && (
-        <div className="md:hidden max-w-[90rem] mx-auto mt-2 glass-vellum rounded p-2 space-y-1">
+        <div className="md:hidden max-w-[90rem] mx-auto mt-2 glass-vellum rounded-xl p-2 space-y-1.5">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className={`block px-3 py-2 rounded text-sm font-medium ${
+              className={`flex items-center min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm font-medium editorial-transition ${
                 isActive(item.href)
                   ? "bg-[#D6A86E] text-[#12111D] font-semibold"
-                  : "text-[#B4B0C2] hover:text-[#F2EFE9]"
+                  : "text-[#B4B0C2] hover:text-[#F2EFE9] hover:bg-white/[0.05]"
               }`}
             >
               {item.label}

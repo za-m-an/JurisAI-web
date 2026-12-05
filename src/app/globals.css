@@ -3,33 +3,38 @@
 @tailwind utilities;
 
 :root {
-  --sb-bg: #12111D;
-  --sb-surface: #1A1829;
-  --sb-surface-elevated: #222036;
-  --sb-border: #2E2B44;
+  --sb-bg: #0D0E18;
+  --sb-surface: #141625;
+  --sb-surface-elevated: #1B1E32;
+  --sb-border: rgba(242, 239, 233, 0.09);
   --sb-text: #F2EFE9;
-  --sb-text-muted: #B4B0C2;
-  --sb-text-subtle: #8A859C;
+  --sb-text-muted: #A9AEC2;
+  --sb-text-subtle: #858BA3;
   --sb-gold: #D6A86E;
   --sb-gold-hover: #C49356;
   --sb-amethyst: #9F8EC4;
 }
 
 @layer base {
+  html {
+    overscroll-behavior-y: contain;
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--sb-bg);
     color: var(--sb-text);
     font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 1rem;
-    line-height: 1.5;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, .font-editorial {
     font-family: var(--font-serif), Georgia, serif;
-    font-weight: 300;
-    letter-spacing: -0.035em;
+    font-weight: 400;
+    letter-spacing: -0.025em;
   }
 
   h1 {

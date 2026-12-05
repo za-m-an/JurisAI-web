@@ -86,17 +86,17 @@ export default function LawFirmsPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-[#B4B0C2]">Region:</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs text-[#A9AEC2]">Region:</span>
           {(["BD", "US", "EU"] as const).map((r) => (
             <button
               key={r}
               type="button"
               onClick={() => setRegion(r)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium editorial-transition border ${
+              className={`min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-lg text-xs font-mono font-medium editorial-transition border ${
                 region === r
-                  ? "bg-[#D6A86E] text-[#12111D] font-semibold border-[#D6A86E]"
-                  : "bg-[#1A1829] text-[#B4B0C2] border-[#2E2B44] hover:text-[#F2EFE9]"
+                  ? "bg-[#D6A86E] text-[#0D0E18] font-semibold border-[#D6A86E]"
+                  : "bg-[#141625] text-[#A9AEC2] border-white/[0.08] hover:text-[#F2EFE9]"
               }`}
             >
               {r}
