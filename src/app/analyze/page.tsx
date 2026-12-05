@@ -130,9 +130,9 @@ export default function DocumentAnalyzerPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-10">
-      <div className="space-y-2 border-b border-[#2E2B44] pb-6">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[#D6A86E]">
-          Agentic Legal Review
+      <div className="space-y-2 border-b border-white/[0.08] pb-6">
+        <span className="text-xs font-medium text-[#D6A86E]">
+          Statutory legal review
         </span>
         <h1 className="text-3xl sm:text-4xl font-serif font-light text-[#F2EFE9]">
           Document Analyzer
@@ -144,10 +144,10 @@ export default function DocumentAnalyzerPage() {
       </div>
 
       {analyzing ? (
-        <div className="vellum-card rounded p-8 sm:p-10 space-y-6">
+        <div className="glass-vellum rounded-xl p-8 sm:p-10 space-y-6">
           <div className="space-y-1">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#F2EFE9]">
-              Review In Progress
+            <span className="text-xs font-medium text-[#D6A86E]">
+              Review in progress
             </span>
             <h2 className="text-2xl font-serif font-light text-[#F2EFE9]">
               Examining Your Legal Document
@@ -161,21 +161,21 @@ export default function DocumentAnalyzerPage() {
               return (
                 <div
                   key={step.title}
-                  className={`p-4 rounded border editorial-transition flex items-start gap-4 ${
+                  className={`p-4 rounded-lg border editorial-transition flex items-start gap-4 ${
                     isCurrent
                       ? "border-[#D6A86E] bg-[#D6A86E]/10"
                       : isDone
-                      ? "border-[#2E2B44] bg-[#131220]"
-                      : "border-[#2E2B44]/60 bg-[#1A1829] opacity-55"
+                      ? "border-white/[0.08] bg-[#131220]"
+                      : "border-white/[0.06] bg-[#1A1829] opacity-55"
                   }`}
                 >
                   <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono shrink-0 mt-0.5 ${
+                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono shrink-0 mt-0.5 tabular-nums ${
                       isDone
                         ? "bg-[#166534] text-white"
                         : isCurrent
-                        ? "bg-[#D6A86E] text-[#12111D] font-semibold animate-pulse"
-                        : "bg-[#131220] border border-[#2E2B44] text-[#B4B0C2]"
+                        ? "bg-[#D6A86E] text-[#12111D] font-semibold"
+                        : "bg-[#131220] border border-white/[0.08] text-[#B4B0C2]"
                     }`}
                   >
                     {isDone ? "✓" : `0${idx + 1}`}
@@ -190,9 +190,9 @@ export default function DocumentAnalyzerPage() {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="vellum-card rounded p-6 sm:p-8 space-y-6">
+        <form onSubmit={handleSubmit} className="vellum-card rounded-xl p-6 sm:p-8 space-y-6">
           {error && (
-            <div className="p-3.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#F5A3A8] text-xs font-medium">
+            <div className="p-3.5 rounded-lg bg-[#3B181C]/90 border border-[#6E2830] text-[#F5A3A8] text-xs font-medium">
               {error}
             </div>
           )}

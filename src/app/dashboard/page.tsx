@@ -130,17 +130,17 @@ export default function HomeWorkspacePage() {
   return (
     <div className="space-y-10 pb-8">
       {/* SECTION 1: Monthly Usage & Subscription Tier */}
-      <section className="vellum-card rounded p-6 sm:p-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#2E2B44]">
+      <section className="glass-vellum rounded-xl p-6 sm:p-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/[0.08]">
           <div className="space-y-1">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#D6A86E]">
-              Monthly Allowance
+            <span className="text-xs font-medium text-[#D6A86E]">
+              Monthly allowance
             </span>
             <h1 className="text-3xl font-serif font-light text-[#F2EFE9]">
-              Welcome back, {user?.fullName}
+              {user?.fullName} — Chambers
             </h1>
             <p className="text-sm text-[#B4B0C2]">
-              Active Jurisdiction: <strong className="text-[#F2EFE9]">{user?.region || "BD"}</strong> ·
+              Active jurisdiction: <strong className="text-[#F2EFE9]">{user?.region || "BD"}</strong> ·{" "}
               Tier: <span className="capitalize font-medium text-[#F2EFE9]">{user?.subscriptionTier || "Standard"}</span> ({user?.role})
             </p>
           </div>
@@ -148,13 +148,13 @@ export default function HomeWorkspacePage() {
           <div className="flex items-center gap-3">
             <Link
               href="/analyze"
-              className="px-4 py-2.5 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] text-[#12111D] font-semibold text-xs font-medium editorial-transition"
+              className="px-4 py-2.5 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] text-[#12111D] text-xs font-semibold editorial-transition"
             >
               Analyze New Document
             </Link>
             <Link
               href="/settings/subscription"
-              className="px-4 py-2.5 rounded-lg border border-[#2E2B44] bg-[#131220] hover:bg-[#1A1829] text-xs font-medium text-[#F2EFE9] editorial-transition"
+              className="px-4 py-2.5 rounded-lg border border-white/[0.08] bg-[#131220]/80 hover:bg-[#1A1829] text-xs font-medium text-[#F2EFE9] editorial-transition"
             >
               Manage Tier
             </Link>
@@ -165,31 +165,31 @@ export default function HomeWorkspacePage() {
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium text-[#F2EFE9]">Monthly Document Analyses</span>
-              <span className="font-mono text-[#B4B0C2]">
+              <span className="font-mono text-[#B4B0C2] tabular-nums">
                 {analysesUsed} / {analysesLimit} used
               </span>
             </div>
-            <div className="w-full h-2 rounded-full bg-[#131220] border border-[#2E2B44] overflow-hidden">
+            <div className="w-full h-2 rounded-full bg-[#131220] border border-white/[0.08] overflow-hidden">
               <div
-                className="h-full bg-[#121719] editorial-transition"
+                className="h-full bg-[#D6A86E] editorial-transition"
                 style={{ width: `${usagePct}%` }}
               />
             </div>
-            <p className="text-[11px] text-[#B4B0C2]">
-              {Math.max(0, analysesLimit - analysesUsed)} analyses remaining in this billing cycle.
+            <p className="text-xs text-[#B4B0C2] tabular-nums">
+              {Math.max(0, analysesLimit - analysesUsed)} analyses remaining in this billing cycle
             </p>
           </div>
 
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium text-[#F2EFE9]">Daily Copilot Consultations</span>
-              <span className="font-mono text-[#B4B0C2]">
+              <span className="font-mono text-[#B4B0C2] tabular-nums">
                 {quota?.chatsUsedToday ?? 0} / {quota?.chatsLimitPerDay ?? 30} today
               </span>
             </div>
-            <div className="w-full h-2 rounded-full bg-[#131220] border border-[#2E2B44] overflow-hidden">
+            <div className="w-full h-2 rounded-full bg-[#131220] border border-white/[0.08] overflow-hidden">
               <div
-                className="h-full bg-[#ff4716] editorial-transition"
+                className="h-full bg-[#D6A86E] editorial-transition"
                 style={{
                   width: `${Math.min(
                     100,
@@ -198,8 +198,8 @@ export default function HomeWorkspacePage() {
                 }}
               />
             </div>
-            <p className="text-[11px] text-[#B4B0C2]">
-              Resets daily for continuous case strategy and statutory inquiries.
+            <p className="text-xs text-[#B4B0C2]">
+              Resets daily for continuous case strategy and statutory inquiries
             </p>
           </div>
         </div>
@@ -209,8 +209,8 @@ export default function HomeWorkspacePage() {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#D6A86E]">
-              Case Archive
+            <span className="text-xs font-medium text-[#D6A86E]">
+              Case archive
             </span>
             <h2 className="text-2xl font-serif font-light text-[#F2EFE9]">
               Recent Searches &amp; Queries

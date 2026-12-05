@@ -100,7 +100,7 @@ export default function Navigation() {
 
   return (
     <header className="sticky top-0 z-40 no-print pt-3 px-[4vw] sm:px-[6vw]">
-      <div className="max-w-[90rem] mx-auto glass-vellum rounded px-5 h-14 flex items-center justify-between editorial-transition">
+      <div className="max-w-[90rem] mx-auto glass-vellum rounded-xl px-5 h-14 flex items-center justify-between editorial-transition">
         <div className="flex items-center gap-8">
           <Link
             href={user && !isAdmin ? "/dashboard" : "/"}
@@ -110,7 +110,7 @@ export default function Navigation() {
             <img
               src="/logo.jpg"
               alt="Juris AI"
-              className="w-8 h-8 rounded-sm object-cover border border-[#D6A86E]/40 group-hover:border-[#D6A86E] editorial-transition"
+              className="w-8 h-8 rounded-lg object-cover border border-[#D6A86E]/40 group-hover:border-[#D6A86E] editorial-transition"
             />
             <span className="text-lg font-serif font-normal tracking-tight text-[#F2EFE9]">
               Juris AI
@@ -125,7 +125,7 @@ export default function Navigation() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`px-3 py-1.5 rounded text-[13px] font-medium editorial-transition ${
+                    className={`px-3 py-1.5 rounded-lg text-[13px] font-medium editorial-transition ${
                       active
                         ? "bg-[#D6A86E] text-[#12111D] font-semibold"
                         : "text-[#B4B0C2] hover:text-[#F2EFE9] hover:bg-white/[0.05]"
@@ -143,7 +143,7 @@ export default function Navigation() {
           {!loading && !user && (
             <Link
               href="/login"
-              className="px-5 py-2 rounded bg-[#D6A86E] hover:bg-[#C49356] text-[#12111D] text-[13px] font-semibold tracking-tight editorial-transition"
+              className="px-4 py-2 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] text-[#12111D] text-[13px] font-semibold tracking-tight editorial-transition"
             >
               Get Started
             </Link>
@@ -175,11 +175,11 @@ export default function Navigation() {
               </button>
 
               {menuOpen && (
-                <div className="absolute right-0 mt-2 w-56 glass-vellum rounded py-1.5 z-50">
-                  <div className="px-3.5 py-2 border-b border-[#2E2B44]">
+                <div className="absolute right-0 mt-2 w-56 glass-vellum rounded-xl py-1.5 z-50">
+                  <div className="px-3.5 py-2 border-b border-white/[0.08]">
                     <p className="text-xs font-semibold text-[#F2EFE9] truncate">{user.fullName}</p>
-                    <p className="text-[11px] text-[#B4B0C2] truncate">{user.email}</p>
-                    <span className="inline-block mt-1 text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#D6A86E]/15 text-[#D6A86E]">
+                    <p className="text-xs text-[#B4B0C2] truncate">{user.email}</p>
+                    <span className="inline-block mt-1 text-xs font-mono px-2 py-0.5 rounded-md bg-[#D6A86E]/15 text-[#D6A86E]">
                       {user.region || "BD"} · {user.subscriptionTier || "Standard"}
                     </span>
                   </div>

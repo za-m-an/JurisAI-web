@@ -5,19 +5,19 @@ export default function LandingPage() {
   return (
     <div className="space-y-16 pb-12">
       {/* Midnight & Champagne Gold Hero Section */}
-      <section className="editorial-grid-bg rounded border border-[#2E2B44] bg-[#161524] px-8 py-14 sm:px-14 sm:py-20 lg:py-24">
+      <section className="editorial-grid-bg rounded-2xl border border-white/[0.08] bg-[#161524] px-8 py-14 sm:px-14 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-7">
-            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-sm border border-[#2E2B44] bg-[#1A1829] text-[11px] font-mono uppercase tracking-wider text-[#B4B0C2]">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-lg border border-white/[0.08] bg-[#1A1829] text-xs text-[#B4B0C2]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D6A86E]" />
               Bangladesh · United States · European Union
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[4.25rem] font-serif font-light text-[#F2EFE9] leading-[1.02] tracking-[-0.04em]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[4rem] font-serif font-light text-[#F2EFE9] leading-[1.04] tracking-[-0.035em]">
               Authoritative legal counsel for every contract you sign.
             </h1>
 
-            <p className="text-lg sm:text-xl text-[#B4B0C2] max-w-xl leading-[1.5] font-normal">
+            <p className="text-lg sm:text-xl text-[#B4B0C2] max-w-xl leading-[1.55] font-normal">
               Juris AI examines commercial agreements against statutory codes,
               identifies unenforceable clauses, prepares institutional legal
               memoranda, and connects you with top-rated advocates in your region.
@@ -26,49 +26,49 @@ export default function LandingPage() {
             <div className="pt-2 flex flex-wrap items-center gap-5">
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded bg-[#D6A86E] hover:bg-[#C49356] text-[#12111D] text-sm font-semibold editorial-transition"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] text-[#12111D] text-sm font-semibold editorial-transition"
               >
                 <span>Get Started</span>
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </Link>
-              <span className="text-xs font-mono uppercase tracking-wider text-[#8A859C]">
-                Statutory &amp; Precedent Grounded
+              <span className="text-xs text-[#8A859C]">
+                Statutory &amp; precedent grounded
               </span>
             </div>
           </div>
 
           {/* Product Stage Card */}
           <div className="lg:col-span-5">
-            <div className="vellum-card overflow-hidden">
-              <div className="px-6 py-4 border-b border-[#2E2B44] bg-[#131220] flex items-center justify-between">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#B4B0C2]">
-                  REF: JRS-2026-8F4A2C
+            <div className="glass-vellum rounded-xl overflow-hidden">
+              <div className="px-6 py-4 border-b border-white/[0.08] bg-[#131220]/70 flex items-center justify-between">
+                <span className="text-xs font-mono text-[#B4B0C2] tabular-nums">
+                  JRS-2026-8F4A2C
                 </span>
-                <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-sm bg-[#D6A86E]/15 text-[#D6A86E] border border-[#D6A86E]/30 font-medium">
+                <span className="text-xs px-2.5 py-0.5 rounded-md bg-[#D6A86E]/15 text-[#D6A86E] border border-[#D6A86E]/25 font-medium">
                   BD Governing Law
                 </span>
               </div>
 
-              <div className="p-7 space-y-5">
+              <div className="p-6 space-y-4">
                 <div>
                   <h3 className="font-serif text-xl font-light text-[#F2EFE9] tracking-tight">
                     Commercial Supply &amp; Distribution Agreement
                   </h3>
-                  <p className="text-xs text-[#B4B0C2] mt-1">
+                  <p className="text-xs text-[#B4B0C2] mt-1 tabular-nums">
                     3 Statutory Risk Vectors · Formal Letterhead Ready
                   </p>
                 </div>
 
                 <div className="space-y-3">
-                  <div className="p-4 rounded-sm border border-[#2E2B44] bg-[#131220]">
+                  <div className="p-4 rounded-lg border border-white/[0.08] bg-[#131220]/80">
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span className="text-xs font-medium text-[#F2EFE9]">
                         Clause 3.1 — Post-Termination Restraint
                       </span>
-                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-sm bg-[#3B181C] text-[#F5A3A8] border border-[#6E2830]">
-                        High Risk
+                      <span className="text-xs px-2 py-0.5 rounded-md bg-[#3B181C] text-[#F5A3A8] border border-[#6E2830]">
+                        High risk
                       </span>
                     </div>
                     <p className="text-xs text-[#B4B0C2] leading-relaxed">
@@ -77,12 +77,12 @@ export default function LandingPage() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-sm border border-[#2E2B44] bg-[#131220]">
+                  <div className="p-4 rounded-lg border border-white/[0.08] bg-[#131220]/80">
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span className="text-xs font-medium text-[#F2EFE9]">
                         Clause 2.3 — Stipulated Penalty Interest
                       </span>
-                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-sm bg-[#362814] text-[#F2C97D] border border-[#664A1E]">
+                      <span className="text-xs px-2 py-0.5 rounded-md bg-[#362814] text-[#F2C97D] border border-[#664A1E]">
                         Moderate
                       </span>
                     </div>
@@ -93,9 +93,14 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#2E2B44] flex items-center justify-between text-[11px] font-mono text-[#7DD3B0]">
-                  <span>✓ Verified Statutory Citations</span>
-                  <span className="text-[#D6A86E]">Institutional PDF Export</span>
+                <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs text-[#7DD3B0]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    Verified statutory citations
+                  </span>
+                  <span className="text-[#D6A86E]">Institutional PDF export</span>
                 </div>
               </div>
             </div>
@@ -103,11 +108,11 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Comfortable 3-Column Capabilities */}
+      {/* 3-Column Capabilities */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="vellum-card p-7 space-y-3">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-[#D6A86E]">
-            01 — Document Analyzer
+        <div className="vellum-card p-6 space-y-3">
+          <span className="text-xs font-mono text-[#D6A86E] tabular-nums">
+            01 · Document Analyzer
           </span>
           <h2 className="text-2xl sm:text-3xl font-serif font-light text-[#F2EFE9]">
             Statutory Clause Audit
@@ -119,9 +124,9 @@ export default function LandingPage() {
           </p>
         </div>
 
-        <div className="vellum-card p-7 space-y-3">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-[#D6A86E]">
-            02 — Legal Copilot
+        <div className="vellum-card p-6 space-y-3">
+          <span className="text-xs font-mono text-[#D6A86E] tabular-nums">
+            02 · Legal Copilot
           </span>
           <h2 className="text-2xl sm:text-3xl font-serif font-light text-[#F2EFE9]">
             Strategic Case Counsel
@@ -133,9 +138,9 @@ export default function LandingPage() {
           </p>
         </div>
 
-        <div className="vellum-card p-7 space-y-3">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-[#D6A86E]">
-            03 — Regional Law Firms
+        <div className="vellum-card p-6 space-y-3">
+          <span className="text-xs font-mono text-[#D6A86E] tabular-nums">
+            03 · Regional Law Firms
           </span>
           <h2 className="text-2xl sm:text-3xl font-serif font-light text-[#F2EFE9]">
             Verified Counsel Matching

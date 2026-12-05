@@ -72,16 +72,16 @@ export default function LawFirmsPage() {
 
   return (
     <div className="space-y-8 pb-10">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#2E2B44] pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
         <div className="space-y-2">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-[#D6A86E]">
-            Institutional Representation
+          <span className="text-xs font-medium text-[#D6A86E]">
+            Institutional representation
           </span>
           <h1 className="text-3xl sm:text-4xl font-serif font-light text-[#F2EFE9]">
             Recommended Law Firms &amp; Barristers
           </h1>
           <p className="text-sm text-[#B4B0C2] max-w-2xl">
-            Curated chambers rated automatically by experience, practice field, and
+            Curated chambers rated by experience, practice field, and
             suitability for your analyzed case.
           </p>
         </div>
@@ -106,13 +106,13 @@ export default function LawFirmsPage() {
       </div>
 
       {matchedCaseTitle && (
-        <div className="p-4 rounded bg-[#D6A86E]/10 border border-[#D6A86E]/20 flex flex-wrap items-center justify-between gap-2">
+        <div className="glass-vellum p-4 rounded-xl flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs text-[#F2EFE9]">
-            <strong>AI Ranking Active:</strong> Rankings calibrated for{" "}
-            <span className="font-semibold">{matchedCaseTitle}</span>.
+            <strong>Case matching active:</strong> Rankings calibrated for{" "}
+            <span className="font-semibold">{matchedCaseTitle}</span>
           </p>
-          <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[#1A1829] border border-[#D6A86E]/20 text-[#F2EFE9]">
-            Experience &amp; Field Matched
+          <span className="text-xs px-2.5 py-0.5 rounded-md bg-[#1A1829] border border-white/[0.08] text-[#D6A86E]">
+            Experience &amp; field matched
           </span>
         </div>
       )}

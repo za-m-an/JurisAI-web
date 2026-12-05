@@ -50,9 +50,9 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-[72vh] flex items-center justify-center py-8">
-      <div className="w-full max-w-md vellum-card rounded p-8 sm:p-10 space-y-6">
-        <div className="space-y-2 border-b border-[#2E2B44] pb-5">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-[#D6A86E]">
+      <div className="w-full max-w-md glass-vellum rounded-xl p-8 sm:p-10 space-y-6">
+        <div className="space-y-2 border-b border-white/[0.08] pb-5">
+          <span className="text-xs font-medium text-[#D6A86E]">
             Client Portal
           </span>
           <h1 className="text-3xl font-serif font-light text-[#F2EFE9]">
@@ -64,7 +64,7 @@ export default function LoginPage() {
         </div>
 
         {error && (
-          <div className="p-3.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#F5A3A8] text-xs font-medium">
+          <div className="p-3.5 rounded-lg bg-[#3B181C]/90 border border-[#6E2830] text-[#F5A3A8] text-xs font-medium">
             {error}
           </div>
         )}
@@ -105,7 +105,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#121719] hover:bg-[#222729] disabled:opacity-60 text-[#F2EFE9] text-sm font-medium editorial-transition shadow-sm"
+            className="w-full py-2.5 px-4 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] disabled:opacity-60 text-[#12111D] text-sm font-semibold editorial-transition"
           >
             {submitting ? "Signing in..." : "Sign In"}
           </button>
