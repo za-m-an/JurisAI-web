@@ -110,25 +110,25 @@ export default function Navigation() {
             <img
               src="/logo.jpg"
               alt="Juris AI"
-              className="w-8 h-8 rounded-lg object-cover border border-[#D6A86E]/40 group-hover:border-[#D6A86E] editorial-transition"
+              className="w-8 h-8 rounded-lg object-cover border border-[#E2E8F0] group-hover:border-[#2563EB] editorial-transition"
             />
-            <span className="text-lg font-serif font-normal tracking-tight text-[#F2EFE9]">
+            <span className="text-lg font-bold tracking-tight text-[#0F172A]">
               Juris AI
             </span>
           </Link>
 
           {user && !isAdmin && (
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="hidden md:flex items-center gap-1.5">
               {navItems.map((item) => {
                 const active = isActive(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`px-3 py-1.5 rounded-lg text-[13px] font-medium editorial-transition ${
+                    className={`px-3.5 py-2 rounded-lg text-[13px] font-semibold editorial-transition ${
                       active
-                        ? "bg-[#D6A86E] text-[#12111D] font-semibold"
-                        : "text-[#B4B0C2] hover:text-[#F2EFE9] hover:bg-white/[0.05]"
+                        ? "bg-[#2563EB] text-white"
+                        : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
                     }`}
                   >
                     {item.label}
@@ -143,7 +143,7 @@ export default function Navigation() {
           {!loading && !user && (
             <Link
               href="/login"
-              className="px-4 py-2 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] text-[#12111D] text-[13px] font-semibold tracking-tight editorial-transition"
+              className="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-[13px] font-semibold tracking-tight editorial-transition"
             >
               Get Started
             </Link>
@@ -154,7 +154,7 @@ export default function Navigation() {
               <button
                 type="button"
                 onClick={() => setMenuOpen((o) => !o)}
-                className="flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded border border-[#2E2B44] bg-[#1A1829] hover:border-[#D6A86E]/50 editorial-transition"
+                className="flex items-center gap-2.5 min-h-[40px] pl-1.5 pr-3 py-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#2563EB]/50 editorial-transition"
                 aria-label="Account menu"
               >
                 {user.avatarUrl ? (
@@ -162,53 +162,53 @@ export default function Navigation() {
                   <img
                     src={user.avatarUrl}
                     alt={user.fullName}
-                    className="w-6 h-6 rounded-sm object-cover"
+                    className="w-7 h-7 rounded-md object-cover"
                   />
                 ) : (
-                  <span className="w-6 h-6 rounded-sm bg-[#D6A86E] text-[#12111D] text-[11px] font-mono font-bold flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-md bg-[#2563EB] text-white text-xs font-mono font-bold flex items-center justify-center">
                     {initials}
                   </span>
                 )}
-                <span className="hidden sm:inline text-xs font-medium text-[#F2EFE9] max-w-[120px] truncate">
+                <span className="hidden sm:inline text-xs font-semibold text-[#0F172A] max-w-[120px] truncate">
                   {user.fullName}
                 </span>
               </button>
 
               {menuOpen && (
                 <div className="absolute right-0 mt-2 w-56 glass-vellum rounded-xl py-1.5 z-50">
-                  <div className="px-3.5 py-2 border-b border-white/[0.08]">
-                    <p className="text-xs font-semibold text-[#F2EFE9] truncate">{user.fullName}</p>
-                    <p className="text-xs text-[#B4B0C2] truncate">{user.email}</p>
-                    <span className="inline-block mt-1 text-xs font-mono px-2 py-0.5 rounded-md bg-[#D6A86E]/15 text-[#D6A86E]">
+                  <div className="px-3.5 py-2.5 border-b border-[#E2E8F0]">
+                    <p className="text-xs font-semibold text-[#0F172A] truncate">{user.fullName}</p>
+                    <p className="text-xs text-[#475569] truncate">{user.email}</p>
+                    <span className="inline-block mt-1.5 text-xs font-mono px-2 py-0.5 rounded-md bg-[#E9EFF8] text-[#1E40AF] font-medium">
                       {user.region || "BD"} · {user.subscriptionTier || "Standard"}
                     </span>
                   </div>
                   <Link
                     href="/settings/profile"
                     onClick={() => setMenuOpen(false)}
-                    className="block px-3.5 py-2 text-xs text-[#B4B0C2] hover:text-[#F2EFE9] hover:bg-white/[0.05]"
+                    className="block px-3.5 py-2 text-xs text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
                   >
                     Profile &amp; Avatar
                   </Link>
                   <Link
                     href="/settings/subscription"
                     onClick={() => setMenuOpen(false)}
-                    className="block px-3.5 py-2 text-xs text-[#B4B0C2] hover:text-[#F2EFE9] hover:bg-white/[0.05]"
+                    className="block px-3.5 py-2 text-xs text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
                   >
                     Subscription
                   </Link>
                   <Link
                     href="/settings"
                     onClick={() => setMenuOpen(false)}
-                    className="block px-3.5 py-2 text-xs text-[#B4B0C2] hover:text-[#F2EFE9] hover:bg-white/[0.05]"
+                    className="block px-3.5 py-2 text-xs text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
                   >
                     All Settings
                   </Link>
-                  <div className="border-t border-[#2E2B44] mt-1 pt-1">
+                  <div className="border-t border-[#E2E8F0] mt-1 pt-1">
                     <button
                       type="button"
                       onClick={handleSignOut}
-                      className="w-full text-left px-3.5 py-2 text-xs text-[#F5A3A8] hover:bg-[#3B181C] font-medium"
+                      className="w-full text-left px-3.5 py-2 text-xs text-[#DC2626] hover:bg-[#FEF2F2] font-semibold"
                     >
                       Sign Out
                     </button>
@@ -222,7 +222,7 @@ export default function Navigation() {
             <button
               type="button"
               onClick={() => setMobileOpen((o) => !o)}
-              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#B4B0C2] hover:text-[#F2EFE9] hover:bg-white/[0.05] editorial-transition"
+              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] editorial-transition"
               aria-label="Toggle navigation"
               aria-expanded={mobileOpen}
             >
@@ -241,10 +241,10 @@ export default function Navigation() {
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className={`flex items-center min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm font-medium editorial-transition ${
+              className={`flex items-center min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm font-semibold editorial-transition ${
                 isActive(item.href)
-                  ? "bg-[#D6A86E] text-[#12111D] font-semibold"
-                  : "text-[#B4B0C2] hover:text-[#F2EFE9] hover:bg-white/[0.05]"
+                  ? "bg-[#2563EB] text-white"
+                  : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
               }`}
             >
               {item.label}

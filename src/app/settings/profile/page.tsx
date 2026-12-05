@@ -82,7 +82,7 @@ export default function ProfileSettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[#B4B0C2]">
+      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[#475569]">
         Loading Profile...
       </div>
     );
@@ -97,12 +97,12 @@ export default function ProfileSettingsPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 pb-10">
-      <div className="flex items-center justify-between border-b border-[#2E2B44] pb-4">
+      <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
         <div>
-          <Link href="/settings" className="text-xs text-[#F2EFE9] hover:underline">
+          <Link href="/settings" className="text-xs text-[#0F172A] hover:underline">
             &larr; Back to Settings
           </Link>
-          <h1 className="text-3xl font-serif font-light text-[#F2EFE9] mt-1">
+          <h1 className="text-3xl font-bold text-[#0F172A] mt-1">
             Profile &amp; Avatar
           </h1>
         </div>
@@ -110,32 +110,32 @@ export default function ProfileSettingsPage() {
 
       <form onSubmit={handleSave} className="vellum-card rounded p-6 sm:p-8 space-y-6">
         {message && (
-          <div className="p-3 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] text-[#7DD3B0] text-xs font-medium">
+          <div className="p-3 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] text-[#047857] text-xs font-medium">
             {message}
           </div>
         )}
         {error && (
-          <div className="p-3 rounded-lg bg-[#3B181C]/90 border border-[#6E2830] text-[#F5A3A8] text-xs font-medium">
+          <div className="p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-xs font-medium">
             {error}
           </div>
         )}
 
         {/* Avatar Upload */}
-        <div className="flex items-center gap-5 pb-5 border-b border-[#2E2B44]">
+        <div className="flex items-center gap-5 pb-5 border-b border-[#E2E8F0]">
           {avatarUrl ? (
             <img
               src={avatarUrl}
               alt="Profile Avatar"
-              className="w-16 h-16 rounded-full object-cover border border-[#2E2B44]"
+              className="w-16 h-16 rounded-full object-cover border border-[#E2E8F0]"
             />
           ) : (
-            <div className="w-16 h-16 rounded-full bg-[#D6A86E] text-[#12111D] font-semibold font-serif text-xl font-semibold flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-[#2563EB] text-white font-semibold font-bold text-xl font-semibold flex items-center justify-center">
               {initials}
             </div>
           )}
           <div className="space-y-2">
             <div className="flex items-center gap-3">
-              <label className="px-3.5 py-1.5 rounded-lg border border-[#2E2B44] bg-[#131220] hover:bg-[#1A1829] text-xs font-medium text-[#F2EFE9] cursor-pointer editorial-transition">
+              <label className="px-3.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#FFFFFF] text-xs font-medium text-[#0F172A] cursor-pointer editorial-transition">
                 Upload Image
                 <input
                   type="file"
@@ -148,45 +148,45 @@ export default function ProfileSettingsPage() {
                 <button
                   type="button"
                   onClick={() => setAvatarUrl(null)}
-                  className="text-xs text-[#F5A3A8] hover:underline"
+                  className="text-xs text-[#DC2626] hover:underline"
                 >
                   Remove
                 </button>
               )}
             </div>
-            <p className="text-[11px] text-[#B4B0C2]">PNG, JPG, or WebP up to 1 MB.</p>
+            <p className="text-[11px] text-[#475569]">PNG, JPG, or WebP up to 1 MB.</p>
           </div>
         </div>
 
         <div className="space-y-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#F2EFE9]">Full Name</label>
+            <label className="block text-xs font-medium text-[#0F172A]">Full Name</label>
             <input
               type="text"
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#2E2B44] bg-[#131220] text-sm text-[#F2EFE9]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm text-[#0F172A]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#F2EFE9]">Organisation</label>
+            <label className="block text-xs font-medium text-[#0F172A]">Organisation</label>
             <input
               type="text"
               value={organisation}
               onChange={(e) => setOrganisation(e.target.value)}
               placeholder="Optional company or chambers name"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#2E2B44] bg-[#131220] text-sm text-[#F2EFE9]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm text-[#0F172A]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#F2EFE9]">Primary Region / Jurisdiction</label>
+            <label className="block text-xs font-medium text-[#0F172A]">Primary Region / Jurisdiction</label>
             <select
               value={region}
               onChange={(e) => setRegion(e.target.value as "BD" | "US" | "EU")}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#2E2B44] bg-[#131220] text-sm text-[#F2EFE9]"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm text-[#0F172A]"
             >
               <option value="BD">Bangladesh (BD)</option>
               <option value="US">United States (US)</option>
@@ -199,7 +199,7 @@ export default function ProfileSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 rounded-lg bg-[#D6A86E] hover:bg-[#C49356] text-[#12111D] font-semibold text-xs font-medium editorial-transition"
+            className="px-5 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs font-medium editorial-transition"
           >
             {saving ? "Saving..." : "Save Profile"}
           </button>

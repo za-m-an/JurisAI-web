@@ -32,7 +32,7 @@ export default function SettingsHubPage() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-xs font-mono uppercase tracking-wider text-[#B4B0C2]">
+        <div className="text-xs font-mono uppercase tracking-wider text-[#475569]">
           Loading Settings...
         </div>
       </div>
@@ -72,14 +72,14 @@ export default function SettingsHubPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-10">
-      <div className="space-y-2 border-b border-[#2E2B44] pb-6">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[#D6A86E]">
+      <div className="space-y-2 border-b border-[#E2E8F0] pb-6">
+        <span className="text-[11px] font-mono uppercase tracking-widest text-[#2563EB]">
           Preferences
         </span>
-        <h1 className="text-3xl sm:text-4xl font-serif font-light text-[#F2EFE9]">
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">
           Account Settings
         </h1>
-        <p className="text-sm text-[#B4B0C2]">
+        <p className="text-sm text-[#475569]">
           Select a section below to manage your profile, language, subscription, or security.
         </p>
       </div>
@@ -89,21 +89,21 @@ export default function SettingsHubPage() {
           <Link
             key={sec.href}
             href={sec.href}
-            className="vellum-card rounded p-6 flex flex-col justify-between hover:border-[#D6A86E]/50 editorial-transition group"
+            className="vellum-card rounded p-6 flex flex-col justify-between hover:border-[#2563EB]/50 editorial-transition group"
           >
             <div className="space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#D6A86E]">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#2563EB]">
                 {sec.tag}
               </span>
-              <h2 className="font-serif text-xl font-medium text-[#F2EFE9] group-hover:text-[#F2EFE9] editorial-transition">
+              <h2 className="font-bold text-xl font-medium text-[#0F172A] group-hover:text-[#0F172A] editorial-transition">
                 {sec.title}
               </h2>
-              <p className="text-xs text-[#B4B0C2] leading-relaxed">{sec.desc}</p>
+              <p className="text-xs text-[#475569] leading-relaxed">{sec.desc}</p>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-[#2E2B44] flex items-center justify-between text-xs">
-              <span className="font-mono text-[11px] text-[#B4B0C2]">{sec.current}</span>
-              <span className="font-medium text-[#F2EFE9]">Open &rarr;</span>
+            <div className="mt-6 pt-4 border-t border-[#E2E8F0] flex items-center justify-between text-xs">
+              <span className="font-mono text-[11px] text-[#475569]">{sec.current}</span>
+              <span className="font-medium text-[#0F172A]">Open &rarr;</span>
             </div>
           </Link>
         ))}

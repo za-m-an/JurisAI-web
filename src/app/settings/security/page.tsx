@@ -69,7 +69,7 @@ export default function SecuritySettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[#B4B0C2]">
+      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[#475569]">
         Loading Security...
       </div>
     );
@@ -77,53 +77,53 @@ export default function SecuritySettingsPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 pb-10">
-      <div className="border-b border-[#2E2B44] pb-4">
-        <Link href="/settings" className="text-xs text-[#F2EFE9] hover:underline">
+      <div className="border-b border-[#E2E8F0] pb-4">
+        <Link href="/settings" className="text-xs text-[#0F172A] hover:underline">
           &larr; Back to Settings
         </Link>
-        <h1 className="text-3xl font-serif font-light text-[#F2EFE9] mt-1">
+        <h1 className="text-3xl font-bold text-[#0F172A] mt-1">
           Account Security
         </h1>
       </div>
 
       {message && (
-        <div className="p-3 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] text-[#7DD3B0] text-xs font-medium">
+        <div className="p-3 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] text-[#047857] text-xs font-medium">
           {message}
         </div>
       )}
       {error && (
-        <div className="p-3 rounded-lg bg-[#3B181C]/90 border border-[#6E2830] text-[#F5A3A8] text-xs font-medium">
+        <div className="p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-xs font-medium">
           {error}
         </div>
       )}
 
       {/* Password Update */}
       <form onSubmit={handlePasswordChange} className="vellum-card rounded p-6 space-y-4">
-        <h2 className="font-serif text-xl font-medium text-[#F2EFE9]">Update Password</h2>
+        <h2 className="font-bold text-xl font-medium text-[#0F172A]">Update Password</h2>
         <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-[#F2EFE9]">Current Password</label>
+          <label className="block text-xs font-medium text-[#0F172A]">Current Password</label>
           <input
             type="password"
             required
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-[#2E2B44] bg-[#131220] text-sm"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
           />
         </div>
         <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-[#F2EFE9]">New Password</label>
+          <label className="block text-xs font-medium text-[#0F172A]">New Password</label>
           <input
             type="password"
             required
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="Minimum 10 characters, with letter & digit"
-            className="w-full px-3.5 py-2.5 rounded-lg border border-[#2E2B44] bg-[#131220] text-sm"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
           />
         </div>
         <button
           type="submit"
-          className="px-5 py-2.5 rounded-lg bg-[#D6A86E] text-[#12111D] font-semibold text-xs font-medium"
+          className="px-5 py-2.5 rounded-lg bg-[#2563EB] text-white font-semibold text-xs font-medium"
         >
           Update Password
         </button>
@@ -132,15 +132,15 @@ export default function SecuritySettingsPage() {
       {/* Session Revocation */}
       <div className="vellum-card rounded p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-serif text-lg font-medium text-[#F2EFE9]">Active Sessions</h2>
-          <p className="text-xs text-[#B4B0C2]">
+          <h2 className="font-bold text-lg font-medium text-[#0F172A]">Active Sessions</h2>
+          <p className="text-xs text-[#475569]">
             Sign out from all browsers and devices immediately.
           </p>
         </div>
         <button
           type="button"
           onClick={handleLogoutAll}
-          className="px-4 py-2 rounded-lg border border-[#2E2B44] bg-[#131220] hover:bg-[#1A1829] text-xs font-medium text-[#F2EFE9]"
+          className="px-4 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#FFFFFF] text-xs font-medium text-[#0F172A]"
         >
           Sign Out All Devices
         </button>
@@ -149,8 +149,8 @@ export default function SecuritySettingsPage() {
       {/* Delete Account */}
       <form onSubmit={handleDeleteAccount} className="vellum-card rounded p-6 border-[#FECACA] space-y-4">
         <div>
-          <h2 className="font-serif text-lg font-medium text-[#F5A3A8]">Delete Account</h2>
-          <p className="text-xs text-[#B4B0C2]">
+          <h2 className="font-bold text-lg font-medium text-[#DC2626]">Delete Account</h2>
+          <p className="text-xs text-[#475569]">
             Permanently erase your profile, analyses, and consultation records.
           </p>
         </div>
@@ -161,7 +161,7 @@ export default function SecuritySettingsPage() {
             value={deletePassword}
             onChange={(e) => setDeletePassword(e.target.value)}
             placeholder="Confirm password to delete"
-            className="flex-1 px-3.5 py-2 rounded-lg border border-[#2E2B44] bg-[#131220] text-xs"
+            className="flex-1 px-3.5 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-xs"
           />
           <button
             type="submit"

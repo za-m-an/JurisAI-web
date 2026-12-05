@@ -3,16 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --sb-bg: #0D0E18;
-  --sb-surface: #141625;
-  --sb-surface-elevated: #1B1E32;
-  --sb-border: rgba(242, 239, 233, 0.09);
-  --sb-text: #F2EFE9;
-  --sb-text-muted: #A9AEC2;
-  --sb-text-subtle: #858BA3;
-  --sb-gold: #D6A86E;
-  --sb-gold-hover: #C49356;
-  --sb-amethyst: #9F8EC4;
+  --color-primary: #2563EB;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #3B82F6;
+  --color-accent: #EA580C;
+  --color-background: #F8FAFC;
+  --color-foreground: #1E293B;
+  --color-card: #FFFFFF;
+  --color-muted: #E9EFF8;
+  --color-muted-foreground: #475569;
+  --color-border: #E2E8F0;
+  --color-destructive: #DC2626;
+  --color-ring: #2563EB;
 }
 
 @layer base {
@@ -22,33 +24,34 @@
   }
 
   body {
-    background-color: var(--sb-bg);
-    color: var(--sb-text);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
     font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 1rem;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, .font-editorial {
-    font-family: var(--font-serif), Georgia, serif;
-    font-weight: 400;
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 700;
     letter-spacing: -0.025em;
+    color: #0F172A;
   }
 
   h1 {
-    line-height: 1.04;
+    line-height: 1.08;
   }
 
   h2 {
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
   }
 
   h3 {
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
   }
 
   code, pre, .font-mono {
@@ -56,55 +59,54 @@
   }
 
   input, select, textarea {
-    color: var(--sb-text);
-    background-color: #131220;
-    border-color: var(--sb-border);
+    color: #0F172A;
+    background-color: #FFFFFF;
+    border-color: #CBD5E1;
   }
 
   input::placeholder, textarea::placeholder {
-    color: #8A859C;
+    color: #94A3B8;
   }
 
   *:focus-visible {
-    outline: 2px solid var(--sb-gold);
+    outline: 2px solid var(--color-ring);
     outline-offset: 2px;
   }
 }
 
-/* Subtle architectural grid on dark midnight canvas */
+/* Subtle architectural blueprint grid on slate canvas */
 .editorial-grid-bg {
+  background-color: #FFFFFF;
   background-image:
-    linear-gradient(to right, rgba(214, 168, 110, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(214, 168, 110, 0.035) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
-/* Frosted Midnight Glass (Navbars, Modals, Floating Bars, Auth Cards) */
+/* Crisp Frosted Light Surface (Navbars, Floating Action Bars, Modals) */
 .glass-vellum {
-  background: rgba(24, 22, 38, 0.72);
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
-  border: 1px solid rgba(242, 239, 233, 0.09);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid #E2E8F0;
   box-shadow:
-    0 16px 36px -16px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 10px 25px -10px rgba(15, 23, 42, 0.08),
+    0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
-/* Elevated Midnight Card with Subtle Frosted Surface */
+/* Elevated White Card */
 .vellum-card {
-  background: rgba(26, 24, 41, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(242, 239, 233, 0.08);
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
   border-radius: 0.75rem;
   box-shadow:
-    0 8px 24px -10px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    0 4px 12px -4px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .sb-dark-card {
-  background-color: var(--sb-surface-elevated);
-  border: 1px solid rgba(242, 239, 233, 0.1);
+  background-color: #F1F5F9;
+  border: 1px solid #CBD5E1;
   border-radius: 0.75rem;
 }
 
@@ -132,12 +134,12 @@
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  header.sticky, nav, footer.bg-\[\#0E0D17\], .no-print, button, [role="button"] {
+  header.sticky, nav, footer, .no-print, button, [role="button"] {
     display: none !important;
   }
   body {
     background: #ffffff !important;
-    color: #121719 !important;
+    color: #0F172A !important;
     font-size: 10.5pt !important;
     line-height: 1.55 !important;
   }
@@ -148,7 +150,7 @@
   }
   .print-container {
     background: #ffffff !important;
-    color: #121719 !important;
+    color: #0F172A !important;
     box-shadow: none !important;
     border: none !important;
     padding: 0.25in !important;
@@ -156,55 +158,55 @@
     max-width: 100% !important;
   }
   .print-letterhead-banner {
-    background-color: #12111D !important;
-    color: #F2EFE9 !important;
-    border-bottom: 3px solid #D6A86E !important;
+    background-color: #1E3A8A !important;
+    color: #FFFFFF !important;
+    border-bottom: 3px solid #EA580C !important;
     padding: 18px 22px !important;
-    border-radius: 4px !important;
+    border-radius: 6px !important;
   }
   .print-letterhead-banner h2 {
-    color: #F2EFE9 !important;
+    color: #FFFFFF !important;
   }
   .print-letterhead-banner .print-gold {
-    color: #D6A86E !important;
+    color: #93C5FD !important;
   }
   .print-letterhead-banner .print-muted {
-    color: #B4B0C2 !important;
+    color: #E2E8F0 !important;
   }
   .print-meta-box {
-    background-color: #FAF7F2 !important;
-    border: 1px solid #D6A86E !important;
-    color: #12111D !important;
+    background-color: #F8FAFC !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #0F172A !important;
   }
   .print-container h1,
   .print-container h3 {
-    color: #12111D !important;
+    color: #0F172A !important;
   }
   .print-container h2:not(.print-letterhead-banner h2) {
-    color: #8C5E2A !important;
-    border-color: #E5DDD0 !important;
+    color: #1E3A8A !important;
+    border-color: #E2E8F0 !important;
   }
   .print-container p,
   .print-container li,
   .print-container td {
-    color: #27272A !important;
+    color: #334155 !important;
   }
   .print-container strong {
-    color: #12111D !important;
+    color: #0F172A !important;
   }
   .print-container table thead {
-    background-color: #12111D !important;
-    color: #D6A86E !important;
+    background-color: #1E3A8A !important;
+    color: #FFFFFF !important;
   }
   .print-container table tbody {
     background-color: #FFFFFF !important;
   }
   .print-container table th {
-    color: #D6A86E !important;
+    color: #2563EB !important;
   }
   .print-container blockquote {
     background-color: #FAF7F2 !important;
-    border-left: 3px solid #D6A86E !important;
+    border-left: 3px solid #2563EB !important;
     color: #3F3F46 !important;
   }
   .page-break {

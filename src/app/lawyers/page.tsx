@@ -63,7 +63,7 @@ export default function LawFirmsPage() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-xs font-mono uppercase tracking-wider text-[#B4B0C2]">
+        <div className="text-xs font-mono uppercase tracking-wider text-[#475569]">
           Matching Regional Law Firms...
         </div>
       </div>
@@ -72,22 +72,22 @@ export default function LawFirmsPage() {
 
   return (
     <div className="space-y-8 pb-10">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E2E8F0] pb-6">
         <div className="space-y-2">
-          <span className="text-xs font-medium text-[#D6A86E]">
+          <span className="text-xs font-medium text-[#2563EB]">
             Institutional representation
           </span>
-          <h1 className="text-3xl sm:text-4xl font-serif font-light text-[#F2EFE9]">
+          <h1 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">
             Recommended Law Firms &amp; Barristers
           </h1>
-          <p className="text-sm text-[#B4B0C2] max-w-2xl">
+          <p className="text-sm text-[#475569] max-w-2xl">
             Curated chambers rated by experience, practice field, and
             suitability for your analyzed case.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-[#A9AEC2]">Region:</span>
+          <span className="text-xs text-[#475569]">Region:</span>
           {(["BD", "US", "EU"] as const).map((r) => (
             <button
               key={r}
@@ -95,8 +95,8 @@ export default function LawFirmsPage() {
               onClick={() => setRegion(r)}
               className={`min-h-[44px] sm:min-h-[36px] px-4 py-2 rounded-lg text-xs font-mono font-medium editorial-transition border ${
                 region === r
-                  ? "bg-[#D6A86E] text-[#0D0E18] font-semibold border-[#D6A86E]"
-                  : "bg-[#141625] text-[#A9AEC2] border-white/[0.08] hover:text-[#F2EFE9]"
+                  ? "bg-[#2563EB] text-white font-semibold border-[#2563EB]"
+                  : "bg-[#FFFFFF] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A]"
               }`}
             >
               {r}
@@ -107,11 +107,11 @@ export default function LawFirmsPage() {
 
       {matchedCaseTitle && (
         <div className="glass-vellum p-4 rounded-xl flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs text-[#F2EFE9]">
+          <p className="text-xs text-[#0F172A]">
             <strong>Case matching active:</strong> Rankings calibrated for{" "}
             <span className="font-semibold">{matchedCaseTitle}</span>
           </p>
-          <span className="text-xs px-2.5 py-0.5 rounded-md bg-[#1A1829] border border-white/[0.08] text-[#D6A86E]">
+          <span className="text-xs px-2.5 py-0.5 rounded-md bg-[#FFFFFF] border border-[#E2E8F0] text-[#2563EB]">
             Experience &amp; field matched
           </span>
         </div>
@@ -120,20 +120,20 @@ export default function LawFirmsPage() {
       <div className="grid grid-cols-1 gap-6">
         {firms.map((firm) => (
           <article key={firm.id} className="vellum-card rounded p-6 sm:p-8 space-y-5">
-            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-[#2E2B44] pb-5">
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-[#E2E8F0] pb-5">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h2 className="font-serif text-2xl font-medium text-[#F2EFE9]">{firm.name}</h2>
-                  <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[#131220] border border-[#2E2B44] text-[#B4B0C2]">
+                  <h2 className="font-bold text-2xl font-medium text-[#0F172A]">{firm.name}</h2>
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569]">
                     {firm.city} · {firm.experienceYears} yrs experience
                   </span>
                 </div>
-                <p className="text-sm font-medium text-[#F2EFE9]">{firm.leadCounsel}</p>
+                <p className="text-sm font-medium text-[#0F172A]">{firm.leadCounsel}</p>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {firm.specialties.map((s) => (
                     <span
                       key={s}
-                      className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#131220] border border-[#2E2B44] text-[#B4B0C2]"
+                      className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569]"
                     >
                       {s}
                     </span>
@@ -141,57 +141,57 @@ export default function LawFirmsPage() {
                 </div>
               </div>
 
-              <div className="shrink-0 p-3.5 rounded bg-[#131220] border border-[#2E2B44] text-center min-w-[120px]">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-[#B4B0C2]">
+              <div className="shrink-0 p-3.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] text-center min-w-[120px]">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-[#475569]">
                   AI Case Rating
                 </div>
-                <div className="text-2xl font-serif font-bold text-[#F2EFE9] mt-0.5">
+                <div className="text-2xl font-bold font-bold text-[#0F172A] mt-0.5">
                   {firm.aiRating}
-                  <span className="text-xs font-normal text-[#B4B0C2]">/100</span>
+                  <span className="text-xs font-normal text-[#475569]">/100</span>
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 text-xs">
               <div className="space-y-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#D6A86E] font-semibold">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#2563EB] font-semibold">
                   Recent Firm News
                 </span>
-                <p className="text-[#B4B0C2] leading-relaxed">
+                <p className="text-[#475569] leading-relaxed">
                   {firm.recentNews || "Active commercial & statutory representation."}
                 </p>
               </div>
 
               <div className="space-y-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#D6A86E] font-semibold">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#2563EB] font-semibold">
                   Notable Precedents &amp; Cases
                 </span>
-                <ul className="space-y-2 text-[#B4B0C2]">
+                <ul className="space-y-2 text-[#475569]">
                   {firm.notableCases.map((c, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="text-[#F2EFE9] font-bold mt-0.5">·</span>
+                      <span className="text-[#0F172A] font-bold mt-0.5">·</span>
                       <span>{c}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="space-y-2 p-4 rounded bg-[#131220] border border-[#2E2B44]">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#F2EFE9] font-semibold">
+              <div className="space-y-2 p-4 rounded bg-[#F8FAFC] border border-[#E2E8F0]">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#0F172A] font-semibold">
                   Chambers Contact Details
                 </span>
-                <div className="space-y-1.5 text-[#F2EFE9] pt-1">
+                <div className="space-y-1.5 text-[#0F172A] pt-1">
                   <p>
-                    <strong className="text-[#B4B0C2] font-normal">Tel:</strong> {firm.contact.phone}
+                    <strong className="text-[#475569] font-normal">Tel:</strong> {firm.contact.phone}
                   </p>
                   <p>
-                    <strong className="text-[#B4B0C2] font-normal">Email:</strong>{" "}
-                    <a href={`mailto:${firm.contact.email}`} className="text-[#F2EFE9] hover:underline">
+                    <strong className="text-[#475569] font-normal">Email:</strong>{" "}
+                    <a href={`mailto:${firm.contact.email}`} className="text-[#0F172A] hover:underline">
                       {firm.contact.email}
                     </a>
                   </p>
                   <p>
-                    <strong className="text-[#B4B0C2] font-normal">Address:</strong> {firm.contact.address}
+                    <strong className="text-[#475569] font-normal">Address:</strong> {firm.contact.address}
                   </p>
                 </div>
               </div>

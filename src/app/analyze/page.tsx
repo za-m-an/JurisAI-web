@@ -121,7 +121,7 @@ export default function DocumentAnalyzerPage() {
   if (loadingAuth) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-xs font-mono uppercase tracking-wider text-[#B4B0C2]">
+        <div className="text-xs font-mono uppercase tracking-wider text-[#475569]">
           Loading Document Analyzer...
         </div>
       </div>
@@ -130,14 +130,14 @@ export default function DocumentAnalyzerPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-10">
-      <div className="space-y-2 border-b border-white/[0.08] pb-6">
-        <span className="text-xs font-medium text-[#D6A86E]">
+      <div className="space-y-2 border-b border-[#E2E8F0] pb-6">
+        <span className="text-xs font-medium text-[#2563EB]">
           Statutory legal review
         </span>
-        <h1 className="text-3xl sm:text-4xl font-serif font-light text-[#F2EFE9]">
+        <h1 className="text-3xl sm:text-4xl font-bold text-[#0F172A]">
           Document Analyzer
         </h1>
-        <p className="text-sm text-[#B4B0C2] max-w-2xl">
+        <p className="text-sm text-[#475569] max-w-2xl">
           Upload a legal agreement, select the governing law for your jurisdiction,
           and provide any additional case context for a comprehensive statutory review.
         </p>
@@ -146,10 +146,10 @@ export default function DocumentAnalyzerPage() {
       {analyzing ? (
         <div className="glass-vellum rounded-xl p-8 sm:p-10 space-y-6">
           <div className="space-y-1">
-            <span className="text-xs font-medium text-[#D6A86E]">
+            <span className="text-xs font-medium text-[#2563EB]">
               Review in progress
             </span>
-            <h2 className="text-2xl font-serif font-light text-[#F2EFE9]">
+            <h2 className="text-2xl font-bold text-[#0F172A]">
               Examining Your Legal Document
             </h2>
           </div>
@@ -163,10 +163,10 @@ export default function DocumentAnalyzerPage() {
                   key={step.title}
                   className={`p-4 rounded-lg border editorial-transition flex items-start gap-4 ${
                     isCurrent
-                      ? "border-[#D6A86E] bg-[#D6A86E]/10"
+                      ? "border-[#2563EB] bg-[#EFF6FF]"
                       : isDone
-                      ? "border-white/[0.08] bg-[#131220]"
-                      : "border-white/[0.06] bg-[#1A1829] opacity-55"
+                      ? "border-[#E2E8F0] bg-[#F8FAFC]"
+                      : "border-[#E2E8F0] bg-[#FFFFFF] opacity-55"
                   }`}
                 >
                   <div
@@ -174,15 +174,15 @@ export default function DocumentAnalyzerPage() {
                       isDone
                         ? "bg-[#166534] text-white"
                         : isCurrent
-                        ? "bg-[#D6A86E] text-[#12111D] font-semibold"
-                        : "bg-[#131220] border border-white/[0.08] text-[#B4B0C2]"
+                        ? "bg-[#2563EB] text-white font-semibold"
+                        : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569]"
                     }`}
                   >
                     {isDone ? "✓" : `0${idx + 1}`}
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-[#F2EFE9]">{step.title}</h3>
-                    <p className="text-xs text-[#B4B0C2] mt-0.5">{step.desc}</p>
+                    <h3 className="text-sm font-semibold text-[#0F172A]">{step.title}</h3>
+                    <p className="text-xs text-[#475569] mt-0.5">{step.desc}</p>
                   </div>
                 </div>
               );
@@ -192,14 +192,14 @@ export default function DocumentAnalyzerPage() {
       ) : (
         <form onSubmit={handleSubmit} className="vellum-card rounded-xl p-6 sm:p-8 space-y-6">
           {error && (
-            <div className="p-3.5 rounded-lg bg-[#3B181C]/90 border border-[#6E2830] text-[#F5A3A8] text-xs font-medium">
+            <div className="p-3.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] text-xs font-medium">
               {error}
             </div>
           )}
 
           {/* 1. Governing Law Selection */}
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-[#F2EFE9]">
+            <label className="block text-xs font-medium text-[#0F172A]">
               1. Select Governing Law
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -214,17 +214,17 @@ export default function DocumentAnalyzerPage() {
                   onClick={() => setGoverningLaw(law.code)}
                   className={`p-3.5 rounded border text-left editorial-transition ${
                     governingLaw === law.code
-                      ? "border-[#D6A86E] bg-[#D6A86E]/10 ring-1 ring-[#D6A86E]"
-                      : "border-[#2E2B44] bg-[#131220] hover:bg-[#1A1829]"
+                      ? "border-[#2563EB] bg-[#EFF6FF] ring-1 ring-[#2563EB]"
+                      : "border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#FFFFFF]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#F2EFE9]">{law.title}</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1A1829] border border-[#2E2B44] text-[#B4B0C2]">
+                    <span className="text-xs font-semibold text-[#0F172A]">{law.title}</span>
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569]">
                       {law.code}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#B4B0C2] mt-1 leading-snug">{law.sub}</p>
+                  <p className="text-[11px] text-[#475569] mt-1 leading-snug">{law.sub}</p>
                 </button>
               ))}
             </div>
@@ -233,15 +233,15 @@ export default function DocumentAnalyzerPage() {
           {/* 2. Document Upload or Paste */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-medium text-[#F2EFE9]">
+              <label className="block text-xs font-medium text-[#0F172A]">
                 2. Upload Document or Paste Clauses
               </label>
-              <div className="inline-flex rounded-lg border border-[#2E2B44] bg-[#131220] p-0.5">
+              <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5">
                 <button
                   type="button"
                   onClick={() => setInputMode("file")}
                   className={`px-3 py-1 rounded-md text-xs font-medium editorial-transition ${
-                    inputMode === "file" ? "bg-[#1A1829] text-[#F2EFE9] shadow-sm" : "text-[#B4B0C2]"
+                    inputMode === "file" ? "bg-[#FFFFFF] text-[#0F172A] shadow-sm" : "text-[#475569]"
                   }`}
                 >
                   Upload File
@@ -250,7 +250,7 @@ export default function DocumentAnalyzerPage() {
                   type="button"
                   onClick={() => setInputMode("text")}
                   className={`px-3 py-1 rounded-md text-xs font-medium editorial-transition ${
-                    inputMode === "text" ? "bg-[#1A1829] text-[#F2EFE9] shadow-sm" : "text-[#B4B0C2]"
+                    inputMode === "text" ? "bg-[#FFFFFF] text-[#0F172A] shadow-sm" : "text-[#475569]"
                   }`}
                 >
                   Paste Text
@@ -268,8 +268,8 @@ export default function DocumentAnalyzerPage() {
                 onDrop={handleFileDrop}
                 className={`border-2 border-dashed rounded p-8 text-center editorial-transition ${
                   dragging
-                    ? "border-[#D6A86E] bg-[#D6A86E]/10"
-                    : "border-[#2E2B44] bg-[#131220] hover:border-[#D6A86E]/40"
+                    ? "border-[#2563EB] bg-[#EFF6FF]"
+                    : "border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#93C5FD]"
                 }`}
               >
                 <input
@@ -280,24 +280,24 @@ export default function DocumentAnalyzerPage() {
                   className="hidden"
                 />
                 <label htmlFor="doc-upload" className="cursor-pointer space-y-2 block">
-                  <div className="mx-auto w-10 h-10 rounded-full bg-[#1A1829] border border-[#2E2B44] flex items-center justify-center text-[#F2EFE9]">
+                  <div className="mx-auto w-10 h-10 rounded-full bg-[#FFFFFF] border border-[#E2E8F0] flex items-center justify-center text-[#0F172A]">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                     </svg>
                   </div>
                   {file ? (
                     <div className="space-y-0.5">
-                      <p className="text-sm font-semibold text-[#F2EFE9]">{file.name}</p>
-                      <p className="text-xs text-[#B4B0C2]">
+                      <p className="text-sm font-semibold text-[#0F172A]">{file.name}</p>
+                      <p className="text-xs text-[#475569]">
                         {(file.size / 1024).toFixed(1)} KB · Click to change file
                       </p>
                     </div>
                   ) : (
                     <div className="space-y-0.5">
-                      <p className="text-sm font-medium text-[#F2EFE9]">
+                      <p className="text-sm font-medium text-[#0F172A]">
                         Click to select or drag and drop your contract
                       </p>
-                      <p className="text-xs text-[#B4B0C2]">
+                      <p className="text-xs text-[#475569]">
                         Supports text-based PDF, DOCX, and TXT files (up to 4 MB)
                       </p>
                     </div>
@@ -311,9 +311,9 @@ export default function DocumentAnalyzerPage() {
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Paste the full agreement or disputed contract clauses here (minimum 200 characters)..."
-                  className="w-full px-4 py-3 rounded border border-[#2E2B44] bg-[#131220] text-sm text-[#F2EFE9] placeholder:text-[#B4B0C2] focus:outline-none focus:border-[#D6A86E] focus:bg-[#1A1829] editorial-transition"
+                  className="w-full px-4 py-3 rounded border border-[#E2E8F0] bg-[#F8FAFC] text-sm text-[#0F172A] placeholder:text-[#475569] focus:outline-none focus:border-[#2563EB] focus:bg-[#FFFFFF] editorial-transition"
                 />
-                <div className="text-right text-[11px] font-mono text-[#B4B0C2]">
+                <div className="text-right text-[11px] font-mono text-[#475569]">
                   {text.length} / 150,000 characters
                 </div>
               </div>
@@ -322,8 +322,8 @@ export default function DocumentAnalyzerPage() {
 
           {/* 3. Extra Context Prompt Box */}
           <div className="space-y-2">
-            <label htmlFor="extraContext" className="block text-xs font-medium text-[#F2EFE9]">
-              3. Extra Case Context &amp; Instructions <span className="text-[#B4B0C2] font-normal">(Optional)</span>
+            <label htmlFor="extraContext" className="block text-xs font-medium text-[#0F172A]">
+              3. Extra Case Context &amp; Instructions <span className="text-[#475569] font-normal">(Optional)</span>
             </label>
             <textarea
               id="extraContext"
@@ -331,14 +331,14 @@ export default function DocumentAnalyzerPage() {
               value={extraContext}
               onChange={(e) => setExtraContext(e.target.value)}
               placeholder="Describe your position (e.g., 'We are the distributor negotiating termination penalties and non-compete limits') or highlight specific clauses of concern..."
-              className="w-full px-4 py-3 rounded border border-[#2E2B44] bg-[#131220] text-sm text-[#F2EFE9] placeholder:text-[#B4B0C2] focus:outline-none focus:border-[#D6A86E] focus:bg-[#1A1829] editorial-transition"
+              className="w-full px-4 py-3 rounded border border-[#E2E8F0] bg-[#F8FAFC] text-sm text-[#0F172A] placeholder:text-[#475569] focus:outline-none focus:border-[#2563EB] focus:bg-[#FFFFFF] editorial-transition"
             />
           </div>
 
           <div className="pt-2 flex items-center justify-end">
             <button
               type="submit"
-              className="px-6 py-3 rounded bg-[#D6A86E] hover:bg-[#C49356] text-[#12111D] font-semibold text-sm font-medium editorial-transition shadow-sm"
+              className="px-6 py-3 rounded bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm font-medium editorial-transition shadow-sm"
             >
               Begin Legal Analysis
             </button>
