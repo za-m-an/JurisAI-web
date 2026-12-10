@@ -224,7 +224,8 @@ export async function getRagConfig(): Promise<{ baseUrl: string; apiKey: string;
   }
 
   await ensureMigrated();
-  const envUrl = (process.env.RAG_BASE_URL || "http://localhost:8001").trim().replace(/\/+$/, "");
+  const defaultProdUrl = process.env.VERCEL ? "https://jurisai-rag.onrender.com" : "http://localhost:8001";
+  const envUrl = (process.env.RAG_BASE_URL || defaultProdUrl).trim().replace(/\/+$/, "");
   const envKey = (process.env.RAG_API_KEY || "dev-rag-key").trim();
 
   const res = await query<{
@@ -352,7 +353,7 @@ export async function ragHealth(): Promise<{ health: RagHealthResponse; latencyM
   const t0 = Date.now();
   const health = await ragFetch<RagHealthResponse>("/health", {
     method: "GET",
-    timeoutMs: 10_000,
+    timeoutMs: 35_000,
     includeAuth: false,
   });
   return { health, latencyMs: Date.now() - t0 };
@@ -429,7 +430,7 @@ export async function ragChat(params: {
   return ragFetch<RagChatResponse>("/chat", {
     method: "POST",
     body: payload,
-    timeoutMs: 60_000,
+    timeoutMs: 240_000,
     includeAuth: true,
   });
 }
@@ -440,7 +441,7 @@ export async function ragVerifyCitation(
   const encoded = encodeURIComponent(citationString);
   return ragFetch<RagCitationLookupResponse>(`/citation/${encoded}`, {
     method: "GET",
-    timeoutMs: 10_000,
+    timeoutMs: 30_000,
     includeAuth: true,
   });
 }
