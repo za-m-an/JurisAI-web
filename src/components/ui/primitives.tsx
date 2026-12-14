@@ -22,8 +22,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const variants = {
       primary: "bg-[#7B1E22] hover:bg-[#64181B] text-white shadow-subtle border border-transparent",
       secondary: "bg-[#14181F] hover:bg-[#222834] text-white shadow-subtle border border-transparent",
-      outline: "bg-white hover:bg-paper-warm text-ink border border-hairline hover:border-hairline-dark shadow-subtle",
-      ghost: "bg-transparent hover:bg-black/5 text-ink-muted hover:text-ink",
+      outline: "bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--text)] border border-[var(--line)] hover:border-[var(--line-strong)] shadow-subtle",
+      ghost: "bg-transparent hover:bg-[var(--surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text)]",
       danger: "bg-rose-700 hover:bg-rose-800 text-white shadow-subtle border border-transparent",
     };
 
@@ -56,7 +56,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         <input
           id={inputId}
           ref={ref}
-          className={`w-full px-3 py-2 bg-white border ${
+          className={`w-full px-3 py-2 bg-[var(--surface)] border ${
             error ? "border-rose-400 focus:border-rose-600" : "border-hairline focus:border-accent"
           } rounded-md text-xs text-ink placeholder:text-ink-subtle shadow-subtle transition-colors duration-150 ${className}`}
           {...props}
@@ -88,7 +88,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         <select
           id={selectId}
           ref={ref}
-          className={`w-full px-3 py-2 bg-white border ${
+          className={`w-full px-3 py-2 bg-[var(--surface)] border ${
             error ? "border-rose-400 focus:border-rose-600" : "border-hairline focus:border-accent"
           } rounded-md text-xs text-ink shadow-subtle transition-colors duration-150 ${className}`}
           {...props}
@@ -160,7 +160,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className
 
 // 6. Table Primitives
 export const Table: React.FC<React.TableHTMLAttributes<HTMLTableElement>> = ({ className = "", children, ...props }) => (
-  <div className="w-full overflow-x-auto border border-hairline rounded-md bg-white shadow-subtle">
+  <div className="w-full overflow-x-auto border border-[var(--line)] rounded-md bg-[var(--surface)] shadow-subtle">
     <table className={`w-full text-left text-xs ${className}`} {...props}>
       {children}
     </table>

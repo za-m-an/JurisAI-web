@@ -61,7 +61,7 @@ export default function ConsoleUsersPage() {
 
   if (loading) {
     return (
-      <div className="py-16 text-center text-xs font-mono uppercase tracking-wider text-[#5C5A52]">
+      <div className="py-16 text-center text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">
         Loading Users...
       </div>
     );
@@ -69,20 +69,20 @@ export default function ConsoleUsersPage() {
 
   return (
     <div className="space-y-6 pb-10">
-      <div className="border-b border-[#D8D0BF] pb-5">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[#5F6224]">
+      <div className="border-b border-[var(--line)] pb-5">
+        <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
           Access Control
         </span>
-        <h1 className="text-3xl font-light text-[#101E33]">
+        <h1 className="text-3xl font-light text-[var(--text)]">
           Users &amp; Role Management
         </h1>
-        <p className="text-sm text-[#5C5A52]">
+        <p className="text-sm text-[var(--text-secondary)]">
           Manage account roles and access status across all registered users.
         </p>
       </div>
 
       {message && (
-        <div className="p-3 rounded-[4px] bg-[#F0FDF4] border border-[#BBF7D0] text-[#067647] text-xs font-medium">
+        <div className="p-3 rounded-[4px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
           {message}
         </div>
       )}
@@ -91,7 +91,7 @@ export default function ConsoleUsersPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-[#D8D0BF] bg-[#F6F1E7] text-[10px] font-mono uppercase tracking-wider text-[#5C5A52]">
+              <tr className="border-b border-[var(--line)] bg-[var(--bg)] text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
                 <th className="py-3.5 px-5">Name &amp; Email</th>
                 <th className="py-3.5 px-4">Organisation</th>
                 <th className="py-3.5 px-4">Role</th>
@@ -99,21 +99,21 @@ export default function ConsoleUsersPage() {
                 <th className="py-3.5 px-5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#D8D0BF]">
+            <tbody className="divide-y divide-[var(--line)]">
               {users.map((u) => (
-                <tr key={u.id} className="hover:bg-[#EFE7D8]/60">
+                <tr key={u.id} className="hover:bg-[var(--surface-raised)]/60">
                   <td className="py-3.5 px-5">
-                    <div className="font-medium text-[#101E33]">{u.fullName}</div>
-                    <div className="text-[11px] text-[#5C5A52]">{u.email}</div>
+                    <div className="font-medium text-[var(--text)]">{u.fullName}</div>
+                    <div className="text-[11px] text-[var(--text-secondary)]">{u.email}</div>
                   </td>
-                  <td className="py-3.5 px-4 text-[#5C5A52]">
+                  <td className="py-3.5 px-4 text-[var(--text-secondary)]">
                     {u.organisation || "—"}
                   </td>
                   <td className="py-3.5 px-4">
                     <select
                       value={u.role}
                       onChange={(e) => handleRoleChange(u.id, e.target.value)}
-                      className="px-2.5 py-1.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-xs font-medium text-[#101E33]"
+                      className="px-2.5 py-1.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-medium text-[var(--text)]"
                     >
                       <option value="common">Common</option>
                       <option value="business">Business</option>
@@ -125,8 +125,8 @@ export default function ConsoleUsersPage() {
                     <span
                       className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
                         u.isActive
-                          ? "bg-[#ECFDF3] text-[#067647] border-[#A7F3D0]"
-                          : "bg-[#FEF3F2] text-[#B42318] border-[#FECACA]"
+                          ? "bg-[var(--verified-bg)] text-[var(--verified-text)] border-[var(--verified-text)]/30"
+                          : "bg-[var(--risk-high-bg)] text-[var(--risk-high-text)] border-[var(--risk-high-text)]/30"
                       }`}
                     >
                       {u.isActive ? "Active" : "Suspended"}
@@ -136,7 +136,7 @@ export default function ConsoleUsersPage() {
                     <button
                       type="button"
                       onClick={() => handleToggleActive(u.id, !u.isActive)}
-                      className="text-xs font-medium text-[#101E33] hover:underline"
+                      className="text-xs font-medium text-[var(--text)] hover:underline"
                     >
                       {u.isActive ? "Suspend" : "Activate"}
                     </button>

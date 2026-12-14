@@ -82,7 +82,7 @@ export default function ProfileSettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[#5C5A52]">
+      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[var(--text-secondary)]">
         Loading Profile...
       </div>
     );
@@ -97,12 +97,12 @@ export default function ProfileSettingsPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 pb-10">
-      <div className="flex items-center justify-between border-b border-[#D8D0BF] pb-4">
+      <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
         <div>
-          <Link href="/settings" className="text-xs text-[#101E33] hover:underline">
+          <Link href="/settings" className="text-xs text-[var(--text)] hover:underline">
             &larr; Back to Settings
           </Link>
-          <h1 className="text-3xl font-light text-[#101E33] mt-1">
+          <h1 className="text-3xl font-light text-[var(--text)] mt-1">
             Profile &amp; Avatar
           </h1>
         </div>
@@ -110,32 +110,32 @@ export default function ProfileSettingsPage() {
 
       <form onSubmit={handleSave} className="vellum-card rounded p-6 sm:p-8 space-y-6">
         {message && (
-          <div className="p-3 rounded-[4px] bg-[#F0FDF4] border border-[#BBF7D0] text-[#067647] text-xs font-medium">
+          <div className="p-3 rounded-[4px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
             {message}
           </div>
         )}
         {error && (
-          <div className="p-3 rounded-[4px] bg-[#FEF3F2] border border-[#FECACA] text-[#B42318] text-xs font-medium">
+          <div className="p-3 rounded-[4px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
             {error}
           </div>
         )}
 
         {/* Avatar Upload */}
-        <div className="flex items-center gap-5 pb-5 border-b border-[#D8D0BF]">
+        <div className="flex items-center gap-5 pb-5 border-b border-[var(--line)]">
           {avatarUrl ? (
             <img
               src={avatarUrl}
               alt="Profile Avatar"
-              className="w-16 h-16 rounded-full object-cover border border-[#D8D0BF]"
+              className="w-16 h-16 rounded-full object-cover border border-[var(--line)]"
             />
           ) : (
-            <div className="w-16 h-16 rounded-full bg-[#101E33] text-[#F6F1E7] font-semibold font-light text-xl font-semibold flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold font-light text-xl font-semibold flex items-center justify-center">
               {initials}
             </div>
           )}
           <div className="space-y-2">
             <div className="flex items-center gap-3">
-              <label className="px-3.5 py-1.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] hover:bg-[#FFFCF6] text-xs font-medium text-[#101E33] cursor-pointer editorial-transition">
+              <label className="px-3.5 py-1.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--text)] cursor-pointer editorial-transition">
                 Upload Image
                 <input
                   type="file"
@@ -148,45 +148,45 @@ export default function ProfileSettingsPage() {
                 <button
                   type="button"
                   onClick={() => setAvatarUrl(null)}
-                  className="text-xs text-[#B42318] hover:underline"
+                  className="text-xs text-[var(--risk-high-text)] hover:underline"
                 >
                   Remove
                 </button>
               )}
             </div>
-            <p className="text-[11px] text-[#5C5A52]">PNG, JPG, or WebP up to 1 MB.</p>
+            <p className="text-[11px] text-[var(--text-secondary)]">PNG, JPG, or WebP up to 1 MB.</p>
           </div>
         </div>
 
         <div className="space-y-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#101E33]">Full Name</label>
+            <label className="block text-xs font-medium text-[var(--text)]">Full Name</label>
             <input
               type="text"
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm text-[#101E33]"
+              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#101E33]">Organisation</label>
+            <label className="block text-xs font-medium text-[var(--text)]">Organisation</label>
             <input
               type="text"
               value={organisation}
               onChange={(e) => setOrganisation(e.target.value)}
               placeholder="Optional company or chambers name"
-              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm text-[#101E33]"
+              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#101E33]">Primary Region / Jurisdiction</label>
+            <label className="block text-xs font-medium text-[var(--text)]">Primary Region / Jurisdiction</label>
             <select
               value={region}
               onChange={(e) => setRegion(e.target.value as "BD" | "US" | "EU")}
-              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm text-[#101E33]"
+              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)]"
             >
               <option value="BD">Bangladesh (BD)</option>
               <option value="US">United States (US)</option>
@@ -199,7 +199,7 @@ export default function ProfileSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white font-semibold text-xs font-medium editorial-transition"
+            className="px-5 py-2.5 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium editorial-transition"
           >
             {saving ? "Saving..." : "Save Profile"}
           </button>

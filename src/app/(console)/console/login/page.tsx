@@ -170,20 +170,20 @@ export default function ConsoleLoginPage() {
 
   return (
     <div className="w-full max-w-md vellum-card rounded p-8 sm:p-10 space-y-6">
-      <div className="space-y-2 border-b border-[#D8D0BF] pb-5">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[#5F6224]">
+      <div className="space-y-2 border-b border-[var(--line)] pb-5">
+        <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
           Executive Gate
         </span>
-        <h1 className="text-3xl font-light text-[#101E33]">
+        <h1 className="text-3xl font-light text-[var(--text)]">
           Admin Console Sign In
         </h1>
-        <p className="text-xs text-[#5C5A52]">
+        <p className="text-xs text-[var(--text-secondary)]">
           Restricted administrative access with multi-factor verification.
         </p>
       </div>
 
       {error && (
-        <div className="p-3.5 rounded-[4px] bg-[#FEF3F2] border border-[#FECACA] text-[#B42318] text-xs font-medium">
+        <div className="p-3.5 rounded-[4px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
           {error}
         </div>
       )}
@@ -192,7 +192,7 @@ export default function ConsoleLoginPage() {
       {step === "credentials" && (
         <form onSubmit={handleCredentialsSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#101E33]">
+            <label className="block text-xs font-medium text-[var(--text)]">
               Administrator Email
             </label>
             <input
@@ -200,12 +200,12 @@ export default function ConsoleLoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm text-[#101E33] focus:outline-none focus:border-[#101E33] focus:bg-[#FFFCF6] editorial-transition"
+              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
               placeholder="admin@juris.local"
             />
           </div>
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#101E33]">
+            <label className="block text-xs font-medium text-[var(--text)]">
               Password
             </label>
             <input
@@ -213,13 +213,13 @@ export default function ConsoleLoginPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm text-[#101E33] focus:outline-none focus:border-[#101E33] focus:bg-[#FFFCF6] editorial-transition"
+              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white font-semibold text-sm font-medium editorial-transition shadow-sm"
+            className="w-full py-2.5 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-sm font-medium editorial-transition shadow-sm"
           >
             {loading ? "Authenticating..." : "Continue"}
           </button>
@@ -231,7 +231,7 @@ export default function ConsoleLoginPage() {
         <form onSubmit={handleTotpSubmit} className="space-y-4">
           {!useRecovery ? (
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#101E33]">
+              <label className="block text-xs font-medium text-[var(--text)]">
                 6-Digit Authenticator Code
               </label>
               <input
@@ -240,17 +240,17 @@ export default function ConsoleLoginPage() {
                 maxLength={6}
                 value={totpCode}
                 onChange={(e) => setTotpCode(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-[#101E33] text-center tracking-widest font-mono text-lg focus:outline-none focus:border-[#101E33]"
+                className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] text-center tracking-widest font-mono text-lg focus:outline-none focus:border-[var(--olive)]"
                 placeholder="000000"
                 autoFocus
               />
-              <p className="text-[11px] text-[#5C5A52]">
+              <p className="text-[11px] text-[var(--text-secondary)]">
                 Enter the active 6-digit code from your authenticator app.
               </p>
             </div>
           ) : (
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#101E33]">
+              <label className="block text-xs font-medium text-[var(--text)]">
                 Emergency Recovery Code
               </label>
               <input
@@ -258,7 +258,7 @@ export default function ConsoleLoginPage() {
                 required
                 value={recoveryCode}
                 onChange={(e) => setRecoveryCode(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-[#101E33] font-mono text-sm uppercase tracking-wider text-center focus:outline-none focus:border-[#101E33]"
+                className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] font-mono text-sm uppercase tracking-wider text-center focus:outline-none focus:border-[var(--olive)]"
                 placeholder="XXXXX-XXXXX"
                 autoFocus
               />
@@ -268,16 +268,16 @@ export default function ConsoleLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white font-semibold text-sm font-medium editorial-transition"
+            className="w-full py-2.5 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-sm font-medium editorial-transition"
           >
             {loading ? "Verifying..." : "Verify & Sign In"}
           </button>
 
-          <div className="flex items-center justify-between text-xs text-[#5C5A52]">
+          <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
             <button
               type="button"
               onClick={() => setUseRecovery(!useRecovery)}
-              className="hover:text-[#101E33] underline"
+              className="hover:text-[var(--text)] underline"
             >
               {useRecovery ? "Use Authenticator App" : "Use Recovery Code"}
             </button>
@@ -288,7 +288,7 @@ export default function ConsoleLoginPage() {
                 setTotpCode("");
                 setRecoveryCode("");
               }}
-              className="hover:text-[#101E33]"
+              className="hover:text-[var(--text)]"
             >
               Back
             </button>
@@ -299,24 +299,24 @@ export default function ConsoleLoginPage() {
       {/* Step 3: Mandatory TOTP Enrollment */}
       {step === "enroll" && enrollData && (
         <form onSubmit={handleConfirmEnrollment} className="space-y-4">
-          <div className="p-4 bg-[#F6F1E7] border border-[#D8D0BF] rounded text-xs space-y-3">
-            <p className="text-[#101E33] font-medium">
+          <div className="p-4 bg-[var(--bg)] border border-[var(--line)] rounded text-xs space-y-3">
+            <p className="text-[var(--text)] font-medium">
               Two-factor authentication is required for administrative access.
             </p>
-            <div className="flex justify-center p-2 bg-[#FFFCF6] rounded-[4px] border border-[#D8D0BF]">
+            <div className="flex justify-center p-2 bg-[var(--surface)] rounded-[4px] border border-[var(--line)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={enrollData.qrCodeDataUrl} alt="TOTP QR Code" className="w-40 h-40" />
             </div>
             <div>
-              <div className="text-[10px] text-[#5C5A52] font-mono uppercase">Manual Secret Key:</div>
-              <div className="font-mono text-xs font-semibold text-[#101E33] select-all break-all">
+              <div className="text-[10px] text-[var(--text-secondary)] font-mono uppercase">Manual Secret Key:</div>
+              <div className="font-mono text-xs font-semibold text-[var(--text)] select-all break-all">
                 {enrollData.secret}
               </div>
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#101E33]">
+            <label className="block text-xs font-medium text-[var(--text)]">
               Confirm 6-Digit Code
             </label>
             <input
@@ -325,7 +325,7 @@ export default function ConsoleLoginPage() {
               maxLength={6}
               value={enrollCode}
               onChange={(e) => setEnrollCode(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-center font-mono text-base tracking-widest"
+              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-center font-mono text-base tracking-widest"
               placeholder="000000"
             />
           </div>
@@ -333,7 +333,7 @@ export default function ConsoleLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white font-semibold text-sm font-medium"
+            className="w-full py-2.5 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-sm font-medium"
           >
             {loading ? "Activating..." : "Activate Two-Factor"}
           </button>
@@ -343,18 +343,18 @@ export default function ConsoleLoginPage() {
       {/* Step 4: Recovery Codes Display */}
       {step === "recovery_display" && (
         <div className="space-y-4">
-          <div className="p-4 bg-[#F0FDF4] border border-[#BBF7D0] rounded space-y-1.5">
-            <h2 className="text-xs font-mono font-bold uppercase text-[#067647]">
+          <div className="p-4 bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 rounded space-y-1.5">
+            <h2 className="text-xs font-mono font-bold uppercase text-[var(--verified-text)]">
               Save Emergency Recovery Codes
             </h2>
-            <p className="text-[11px] text-[#067647]/80">
+            <p className="text-[11px] text-[var(--verified-text)]/80">
               Each code can be used once if your authenticator device is lost.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 p-3 bg-[#F6F1E7] border border-[#D8D0BF] rounded font-mono text-xs text-center text-[#101E33]">
+          <div className="grid grid-cols-2 gap-2 p-3 bg-[var(--bg)] border border-[var(--line)] rounded font-mono text-xs text-center text-[var(--text)]">
             {savedRecoveryCodes.map((c, i) => (
-              <div key={i} className="p-1.5 bg-[#FFFCF6] border border-[#D8D0BF] rounded select-all">
+              <div key={i} className="p-1.5 bg-[var(--surface)] border border-[var(--line)] rounded select-all">
                 {c}
               </div>
             ))}
@@ -363,7 +363,7 @@ export default function ConsoleLoginPage() {
           <button
             type="button"
             onClick={() => router.replace("/console")}
-            className="w-full py-2.5 rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white font-semibold text-sm font-medium"
+            className="w-full py-2.5 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-sm font-medium"
           >
             I Have Saved These Codes — Enter Console
           </button>
@@ -373,11 +373,11 @@ export default function ConsoleLoginPage() {
       {/* Step 5: Forced Password Change */}
       {step === "change_password" && (
         <form onSubmit={handlePasswordChangeSubmit} className="space-y-4">
-          <div className="p-3 bg-[#FFFAEB] border border-[#FDE68A] rounded-[4px] text-xs text-[#92400E]">
+          <div className="p-3 bg-[var(--risk-moderate-bg)] border border-[var(--risk-moderate-text)]/30 rounded-[4px] text-xs text-[#92400E]">
             Initial setup requires updating the temporary administrator password.
           </div>
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#101E33]">
+            <label className="block text-xs font-medium text-[var(--text)]">
               New Password (min 10 chars, letter + digit)
             </label>
             <input
@@ -385,11 +385,11 @@ export default function ConsoleLoginPage() {
               required
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm"
+              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm"
             />
           </div>
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#101E33]">
+            <label className="block text-xs font-medium text-[var(--text)]">
               Confirm New Password
             </label>
             <input
@@ -397,13 +397,13 @@ export default function ConsoleLoginPage() {
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm"
+              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white font-semibold text-sm font-medium"
+            className="w-full py-2.5 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-sm font-medium"
           >
             {loading ? "Updating..." : "Update Password & Enter Console"}
           </button>

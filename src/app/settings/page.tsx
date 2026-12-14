@@ -3,9 +3,11 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTheme, ThemePreference } from "@/components/theme-provider";
 
 export default function SettingsHubPage() {
   const router = useRouter();
+  const { preference, resolved, setPreference } = useTheme();
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<{
     fullName: string;
@@ -32,7 +34,7 @@ export default function SettingsHubPage() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-xs font-mono uppercase tracking-wider text-[#5C5A52]">
+        <div className="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">
           Loading Settings...
         </div>
       </div>
@@ -72,38 +74,88 @@ export default function SettingsHubPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-10">
-      <div className="space-y-2 border-b border-[#D8D0BF] pb-6">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[#5F6224]">
+      <div className="space-y-2 border-b border-[var(--line)] pb-6">
+        <span className="text-xs font-mono uppercase tracking-[0.16em] text-[var(--olive)]">
           Preferences
         </span>
-        <h1 className="text-3xl sm:text-4xl font-light text-[#101E33]">
+        <h1 className="text-3xl sm:text-4xl font-light text-[var(--text)]">
           Account Settings
         </h1>
-        <p className="text-sm text-[#5C5A52]">
-          Select a section below to manage your profile, language, subscription, or security.
+        <p className="text-sm text-[var(--text-secondary)]">
+          Manage appearance, profile, language, subscription, and account security.
         </p>
       </div>
+
+      {/* Appearance Section (Dark default / Light / System) */}
+      <section className="vellum-card p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--line)] pb-4">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-[0.14em] text-[var(--olive)]">
+              Appearance
+            </span>
+            <h2 className="text-xl font-normal text-[var(--text)] mt-0.5">
+              Interface Theme
+            </h2>
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+              Deep legal navy dark mode is the default. Changes persist across sessions and open tabs.
+            </p>
+          </div>
+          <span className="text-xs font-mono text-[var(--text-muted)]">
+            Active: <strong className="text-[var(--text)] capitalize">{resolved}</strong>
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Interface theme">
+          {([
+            { id: "dark" as ThemePreference, label: "Dark (Default)", desc: "Deep legal navy surfaces for focused reading" },
+            { id: "light" as ThemePreference, label: "Light", desc: "Warm editorial cream paper and charcoal ink" },
+            { id: "system" as ThemePreference, label: "System", desc: "Match your operating system preference" },
+          ]).map((opt) => {
+            const active = preference === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setPreference(opt.id)}
+                className={`p-4 rounded-[4px] border text-left min-h-[44px] editorial-transition ${
+                  active
+                    ? "border-[var(--olive)] bg-[var(--surface-selected)]"
+                    : "border-[var(--line)] bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)]"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-medium text-[var(--text)]">{opt.label}</span>
+                  <span className={`w-2.5 h-2.5 rounded-full ${active ? "bg-[var(--olive)]" : "border border-[var(--line-strong)]"}`} />
+                </div>
+                <p className="text-xs text-[var(--text-secondary)] mt-1">{opt.desc}</p>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {sections.map((sec) => (
           <Link
             key={sec.href}
             href={sec.href}
-            className="vellum-card rounded p-6 flex flex-col justify-between hover:border-[#101E33]/50 editorial-transition group"
+            className="vellum-card rounded p-6 flex flex-col justify-between hover:border-[var(--olive)]/50 editorial-transition group"
           >
             <div className="space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#5F6224]">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--olive)]">
                 {sec.tag}
               </span>
-              <h2 className="font-light text-xl font-medium text-[#101E33] group-hover:text-[#101E33] editorial-transition">
+              <h2 className="font-light text-xl font-medium text-[var(--text)] group-hover:text-[var(--text)] editorial-transition">
                 {sec.title}
               </h2>
-              <p className="text-xs text-[#5C5A52] leading-relaxed">{sec.desc}</p>
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{sec.desc}</p>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-[#D8D0BF] flex items-center justify-between text-xs">
-              <span className="font-mono text-[11px] text-[#5C5A52]">{sec.current}</span>
-              <span className="font-medium text-[#101E33]">Open &rarr;</span>
+            <div className="mt-6 pt-4 border-t border-[var(--line)] flex items-center justify-between text-xs">
+              <span className="font-mono text-[11px] text-[var(--text-secondary)]">{sec.current}</span>
+              <span className="font-medium text-[var(--text)]">Open &rarr;</span>
             </div>
           </Link>
         ))}

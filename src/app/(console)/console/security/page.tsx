@@ -36,49 +36,49 @@ export default function ConsoleSecurityPage() {
 
   return (
     <div className="max-w-2xl space-y-6 pb-10">
-      <div className="border-b border-[#D8D0BF] pb-5">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[#5F6224]">
+      <div className="border-b border-[var(--line)] pb-5">
+        <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
           Account Protection
         </span>
-        <h1 className="text-3xl font-light text-[#101E33]">
+        <h1 className="text-3xl font-light text-[var(--text)]">
           Administrator Security
         </h1>
       </div>
 
       {message && (
-        <div className="p-3 rounded-[4px] bg-[#F0FDF4] border border-[#BBF7D0] text-[#067647] text-xs font-medium">
+        <div className="p-3 rounded-[4px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
           {message}
         </div>
       )}
       {error && (
-        <div className="p-3 rounded-[4px] bg-[#FEF3F2] border border-[#FECACA] text-[#B42318] text-xs font-medium">
+        <div className="p-3 rounded-[4px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
           {error}
         </div>
       )}
 
       <div className="vellum-card rounded p-6 flex items-center justify-between">
         <div>
-          <h2 className="font-bold text-lg font-medium text-[#101E33]">
+          <h2 className="font-bold text-lg font-medium text-[var(--text)]">
             Two-Factor Authentication
           </h2>
-          <p className="text-xs text-[#5C5A52]">
+          <p className="text-xs text-[var(--text-secondary)]">
             {info?.totpEnabled ? "Active and protecting this console account." : "Not enrolled yet."}
           </p>
         </div>
-        <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded bg-[#F0FDF4] text-[#067647] border border-[#BBF7D0]">
+        <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded bg-[var(--verified-bg)] text-[var(--verified-text)] border border-[var(--verified-text)]/30">
           {info?.totpEnabled ? "Enabled" : "Optional"}
         </span>
       </div>
 
       <form onSubmit={handlePasswordUpdate} className="vellum-card rounded p-6 space-y-4">
-        <h2 className="font-bold text-lg font-medium text-[#101E33]">Change Password</h2>
+        <h2 className="font-bold text-lg font-medium text-[var(--text)]">Change Password</h2>
         <input
           type="password"
           required
           placeholder="Current Password"
           value={currentPassword}
           onChange={(e) => setCurrentPassword(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm"
+          className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm"
         />
         <input
           type="password"
@@ -86,11 +86,11 @@ export default function ConsoleSecurityPage() {
           placeholder="New Password (min 10 chars, letter & digit)"
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm"
+          className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm"
         />
         <button
           type="submit"
-          className="px-5 py-2.5 rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white font-semibold text-xs font-medium"
+          className="px-5 py-2.5 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium"
         >
           Update Password
         </button>

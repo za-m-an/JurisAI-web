@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useTheme, ThemePreference } from "@/components/theme-provider";
 
 interface UserProfile {
   id: string;
@@ -19,6 +20,7 @@ interface UserProfile {
 export default function Navigation() {
   const pathname = usePathname();
   const router = useRouter();
+  const { preference, resolved, setPreference, cycleTheme } = useTheme();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -26,6 +28,7 @@ export default function Navigation() {
   const [loading, setLoading] = useState(true);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const drawerCloseRef = useRef<HTMLButtonElement>(null);
 
   const isConsole = pathname.startsWith("/console");
 
@@ -55,11 +58,17 @@ export default function Navigation() {
   }, [pathname, isConsole]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (drawerOpen) {
+      drawerCloseRef.current?.focus();
+    }
+  }, [drawerOpen]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -117,44 +126,51 @@ export default function Navigation() {
     pathname.startsWith(`${href}/`) ||
     (href === "/analyze" && pathname.startsWith("/analyses"));
 
+  const themeLabel =
+    preference === "system"
+      ? `Theme: System (${resolved})`
+      : preference === "dark"
+      ? "Theme: Dark"
+      : "Theme: Light";
+
   return (
     <>
       <header
         className={`sticky top-0 z-40 no-print w-full editorial-transition ${
           scrolled
-            ? "bg-[#F6F1E7]/95 backdrop-blur-md border-b border-[#D8D0BF]"
-            : "bg-[#F6F1E7]/80 border-b border-transparent"
+            ? "bg-[var(--bg)]/95 backdrop-blur-md border-b border-[var(--line)]"
+            : "bg-[var(--bg)] border-b border-[var(--line)]/60"
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-[clamp(20px,5vw,72px)] h-16 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] h-16 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-6 lg:gap-9 min-w-0">
             <Link
               href={user && !isAdmin ? "/dashboard" : "/"}
-              className="flex items-center gap-3 group"
+              className="flex items-center gap-2.5 shrink-0"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logo.jpg"
                 alt="Juris AI"
-                className="w-8 h-8 rounded-[2px] object-cover border border-[#D8D0BF]"
+                className="w-8 h-8 rounded-[2px] object-cover border border-[var(--line-strong)]"
               />
-              <span className="text-lg font-medium tracking-tight text-[#101E33]">
+              <span className="text-base sm:text-lg font-medium tracking-tight text-[var(--text)] whitespace-nowrap">
                 Juris AI
               </span>
             </Link>
 
-            {/* Visible product navigation on desktop (>= 1024px) */}
-            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
               {productLinks.map((item) => {
                 const active = isActive(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`relative py-1 text-sm editorial-transition ${
+                    aria-current={active ? "page" : undefined}
+                    className={`relative py-1.5 text-sm whitespace-nowrap editorial-transition ${
                       active
-                        ? "text-[#101E33] font-medium after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[1.5px] after:bg-[#7A7D2E]"
-                        : "text-[#5C5A52] hover:text-[#101E33]"
+                        ? "text-[var(--text)] font-medium after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:bg-[var(--olive)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text)]"
                     }`}
                   >
                     {item.label}
@@ -164,119 +180,147 @@ export default function Navigation() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-4">
-            {user && !isAdmin && (
-              <Link
-                href="/settings"
-                className={`hidden lg:inline-block text-sm editorial-transition ${
-                  pathname.startsWith("/settings")
-                    ? "text-[#101E33] font-medium underline underline-offset-4 decoration-[#7A7D2E]"
-                    : "text-[#5C5A52] hover:text-[#101E33]"
-                }`}
-              >
-                Settings
-              </Link>
-            )}
+          {/* Stable right-hand slot to avoid hydration layout shift */}
+          <div className="flex items-center justify-end gap-2 sm:gap-3 shrink-0 min-w-[140px] sm:min-w-[200px]">
+            <button
+              type="button"
+              onClick={cycleTheme}
+              aria-label={`Switch theme. Current: ${themeLabel}`}
+              title={themeLabel}
+              className="min-w-[44px] min-h-[44px] px-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text)] flex items-center justify-center gap-1.5 text-xs font-mono editorial-transition"
+            >
+              {resolved === "dark" ? (
+                <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                </svg>
+              ) : (
+                <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              )}
+              <span className="hidden xl:inline capitalize">{preference}</span>
+            </button>
 
-            {!loading && !user && (
+            {loading ? (
+              <div className="h-[44px] w-[108px] rounded-[4px] bg-[var(--surface-raised)] border border-[var(--line)]" aria-hidden="true" />
+            ) : !user ? (
               <Link
                 href="/login"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white text-sm font-semibold editorial-transition"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:px-5 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-xs sm:text-sm font-semibold whitespace-nowrap editorial-transition"
               >
                 <span>Get Started</span>
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
               </Link>
-            )}
-
-            {!loading && user && (
-              <div className="relative" ref={menuRef}>
-                <button
-                  type="button"
-                  onClick={() => setMenuOpen((o) => !o)}
-                  className="flex items-center gap-2.5 min-h-[44px] pl-1.5 pr-3 py-1 rounded-[4px] border border-[#D8D0BF] bg-[#FFFCF6] hover:border-[#101E33] editorial-transition"
-                  aria-label="Account menu"
-                  aria-expanded={menuOpen}
-                >
-                  {user.avatarUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={user.avatarUrl}
-                      alt={user.fullName}
-                      className="w-7 h-7 rounded-[2px] object-cover"
-                    />
-                  ) : (
-                    <span className="w-7 h-7 rounded-[2px] bg-[#101E33] text-[#F6F1E7] text-xs font-mono font-medium flex items-center justify-center">
-                      {initials}
-                    </span>
-                  )}
-                  <span className="hidden sm:inline text-xs font-medium text-[#171713] max-w-[120px] truncate">
-                    {user.fullName}
-                  </span>
-                </button>
-
-                {menuOpen && (
-                  <div className="absolute right-0 mt-2 w-60 bg-[#FFFCF6] border border-[#D8D0BF] rounded-[4px] shadow-[0_18px_50px_rgba(16,30,51,0.12)] py-1.5 z-50">
-                    <div className="px-4 py-2.5 border-b border-[#D8D0BF]">
-                      <p className="text-xs font-medium text-[#101E33] truncate">{user.fullName}</p>
-                      <p className="text-xs text-[#5C5A52] truncate">{user.email}</p>
-                      <span className="inline-block mt-1.5 text-[11px] font-mono uppercase tracking-[0.12em] px-2 py-0.5 rounded-full border border-[#D8D0BF] bg-[#EFE7D8] text-[#101E33]">
-                        {user.region || "BD"} · {user.subscriptionTier || "Standard"}
-                      </span>
-                    </div>
-                    <Link
-                      href="/dashboard"
-                      onClick={() => setMenuOpen(false)}
-                      className="block px-4 py-2 text-xs text-[#171713] hover:bg-[#EFE7D8]"
-                    >
-                      Chambers Overview
-                    </Link>
-                    <Link
-                      href="/settings/profile"
-                      onClick={() => setMenuOpen(false)}
-                      className="block px-4 py-2 text-xs text-[#171713] hover:bg-[#EFE7D8]"
-                    >
-                      Profile &amp; Preferences
-                    </Link>
-                    <Link
-                      href="/settings/subscription"
-                      onClick={() => setMenuOpen(false)}
-                      className="block px-4 py-2 text-xs text-[#171713] hover:bg-[#EFE7D8]"
-                    >
-                      Billing &amp; Usage
-                    </Link>
-                    <Link
-                      href="/settings"
-                      onClick={() => setMenuOpen(false)}
-                      className="block px-4 py-2 text-xs text-[#171713] hover:bg-[#EFE7D8]"
-                    >
-                      All Settings
-                    </Link>
-                    <div className="border-t border-[#D8D0BF] mt-1 pt-1">
-                      <button
-                        type="button"
-                        onClick={handleSignOut}
-                        className="w-full text-left px-4 py-2 text-xs text-[#B42318] hover:bg-[#FEF3F2] font-medium"
-                      >
-                        Sign Out
-                      </button>
-                    </div>
-                  </div>
+            ) : (
+              <>
+                {!isAdmin && (
+                  <Link
+                    href="/settings"
+                    aria-current={pathname.startsWith("/settings") ? "page" : undefined}
+                    className={`hidden lg:inline-flex items-center min-h-[44px] px-2 text-sm editorial-transition ${
+                      pathname.startsWith("/settings")
+                        ? "text-[var(--text)] font-medium underline underline-offset-4 decoration-[var(--olive)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text)]"
+                    }`}
+                  >
+                    Settings
+                  </Link>
                 )}
-              </div>
+
+                <div className="relative" ref={menuRef}>
+                  <button
+                    type="button"
+                    onClick={() => setMenuOpen((o) => !o)}
+                    className="flex items-center gap-2 min-h-[44px] pl-1.5 pr-2.5 py-1 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--line-strong)] editorial-transition"
+                    aria-label="Account menu"
+                    aria-expanded={menuOpen}
+                  >
+                    {user.avatarUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={user.avatarUrl}
+                        alt={user.fullName}
+                        className="w-7 h-7 rounded-[2px] object-cover shrink-0"
+                      />
+                    ) : (
+                      <span className="w-7 h-7 rounded-[2px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--line-strong)] text-xs font-mono font-medium flex items-center justify-center shrink-0">
+                        {initials}
+                      </span>
+                    )}
+                    <span className="hidden sm:inline text-xs font-medium text-[var(--text)] max-w-[96px] xl:max-w-[140px] truncate">
+                      {user.fullName}
+                    </span>
+                  </button>
+
+                  {menuOpen && (
+                    <div className="absolute right-0 mt-2 w-64 bg-[var(--surface)] border border-[var(--line-strong)] rounded-[4px] shadow-[0_18px_46px_var(--shadow)] py-1.5 z-50">
+                      <div className="px-4 py-2.5 border-b border-[var(--line)]">
+                        <p className="text-xs font-medium text-[var(--text)] truncate">{user.fullName}</p>
+                        <p className="text-xs text-[var(--text-muted)] truncate">{user.email}</p>
+                        <span className="inline-block mt-1.5 text-[11px] font-mono uppercase tracking-[0.12em] px-2 py-0.5 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)] text-[var(--olive)]">
+                          {user.region || "BD"} · {user.subscriptionTier || "Standard"}
+                        </span>
+                      </div>
+
+                      <div className="px-4 py-2 border-b border-[var(--line)]">
+                        <span className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--text-muted)] mb-1.5">
+                          Appearance
+                        </span>
+                        <div className="grid grid-cols-3 gap-1" role="radiogroup" aria-label="Theme preference">
+                          {(["dark", "light", "system"] as ThemePreference[]).map((opt) => (
+                            <button
+                              key={opt}
+                              type="button"
+                              role="radio"
+                              aria-checked={preference === opt}
+                              onClick={() => setPreference(opt)}
+                              className={`py-1.5 rounded-[2px] text-[11px] font-mono capitalize editorial-transition ${
+                                preference === opt
+                                  ? "bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)]"
+                                  : "text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)] border border-transparent"
+                              }`}
+                            >
+                              {opt}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="block px-4 py-2 text-xs text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)]">
+                        Chambers Overview
+                      </Link>
+                      <Link href="/settings/profile" onClick={() => setMenuOpen(false)} className="block px-4 py-2 text-xs text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)]">
+                        Profile &amp; Preferences
+                      </Link>
+                      <Link href="/settings/subscription" onClick={() => setMenuOpen(false)} className="block px-4 py-2 text-xs text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)]">
+                        Billing &amp; Usage
+                      </Link>
+                      <Link href="/settings" onClick={() => setMenuOpen(false)} className="block px-4 py-2 text-xs text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)]">
+                        All Settings
+                      </Link>
+                      <div className="border-t border-[var(--line)] mt-1 pt-1">
+                        <button
+                          type="button"
+                          onClick={handleSignOut}
+                          className="w-full text-left px-4 py-2 text-xs text-[var(--risk-high-text)] hover:bg-[var(--risk-high-bg)] font-medium"
+                        >
+                          Sign Out
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </>
             )}
 
-            {/* Mobile / Tablet Menu Button (< 1024px) */}
             <button
               ref={menuBtnRef}
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[4px] border border-[#D8D0BF] text-[#101E33] hover:bg-[#EFE7D8] editorial-transition"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[4px] border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--surface-hover)] editorial-transition"
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
             >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             </button>
@@ -284,76 +328,94 @@ export default function Navigation() {
         </div>
       </header>
 
-      {/* Full-Height Navy Editorial Drawer */}
+      {/* Full-Height Editorial Mobile Drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Site navigation">
           <div
-            className="fixed inset-0 bg-[#101E33]/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-[var(--overlay)] backdrop-blur-sm"
             onClick={() => {
               setDrawerOpen(false);
               menuBtnRef.current?.focus();
             }}
           />
-          <div className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[#101E33] text-[#F6F1E7] border-l border-[#1B2F4D] flex flex-col justify-between p-6 overflow-y-auto">
+          <div className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[var(--bg-deep)] text-[var(--text)] border-l border-[var(--line-strong)] flex flex-col justify-between p-6 overflow-y-auto">
             <div className="space-y-8">
-              <div className="flex items-center justify-between pb-4 border-b border-[#F6F1E7]/15">
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A6A84F]">
+              <div className="flex items-center justify-between pb-4 border-b border-[var(--line)]">
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)]">
                   Juris AI Navigation
                 </span>
                 <button
+                  ref={drawerCloseRef}
                   type="button"
                   onClick={() => {
                     setDrawerOpen(false);
                     menuBtnRef.current?.focus();
                   }}
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[4px] border border-[#F6F1E7]/20 text-[#F6F1E7] hover:bg-[#1B2F4D]"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[4px] border border-[var(--line-strong)] text-[var(--text)] hover:bg-[var(--surface-hover)]"
                   aria-label="Close navigation menu"
                 >
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
               </div>
 
-              <nav className="divide-y divide-[#F6F1E7]/15">
+              <nav className="divide-y divide-[var(--line)]" aria-label="Mobile navigation">
                 {productLinks.map((item, idx) => (
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
                     onClick={() => setDrawerOpen(false)}
-                    className="flex items-center justify-between py-4 text-2xl font-light text-[#F6F1E7] hover:text-[#A6A84F] editorial-transition"
+                    className="flex items-center justify-between py-4 text-xl font-light text-[var(--text)] hover:text-[var(--olive)] editorial-transition"
                   >
                     <span>{item.label}</span>
-                    <span className="font-mono text-xs text-[#A6A84F]">0{idx + 1}</span>
+                    <span className="font-mono text-xs text-[var(--olive)]">0{idx + 1}</span>
                   </Link>
                 ))}
                 {user && !isAdmin && (
                   <>
-                    <Link
-                      href="/dashboard"
-                      onClick={() => setDrawerOpen(false)}
-                      className="flex items-center justify-between py-4 text-xl font-light text-[#F6F1E7]/85 hover:text-[#F6F1E7]"
-                    >
+                    <Link href="/dashboard" onClick={() => setDrawerOpen(false)} className="flex items-center justify-between py-4 text-lg font-light text-[var(--text-secondary)] hover:text-[var(--text)]">
                       <span>Chambers Overview</span>
                     </Link>
-                    <Link
-                      href="/settings"
-                      onClick={() => setDrawerOpen(false)}
-                      className="flex items-center justify-between py-4 text-xl font-light text-[#F6F1E7]/85 hover:text-[#F6F1E7]"
-                    >
+                    <Link href="/settings" onClick={() => setDrawerOpen(false)} className="flex items-center justify-between py-4 text-lg font-light text-[var(--text-secondary)] hover:text-[var(--text)]">
                       <span>Settings</span>
                     </Link>
                   </>
                 )}
               </nav>
+
+              <div className="pt-2 space-y-2">
+                <span className="block font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                  Appearance
+                </span>
+                <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Mobile theme preference">
+                  {(["dark", "light", "system"] as ThemePreference[]).map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      role="radio"
+                      aria-checked={preference === opt}
+                      onClick={() => setPreference(opt)}
+                      className={`min-h-[44px] rounded-[4px] text-xs font-mono capitalize border editorial-transition ${
+                        preference === opt
+                          ? "bg-[var(--surface-selected)] text-[var(--text)] border-[var(--olive)]"
+                          : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--line)]"
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            <div className="pt-6 border-t border-[#F6F1E7]/15 space-y-4">
+            <div className="pt-6 border-t border-[var(--line)] space-y-4">
               {!user ? (
                 <Link
                   href="/login"
                   onClick={() => setDrawerOpen(false)}
-                  className="flex items-center justify-center gap-2 min-h-[48px] w-full rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white text-sm font-semibold"
+                  className="flex items-center justify-center min-h-[48px] w-full rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-sm font-semibold"
                 >
                   Get Started
                 </Link>
@@ -361,12 +423,12 @@ export default function Navigation() {
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="flex items-center justify-center min-h-[48px] w-full rounded-[4px] border border-[#F6F1E7]/25 text-[#F6F1E7] text-sm font-medium hover:bg-[#1B2F4D]"
+                  className="flex items-center justify-center min-h-[48px] w-full rounded-[4px] border border-[var(--line-strong)] text-[var(--text)] text-sm font-medium hover:bg-[var(--surface-hover)]"
                 >
                   Sign Out
                 </button>
               )}
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F6F1E7]/50">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
                 Bangladesh · United States · European Union
               </p>
             </div>

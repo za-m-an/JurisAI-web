@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 interface SampleMemo {
@@ -20,31 +20,31 @@ const SAMPLE_MEMORANDA: SampleMemo[] = [
     id: "JRS-2026-8F4A2C",
     jurisdiction: "Bangladesh · BD Governing Law",
     title: "Commercial Supply & Distribution Agreement",
-    meta: "Sample analysis · 3 statutory risk vectors · Contract Act 1872 & Competition Act 2012",
+    meta: "Illustrative sample analysis · Contract Act 1872 & Competition Act 2012",
     clauseRef: "Clause 3.1",
     clauseTitle: "Post-Termination Restraint of Trade",
     severity: "High risk",
     citation: "Contract Act 1872 (BD), s. 27",
     summary:
-      "Post-termination territorial trade bans are void unless tied to a lawful sale of goodwill. Recommended redraft narrows restriction to confidential information protection.",
+      "Post-termination territorial trade bans are generally void unless tied to a lawful sale of goodwill. Suggested redraft narrows restrictions to confidential information.",
   },
   {
     id: "JRS-2026-4B9E1A",
     jurisdiction: "United States · US Federal & State",
     title: "Cross-Border Exclusive Distribution Agreement",
-    meta: "Sample analysis · Vertical restraint & liquidated damages review · 15 U.S.C. § 1 & UCC § 2-718",
+    meta: "Illustrative sample analysis · Vertical restraint & liquidated damages review",
     clauseRef: "Clause 6.4",
     clauseTitle: "Minimum Resale Price & Penalty Forfeiture",
     severity: "High risk",
     citation: "15 U.S.C. § 1 · UCC § 2-718",
     summary:
-      "Coercive resale price maintenance and disproportionate liquidated damages create antitrust scrutiny and unenforceability as a penalty.",
+      "Coercive resale price maintenance and disproportionate liquidated damages create antitrust exposure and risk unenforceability as a penalty.",
   },
   {
     id: "JRS-2026-7C2D5F",
     jurisdiction: "European Union · EU Competition & Data",
     title: "European Master Services & Supply Framework",
-    meta: "Sample analysis · Hardcore vertical restriction & data transfer audit · VBER 2022/720 & GDPR",
+    meta: "Illustrative sample analysis · Vertical restriction & data transfer review",
     clauseRef: "Clause 9.2",
     clauseTitle: "Passive Sales Ban & Post-Term Non-Compete",
     severity: "Moderate",
@@ -54,65 +54,103 @@ const SAMPLE_MEMORANDA: SampleMemo[] = [
   },
 ];
 
-interface DirectoryFirm {
+interface SampleFirm {
   region: "BD" | "US" | "EU";
   name: string;
   location: string;
   practice: string[];
-  rating: string;
   positioning: string;
 }
 
-const DIRECTORY_PREVIEW: DirectoryFirm[] = [
+const SAMPLE_DIRECTORY: SampleFirm[] = [
   {
     region: "BD",
-    name: "Kamal Hossain & Associates",
-    location: "Dhaka, Bangladesh",
+    name: "Sample Commercial Chambers — Dhaka",
+    location: "Dhaka, Bangladesh (Sample entry)",
     practice: ["Commercial Contracts", "Arbitration", "Corporate & Regulatory"],
-    rating: "9.4",
-    positioning: "Senior Supreme Court chambers advising on cross-border commercial instruments and statutory enforceability.",
+    positioning: "Illustrative directory profile for commercial contract enforceability and arbitration matters under Bangladesh law.",
   },
   {
     region: "BD",
-    name: "Huq & Company",
-    location: "Dhaka, Bangladesh",
-    practice: ["Commercial Litigation", "Banking & Finance", "Labour Compliance"],
-    rating: "9.2",
-    positioning: "Full-service corporate and dispute resolution practice handling high-value commercial agreements.",
+    name: "Sample Litigation & Finance Practice — Dhaka",
+    location: "Dhaka, Bangladesh (Sample entry)",
+    practice: ["Commercial Litigation", "Banking & Finance", "Labour Law"],
+    positioning: "Illustrative directory profile for commercial disputes, regulatory compliance, and corporate advisory.",
   },
   {
     region: "US",
-    name: "Whitmore & Sterling LLP",
-    location: "New York, United States",
-    practice: ["Cross-Border M&A", "Antitrust & Distribution", "Commercial Arbitration"],
-    rating: "9.3",
-    positioning: "Advises international enterprises on U.S. commercial enforceability, antitrust exposure, and UCC remedies.",
+    name: "Sample Cross-Border Counsel — New York",
+    location: "New York, United States (Sample entry)",
+    practice: ["Cross-Border Transactions", "Antitrust & Distribution", "Commercial Arbitration"],
+    positioning: "Illustrative directory profile for U.S. commercial enforceability, antitrust exposure, and UCC remedies.",
   },
   {
     region: "US",
-    name: "Mercer Hollis Counsel",
-    location: "San Francisco, United States",
-    practice: ["Technology Licensing", "Commercial Contracts", "Data Governance"],
-    rating: "9.0",
-    positioning: "Commercial transactions and regulatory defense counsel for cross-border enterprise agreements.",
+    name: "Sample Technology & Trade Practice — San Francisco",
+    location: "San Francisco, United States (Sample entry)",
+    practice: ["Commercial Licensing", "Data Governance", "Enterprise Agreements"],
+    positioning: "Illustrative directory profile for enterprise licensing and cross-border commercial agreements.",
   },
   {
     region: "EU",
-    name: "Van Der Berg & Partners",
-    location: "Brussels, European Union",
-    practice: ["EU Competition (VBER)", "GDPR Compliance", "Cross-Border Trade"],
-    rating: "9.4",
-    positioning: "European regulatory and competition counsel focusing on vertical agreements and digital compliance.",
+    name: "Sample Competition & Trade Chambers — Brussels",
+    location: "Brussels, European Union (Sample entry)",
+    practice: ["EU Competition (VBER)", "Data Protection", "Cross-Border Trade"],
+    positioning: "Illustrative directory profile for European vertical agreements and regulatory compliance.",
   },
   {
     region: "EU",
-    name: "Lindqvist Commercial Law",
-    location: "Frankfurt, European Union",
+    name: "Sample Commercial Law Practice — Frankfurt",
+    location: "Frankfurt, European Union (Sample entry)",
     practice: ["Industrial Supply", "International Arbitration", "Corporate Law"],
-    rating: "9.1",
-    positioning: "Represents European and international counterparties in commercial contract structuring and disputes.",
+    positioning: "Illustrative directory profile for European commercial contract structuring and dispute resolution.",
   },
 ];
+
+export function ProofMarqueeBand() {
+  const [paused, setPaused] = useState(false);
+  const [offscreen, setOffscreen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setOffscreen(!entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const marqueeText =
+    "BD · US · EU — CLAUSE-LEVEL FINDINGS — STATUTORY CITATION REFERENCES — INSTITUTIONAL PDF MEMORANDUM — REGIONAL COUNSEL DIRECTORY — ";
+
+  return (
+    <div
+      ref={wrapRef}
+      data-paused={paused || offscreen ? "true" : "false"}
+      className="bg-[var(--surface-raised)] text-[var(--text)] border-y border-[var(--line)] juris-marquee-wrap"
+    >
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] py-3 flex items-center gap-4">
+        <div className="flex-1 overflow-hidden">
+          <div className="juris-marquee-track font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)]">
+            <span className="px-4">{marqueeText}{marqueeText}</span>
+            <span className="px-4" aria-hidden="true">{marqueeText}{marqueeText}</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          aria-pressed={paused}
+          className="shrink-0 min-h-[44px] px-3.5 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--text)] editorial-transition"
+        >
+          {paused ? "Resume" : "Pause"}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export function FeaturedMemorandaCarousel() {
   const [index, setIndex] = useState(0);
@@ -125,7 +163,7 @@ export function FeaturedMemorandaCarousel() {
     }
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % SAMPLE_MEMORANDA.length);
-    }, 6500);
+    }, 7000);
     return () => clearInterval(timer);
   }, [paused]);
 
@@ -135,67 +173,67 @@ export function FeaturedMemorandaCarousel() {
 
   return (
     <section
-      aria-label="Featured statutory memoranda"
-      className="py-[clamp(72px,10vw,144px)] bg-[#F6F1E7] border-b border-[#D8D0BF]"
+      aria-label="Featured sample memoranda"
+      className="py-16 sm:py-20 lg:py-24 bg-[var(--bg)] border-b border-[var(--line)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="max-w-[1440px] mx-auto px-[clamp(20px,5vw,72px)]">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)]">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-3">
-            <span className="w-6 h-[1.5px] bg-[#7A7D2E]" aria-hidden="true" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#5F6224] font-medium">
-              Featured statutory memoranda
+            <span className="w-6 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
+            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)] font-medium">
+              Featured sample memoranda
             </span>
           </div>
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
-            className="min-h-[40px] px-3.5 rounded-[4px] border border-[#D8D0BF] text-xs font-mono text-[#5C5A52] hover:border-[#101E33] hover:text-[#101E33] editorial-transition"
+            aria-pressed={paused}
+            className="min-h-[44px] px-3.5 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--text)] editorial-transition"
           >
             {paused ? "Resume rotation" : "Pause rotation"}
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Jurisdiction, huge title, meta, link */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D8D0BF] bg-[#EFE7D8] font-mono text-[11px] uppercase tracking-[0.14em] text-[#101E33]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface-raised)] font-mono text-xs uppercase tracking-[0.12em] text-[var(--text-secondary)]">
               Sample analysis · {current.jurisdiction}
             </div>
 
-            <h2 className="text-[clamp(32px,4.2vw,58px)] font-light text-[#101E33] leading-[1.06] tracking-[-0.025em]">
+            <h2 className="text-[clamp(28px,3.8vw,48px)] font-light text-[var(--text)] leading-[1.08] tracking-[-0.025em]">
               {current.title}
             </h2>
 
-            <p className="text-base text-[#5C5A52] leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-xl">
               {current.meta}
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-6">
+            <div className="pt-1">
               <Link
                 href="/analyze"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#101E33] hover:underline underline-offset-4 group"
+                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-[var(--navy-accent)] hover:underline underline-offset-4 group"
               >
                 <span>Analyze an agreement</span>
-                <svg className="w-4 h-4 group-hover:translate-x-1 editorial-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <svg className="w-4 h-4 group-hover:translate-x-1 editorial-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </Link>
             </div>
 
-            {/* Carousel Arrows (56px circles) & Dash Progress */}
-            <div className="pt-6 flex items-center gap-5">
-              <div className="flex items-center gap-3">
+            {/* Square-ish 48px Carousel Controls & Accessible Progress Tabs */}
+            <div className="pt-4 flex flex-wrap items-center gap-4">
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={prevSlide}
                   aria-label="Previous sample memorandum"
-                  className="w-14 h-14 rounded-full bg-[#101E33] hover:bg-[#1B2F4D] text-[#F6F1E7] flex items-center justify-center editorial-transition"
+                  className="w-12 h-12 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--text)] flex items-center justify-center editorial-transition"
                 >
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
                   </svg>
                 </button>
@@ -203,9 +241,9 @@ export function FeaturedMemorandaCarousel() {
                   type="button"
                   onClick={nextSlide}
                   aria-label="Next sample memorandum"
-                  className="w-14 h-14 rounded-full bg-[#7A7D2E] hover:bg-[#5F6224] text-[#F6F1E7] flex items-center justify-center editorial-transition"
+                  className="w-12 h-12 rounded-[4px] border border-[var(--olive)] bg-[var(--surface-selected)] hover:bg-[var(--surface-hover)] text-[var(--text)] flex items-center justify-center editorial-transition"
                 >
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
                 </button>
@@ -220,56 +258,59 @@ export function FeaturedMemorandaCarousel() {
                     aria-selected={idx === index}
                     aria-label={`View sample ${idx + 1}: ${item.title}`}
                     onClick={() => setIndex(idx)}
-                    className={`h-[3px] editorial-transition ${
-                      idx === index ? "w-10 bg-[#7A7D2E]" : "w-5 bg-[#D8D0BF] hover:bg-[#5C5A52]"
-                    }`}
-                  />
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center"
+                  >
+                    <span
+                      className={`block h-[3px] editorial-transition ${
+                        idx === index ? "w-9 bg-[var(--olive)]" : "w-5 bg-[var(--line-strong)]"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Right: Sharp foreground report panel over darkened Navy backdrop */}
           <div className="lg:col-span-6">
-            <div className="relative bg-[#101E33] p-5 sm:p-8 lg:p-10 rounded-[4px]">
-              <div className="bg-[#FFFCF6] border border-[#D8D0BF] rounded-[4px] p-6 sm:p-8 space-y-5 shadow-[0_18px_50px_rgba(16,30,51,0.22)]">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D8D0BF]">
-                  <span className="font-mono text-xs text-[#5C5A52] tabular-nums">
-                    REF: {current.id}
+            <div className="bg-[var(--bg-deep)] border border-[var(--line)] p-4 sm:p-6 rounded-[4px]">
+              <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[4px] p-5 sm:p-7 space-y-5 shadow-[0_18px_46px_var(--shadow)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--line)]">
+                  <span className="font-mono text-xs text-[var(--text-secondary)] tabular-nums">
+                    SAMPLE REF: {current.id}
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-[#ECFDF3] text-[#067647] border border-[#067647]/20">
-                    Verified statutory basis
+                  <span className="font-mono text-xs uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-[2px] bg-[var(--verified-bg)] text-[var(--verified-text)] border border-[var(--verified-text)]/25">
+                    Citation-linked
                   </span>
                 </div>
 
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-medium text-[#101E33]">
+                    <span className="font-mono text-xs font-medium text-[var(--text)]">
                       {current.clauseRef} — {current.clauseTitle}
                     </span>
                     <span
-                      className={`font-mono text-[11px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full font-semibold ${
+                      className={`font-mono text-xs uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-[2px] font-semibold ${
                         current.severity === "High risk"
-                          ? "bg-[#FEF3F2] text-[#B42318] border border-[#B42318]/20"
-                          : "bg-[#FFFAEB] text-[#B54708] border border-[#B54708]/20"
+                          ? "bg-[var(--risk-high-bg)] text-[var(--risk-high-text)] border border-[var(--risk-high-text)]/25"
+                          : "bg-[var(--risk-moderate-bg)] text-[var(--risk-moderate-text)] border border-[var(--risk-moderate-text)]/25"
                       }`}
                     >
                       {current.severity}
                     </span>
                   </div>
 
-                  <p className="font-mono text-xs text-[#5F6224]">
-                    Authority: {current.citation}
+                  <p className="font-mono text-xs text-[var(--olive)]">
+                    Statutory reference: {current.citation}
                   </p>
 
-                  <p className="text-sm text-[#171713] leading-relaxed">
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                     {current.summary}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#D8D0BF] flex items-center justify-between text-xs text-[#5C5A52]">
-                  <span>Institutional PDF memorandum ready</span>
-                  <span className="font-mono text-[#101E33]">Sample analysis</span>
+                <div className="pt-4 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                  <span>Formal memorandum format</span>
+                  <span className="font-mono text-[var(--text-secondary)]">Illustrative sample</span>
                 </div>
               </div>
             </div>
@@ -282,135 +323,79 @@ export function FeaturedMemorandaCarousel() {
 
 export function JurisdictionCounselDiscovery() {
   const [region, setRegion] = useState<"BD" | "US" | "EU">("BD");
-  const filtered = DIRECTORY_PREVIEW.filter((f) => f.region === region);
-
-  const regions: Array<{ code: "BD" | "US" | "EU"; label: string; stat: string }> = [
-    { code: "BD", label: "Bangladesh", stat: "Supreme Court & Commercial Chambers" },
-    { code: "US", label: "United States", stat: "Federal & Cross-Border Counsel" },
-    { code: "EU", label: "European Union", stat: "Competition & Regulatory Chambers" },
-  ];
+  const filtered = SAMPLE_DIRECTORY.filter((f) => f.region === region);
 
   return (
-    <section className="relative py-[clamp(72px,10vw,144px)] bg-[#F6F1E7] border-b border-[#D8D0BF] overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-[clamp(20px,5vw,72px)] relative">
+    <section className="relative py-16 sm:py-20 lg:py-24 bg-[var(--bg)] border-b border-[var(--line)] overflow-hidden">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] relative">
         <div
           aria-hidden="true"
-          className="chapter-outline text-[clamp(64px,13vw,180px)] font-light uppercase select-none -mb-8 sm:-mb-12"
+          className="chapter-outline text-[clamp(56px,11vw,148px)] font-light uppercase select-none -mb-6 sm:-mb-10"
         >
           COUNSEL
         </div>
 
-        <div className="relative z-10 max-w-2xl space-y-4 mb-10">
-          <div className="flex items-center gap-3">
-            <span className="w-6 h-[1.5px] bg-[#7A7D2E]" aria-hidden="true" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#5F6224] font-medium">
-              Jurisdiction &amp; counsel discovery
-            </span>
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div className="max-w-2xl space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)] font-medium">
+                Regional counsel directory · Sample preview
+              </span>
+            </div>
+            <h2 className="text-[clamp(30px,4vw,52px)] font-light text-[var(--text)] leading-[1.06]">
+              Explore regional chambers by governing law.
+            </h2>
           </div>
-          <h2 className="text-[clamp(34px,4.5vw,60px)] font-light text-[#101E33] leading-[1.05]">
-            Regional advocates matched to your governing law.
-          </h2>
-        </div>
 
-        {/* Dark Navy Jurisdiction Panel with Olive Markers */}
-        <div className="bg-[#101E33] text-[#F6F1E7] rounded-[4px] p-6 sm:p-10 pb-14 sm:pb-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {regions.map((r) => {
-              const active = region === r.code;
-              return (
-                <button
-                  key={r.code}
-                  type="button"
-                  onClick={() => setRegion(r.code)}
-                  className={`text-left p-5 rounded-[4px] border editorial-transition min-h-[44px] ${
-                    active
-                      ? "border-[#A6A84F] bg-[#1B2F4D]"
-                      : "border-[#F6F1E7]/15 bg-transparent hover:border-[#F6F1E7]/40"
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#A6A84F]">
-                      {r.code}
-                    </span>
-                    <span
-                      className={`w-2.5 h-2.5 rounded-full ${
-                        active ? "bg-[#A6A84F]" : "bg-[#F6F1E7]/25"
-                      }`}
-                    />
-                  </div>
-                  <p className="text-xl font-light text-[#F6F1E7]">{r.label}</p>
-                  <p className="text-xs text-[#F6F1E7]/70 mt-1">{r.stat}</p>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Overlapping Filter Bar */}
-        <div className="-mt-7 mx-3 sm:mx-8 relative z-20 bg-[#FFFCF6] border border-[#D8D0BF] rounded-[4px] p-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter directory by region">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5C5A52] mr-2">
+          {/* Single unified BD / US / EU region selector */}
+          <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[4px] p-2 flex flex-wrap items-center gap-2">
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)] px-2">
               Region
             </span>
-            {(["BD", "US", "EU"] as const).map((code) => (
-              <button
-                key={code}
-                type="button"
-                role="tab"
-                aria-selected={region === code}
-                onClick={() => setRegion(code)}
-                className={`min-h-[40px] px-4 rounded-full font-mono text-xs editorial-transition ${
-                  region === code
-                    ? "bg-[#101E33] text-[#F6F1E7]"
-                    : "border border-[#D8D0BF] text-[#5C5A52] hover:border-[#101E33] hover:text-[#101E33]"
-                }`}
-              >
-                {code}
-              </button>
-            ))}
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Filter sample directory by region">
+              {(["BD", "US", "EU"] as const).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  role="tab"
+                  aria-selected={region === code}
+                  onClick={() => setRegion(code)}
+                  className={`min-w-[48px] min-h-[44px] px-4 rounded-[4px] font-mono text-xs editorial-transition border ${
+                    region === code
+                      ? "bg-[var(--surface-selected)] text-[var(--text)] border-[var(--olive)] font-medium"
+                      : "bg-transparent text-[var(--text-secondary)] border-transparent hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
+                  }`}
+                >
+                  {code}
+                </button>
+              ))}
+            </div>
           </div>
-
-          <Link
-            href="/lawyers"
-            className="inline-flex items-center gap-2 text-xs font-medium text-[#101E33] hover:underline underline-offset-4"
-          >
-            <span>Open full regional directory</span>
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </Link>
         </div>
 
-        {/* Hairline Firm Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filtered.map((firm) => (
             <div
               key={firm.name}
-              className="bg-[#FFFCF6] border border-[#D8D0BF] hover:border-[#101E33] rounded-[4px] p-6 sm:p-8 flex flex-col justify-between gap-6 editorial-transition"
+              className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[4px] p-6 sm:p-7 flex flex-col justify-between gap-5 editorial-transition"
             >
-              <div className="flex items-start justify-between gap-4">
-                <div className="space-y-1.5">
-                  <h3 className="text-2xl font-light text-[#101E33]">{firm.name}</h3>
-                  <p className="text-xs font-mono text-[#5C5A52]">{firm.location}</p>
-                </div>
-                <div className="text-right shrink-0">
-                  <span className="block text-3xl font-light text-[#101E33] tabular-nums leading-none">
-                    {firm.rating}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5F6224]">
-                    AI case rating
-                  </span>
-                </div>
+              <div className="space-y-1.5">
+                <span className="inline-block font-mono text-xs uppercase tracking-[0.12em] text-[var(--olive)]">
+                  Sample directory entry · {firm.region}
+                </span>
+                <h3 className="text-xl font-normal text-[var(--text)]">{firm.name}</h3>
+                <p className="text-xs font-mono text-[var(--text-muted)]">{firm.location}</p>
               </div>
 
-              <p className="text-sm text-[#5C5A52] leading-relaxed">{firm.positioning}</p>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{firm.positioning}</p>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#D8D0BF]">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--line)]">
                 <div className="flex flex-wrap gap-1.5">
                   {firm.practice.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[11px] px-2.5 py-0.5 rounded-full border border-[#D8D0BF] text-[#5C5A52]"
+                      className="text-xs px-2.5 py-0.5 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)] text-[var(--text-secondary)]"
                     >
                       {tag}
                     </span>
@@ -418,11 +403,11 @@ export function JurisdictionCounselDiscovery() {
                 </div>
 
                 <Link
-                  href="/lawyers"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#101E33] hover:underline underline-offset-4"
+                  href={`/lawyers?region=${firm.region}&firm=${encodeURIComponent(firm.name)}`}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-medium text-[var(--navy-accent)] hover:underline underline-offset-4"
                 >
                   <span>Request consultation</span>
-                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
                 </Link>

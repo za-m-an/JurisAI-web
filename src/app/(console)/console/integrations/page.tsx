@@ -190,7 +190,7 @@ export default function ConsoleIntegrationsPage() {
 
   if (loading) {
     return (
-      <div className="py-16 text-center text-xs font-mono uppercase tracking-wider text-[#5C5A52]">
+      <div className="py-16 text-center text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">
         Loading Providers...
       </div>
     );
@@ -213,29 +213,29 @@ export default function ConsoleIntegrationsPage() {
 
   return (
     <div className="space-y-8 pb-10">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#D8D0BF] pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--line)] pb-5">
         <div className="space-y-1">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-[#5F6224]">
+          <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
             AI Routing &amp; Cost Control
           </span>
-          <h1 className="text-3xl font-light text-[#101E33]">
+          <h1 className="text-3xl font-light text-[var(--text)]">
             Providers &amp; Model Selection
           </h1>
-          <p className="text-sm text-[#5C5A52]">
+          <p className="text-sm text-[var(--text-secondary)]">
             Hot-swap provider keys, verify live status, load models dynamically, and control token cost.
           </p>
         </div>
 
-        <div className="px-4 py-2.5 rounded bg-[#FFFCF6] border border-[#D8D0BF] text-xs space-y-0.5">
-          <div className="text-[10px] font-mono uppercase text-[#5C5A52]">Currently Active</div>
-          <div className="font-semibold text-[#101E33] capitalize">
+        <div className="px-4 py-2.5 rounded bg-[var(--surface)] border border-[var(--line)] text-xs space-y-0.5">
+          <div className="text-[10px] font-mono uppercase text-[var(--text-secondary)]">Currently Active</div>
+          <div className="font-semibold text-[var(--text)] capitalize">
             {activeProvider} · <span className="font-mono">{activeModel}</span>
           </div>
         </div>
       </div>
 
       {banner && (
-        <div className="p-3.5 rounded bg-[#F0FDF4] border border-[#BBF7D0] text-[#067647] text-xs font-medium">
+        <div className="p-3.5 rounded bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
           {banner}
         </div>
       )}
@@ -244,18 +244,18 @@ export default function ConsoleIntegrationsPage() {
       <section className="vellum-card rounded p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <h2 className="font-light text-xl font-medium text-[#101E33]">Token Optimizer</h2>
+            <h2 className="font-light text-xl font-medium text-[var(--text)]">Token Optimizer</h2>
             <span
               className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
                 tokenOpt
-                  ? "bg-[#ECFDF3] text-[#067647] border-[#A7F3D0]"
-                  : "bg-[#F6F1E7] text-[#5C5A52] border-[#D8D0BF]"
+                  ? "bg-[var(--verified-bg)] text-[var(--verified-text)] border-[var(--verified-text)]/30"
+                  : "bg-[var(--bg)] text-[var(--text-secondary)] border-[var(--line)]"
               }`}
             >
               {tokenOpt ? "Active" : "Off"}
             </span>
           </div>
-          <p className="text-xs text-[#5C5A52]">
+          <p className="text-xs text-[var(--text-secondary)]">
             Automatically condenses conversation history and document whitespace in Copilot and Document Analyzer to reduce AI cost.
           </p>
         </div>
@@ -264,8 +264,8 @@ export default function ConsoleIntegrationsPage() {
           onClick={handleToggleTokenOpt}
           className={`px-5 py-2.5 rounded-[4px] text-xs font-medium editorial-transition shrink-0 ${
             tokenOpt
-              ? "bg-[#101E33] text-[#F6F1E7] font-semibold"
-              : "border border-[#D8D0BF] bg-[#F6F1E7] text-[#101E33] hover:bg-[#FFFCF6]"
+              ? "bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold"
+              : "border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] hover:bg-[var(--surface)]"
           }`}
         >
           {tokenOpt ? "Disable Optimizer" : "Enable Optimizer"}
@@ -274,7 +274,7 @@ export default function ConsoleIntegrationsPage() {
 
       {/* Main Inference Providers */}
       <section className="space-y-4">
-        <h2 className="font-light text-2xl font-medium text-[#101E33]">
+        <h2 className="font-light text-2xl font-medium text-[var(--text)]">
           Inference Providers
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -290,22 +290,22 @@ export default function ConsoleIntegrationsPage() {
               <div
                 key={item.slug}
                 className={`vellum-card rounded p-6 space-y-4 ${
-                  isActive ? "border-[#101E33] ring-1 ring-[#7A7D2E]" : ""
+                  isActive ? "border-[var(--olive)] ring-1 ring-[var(--olive)]" : ""
                 }`}
               >
-                <div className="flex items-start justify-between gap-3 border-b border-[#D8D0BF] pb-4">
+                <div className="flex items-start justify-between gap-3 border-b border-[var(--line)] pb-4">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <h3 className="font-light text-xl font-medium text-[#101E33]">
+                      <h3 className="font-light text-xl font-medium text-[var(--text)]">
                         {item.name}
                       </h3>
                       {isActive && (
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#101E33] text-[#F6F1E7] font-semibold">
+                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold">
                           Active
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] font-mono text-[#5C5A52]">
+                    <p className="text-[11px] font-mono text-[var(--text-secondary)]">
                       {item.hasApiKey ? `Saved Key: ${item.maskedKey}` : "No key saved"}
                     </p>
                   </div>
@@ -314,10 +314,10 @@ export default function ConsoleIntegrationsPage() {
                   <span
                     className={`text-[10px] font-mono uppercase px-2.5 py-1 rounded border flex items-center gap-1.5 ${
                       live?.ok
-                        ? "bg-[#ECFDF3] text-[#067647] border-[#A7F3D0]"
+                        ? "bg-[var(--verified-bg)] text-[var(--verified-text)] border-[var(--verified-text)]/30"
                         : live
-                        ? "bg-[#FEF3F2] text-[#B42318] border-[#FECACA]"
-                        : "bg-[#F6F1E7] text-[#5C5A52] border-[#D8D0BF]"
+                        ? "bg-[var(--risk-high-bg)] text-[var(--risk-high-text)] border-[var(--risk-high-text)]/30"
+                        : "bg-[var(--bg)] text-[var(--text-secondary)] border-[var(--line)]"
                     }`}
                   >
                     <span
@@ -331,7 +331,7 @@ export default function ConsoleIntegrationsPage() {
 
                 {/* Hot-Swap Key Input */}
                 <div className="space-y-2">
-                  <label className="block text-[11px] font-medium text-[#5C5A52]">
+                  <label className="block text-[11px] font-medium text-[var(--text-secondary)]">
                     Hot-Swap API Key
                   </label>
                   <div className="flex gap-2">
@@ -342,13 +342,13 @@ export default function ConsoleIntegrationsPage() {
                         setKeyInputs((prev) => ({ ...prev, [item.slug]: e.target.value }))
                       }
                       placeholder={item.hasApiKey ? "Enter new key to replace saved..." : "Paste provider API key..."}
-                      className="flex-1 px-3 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-xs font-mono"
+                      className="flex-1 px-3 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono"
                     />
                     <button
                       type="button"
                       disabled={busySlug === item.slug}
                       onClick={() => handleSaveKey(item)}
-                      className="px-3.5 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#FFFCF6] hover:bg-[#EFE7D8] text-xs font-medium text-[#101E33]"
+                      className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--text)]"
                     >
                       Save
                     </button>
@@ -361,7 +361,7 @@ export default function ConsoleIntegrationsPage() {
                     type="button"
                     disabled={busySlug === item.slug}
                     onClick={() => handleTestKey(item.slug)}
-                    className="px-3.5 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] hover:bg-[#FFFCF6] text-xs font-medium text-[#101E33]"
+                    className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--text)]"
                   >
                     Test Key
                   </button>
@@ -369,20 +369,20 @@ export default function ConsoleIntegrationsPage() {
                     type="button"
                     disabled={busySlug === item.slug}
                     onClick={() => handleLoadModels(item.slug)}
-                    className="px-3.5 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#EFE7D8] hover:bg-[#EFE7D8] text-xs font-medium text-[#101E33]"
+                    className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--surface-raised)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--text)]"
                   >
                     {busySlug === item.slug ? "Loading..." : "Load Models"}
                   </button>
                 </div>
 
                 {/* Loaded Models Dropdown + Set Active */}
-                <div className="pt-2 border-t border-[#D8D0BF] flex flex-col sm:flex-row gap-2.5">
+                <div className="pt-2 border-t border-[var(--line)] flex flex-col sm:flex-row gap-2.5">
                   <select
                     value={chosenModel}
                     onChange={(e) =>
                       setSelectedModels((prev) => ({ ...prev, [item.slug]: e.target.value }))
                     }
-                    className="flex-1 px-3 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-xs font-mono text-[#101E33]"
+                    className="flex-1 px-3 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono text-[var(--text)]"
                   >
                     {models.length === 0 ? (
                       <option value={chosenModel}>
@@ -403,8 +403,8 @@ export default function ConsoleIntegrationsPage() {
                     onClick={() => handleSetActive(item.slug)}
                     className={`px-4 py-2 rounded-[4px] text-xs font-medium editorial-transition shrink-0 ${
                       isActive
-                        ? "bg-[#101E33] text-[#F6F1E7] font-semibold"
-                        : "bg-[#121719] hover:bg-[#101E33] text-[#F6F1E7] font-semibold"
+                        ? "bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold"
+                        : "bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold"
                     }`}
                   >
                     {isActive ? "Update Active Model" : "Set Active"}
@@ -419,20 +419,20 @@ export default function ConsoleIntegrationsPage() {
       {/* Advisory Service Connection (RAG Hot-Swap) */}
       {ragService && (
         <section className="vellum-card rounded p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#D8D0BF] pb-4">
+          <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
             <div>
-              <h2 className="font-light text-xl font-medium text-[#101E33]">
+              <h2 className="font-light text-xl font-medium text-[var(--text)]">
                 Legal Advisory Service Connection
               </h2>
-              <p className="text-xs text-[#5C5A52]">
+              <p className="text-xs text-[var(--text-secondary)]">
                 Hot-swap endpoint URL and access key for the statutory analysis service.
               </p>
             </div>
             <span
               className={`text-[10px] font-mono uppercase px-2.5 py-1 rounded border ${
                 liveStatus["rag"]?.ok
-                  ? "bg-[#ECFDF3] text-[#067647] border-[#A7F3D0]"
-                  : "bg-[#F6F1E7] text-[#5C5A52] border-[#D8D0BF]"
+                  ? "bg-[var(--verified-bg)] text-[var(--verified-text)] border-[var(--verified-text)]/30"
+                  : "bg-[var(--bg)] text-[var(--text-secondary)] border-[var(--line)]"
               }`}
             >
               {liveStatus["rag"]?.ok ? "Live" : "Check Status"}
@@ -441,22 +441,22 @@ export default function ConsoleIntegrationsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#101E33]">Service URL</label>
+              <label className="block text-xs font-medium text-[var(--text)]">Service URL</label>
               <input
                 type="url"
                 value={urlInputs["rag"] || ""}
                 onChange={(e) => setUrlInputs((prev) => ({ ...prev, rag: e.target.value }))}
-                className="w-full px-3.5 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-xs font-mono"
+                className="w-full px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#101E33]">Service Access Key</label>
+              <label className="block text-xs font-medium text-[var(--text)]">Service Access Key</label>
               <input
                 type="password"
                 value={keyInputs["rag"] || ""}
                 onChange={(e) => setKeyInputs((prev) => ({ ...prev, rag: e.target.value }))}
                 placeholder={ragService.hasApiKey ? `Saved (${ragService.maskedKey})` : "Enter key..."}
-                className="w-full px-3.5 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-xs font-mono"
+                className="w-full px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono"
               />
             </div>
           </div>
@@ -465,14 +465,14 @@ export default function ConsoleIntegrationsPage() {
             <button
               type="button"
               onClick={() => handleSaveKey(ragService)}
-              className="px-4 py-2 rounded-[4px] bg-[#101E33] text-[#F6F1E7] font-semibold text-xs font-medium"
+              className="px-4 py-2 rounded-[4px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-xs font-medium"
             >
               Save Connection
             </button>
             <button
               type="button"
               onClick={() => handleTestKey("rag")}
-              className="px-4 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-xs font-medium text-[#101E33]"
+              className="px-4 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-medium text-[var(--text)]"
             >
               Test Connection
             </button>

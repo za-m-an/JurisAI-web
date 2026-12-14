@@ -43,7 +43,7 @@ export default function LanguageSettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[#5C5A52]">
+      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[var(--text-secondary)]">
         Loading Language Settings...
       </div>
     );
@@ -51,27 +51,27 @@ export default function LanguageSettingsPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 pb-10">
-      <div className="border-b border-[#D8D0BF] pb-4">
-        <Link href="/settings" className="text-xs text-[#101E33] hover:underline">
+      <div className="border-b border-[var(--line)] pb-4">
+        <Link href="/settings" className="text-xs text-[var(--text)] hover:underline">
           &larr; Back to Settings
         </Link>
-        <h1 className="text-3xl font-light text-[#101E33] mt-1">
+        <h1 className="text-3xl font-light text-[var(--text)] mt-1">
           Language &amp; Localization
         </h1>
       </div>
 
       <form onSubmit={handleSave} className="vellum-card rounded p-6 sm:p-8 space-y-6">
         {message && (
-          <div className="p-3 rounded-[4px] bg-[#F0FDF4] border border-[#BBF7D0] text-[#067647] text-xs font-medium">
+          <div className="p-3 rounded-[4px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
             {message}
           </div>
         )}
 
         <div className="space-y-3">
-          <label className="block text-xs font-medium text-[#101E33]">
+          <label className="block text-xs font-medium text-[var(--text)]">
             Application &amp; Counsel Language
           </label>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div role="radiogroup" aria-label="Application language" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {[
               { code: "en" as const, name: "English", sub: "Standard International & Statutory English" },
               { code: "bn" as const, name: "বাংলা (Bengali)", sub: "Bangladesh Statutory & Chambers Support" },
@@ -79,15 +79,17 @@ export default function LanguageSettingsPage() {
               <button
                 key={lang.code}
                 type="button"
+                role="radio"
+                aria-checked={language === lang.code}
                 onClick={() => setLanguage(lang.code)}
                 className={`p-4 rounded border text-left editorial-transition ${
                   language === lang.code
-                    ? "border-[#101E33] bg-[#EFE7D8] ring-1 ring-[#7A7D2E]"
-                    : "border-[#D8D0BF] bg-[#F6F1E7]"
+                    ? "border-[var(--olive)] bg-[var(--surface-selected)] ring-1 ring-[var(--olive)]"
+                    : "border-[var(--line)] bg-[var(--bg)]"
                 }`}
               >
-                <div className="text-sm font-semibold text-[#101E33]">{lang.name}</div>
-                <div className="text-xs text-[#5C5A52] mt-0.5">{lang.sub}</div>
+                <div className="text-sm font-semibold text-[var(--text)]">{lang.name}</div>
+                <div className="text-xs text-[var(--text-secondary)] mt-0.5">{lang.sub}</div>
               </button>
             ))}
           </div>
@@ -97,7 +99,7 @@ export default function LanguageSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white font-semibold text-xs font-medium editorial-transition"
+            className="px-5 py-2.5 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium editorial-transition"
           >
             {saving ? "Saving..." : "Save Language"}
           </button>

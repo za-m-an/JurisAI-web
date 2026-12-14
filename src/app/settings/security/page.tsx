@@ -69,7 +69,7 @@ export default function SecuritySettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[#5C5A52]">
+      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[var(--text-secondary)]">
         Loading Security...
       </div>
     );
@@ -77,53 +77,53 @@ export default function SecuritySettingsPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 pb-10">
-      <div className="border-b border-[#D8D0BF] pb-4">
-        <Link href="/settings" className="text-xs text-[#101E33] hover:underline">
+      <div className="border-b border-[var(--line)] pb-4">
+        <Link href="/settings" className="text-xs text-[var(--text)] hover:underline">
           &larr; Back to Settings
         </Link>
-        <h1 className="text-3xl font-light text-[#101E33] mt-1">
+        <h1 className="text-3xl font-light text-[var(--text)] mt-1">
           Account Security
         </h1>
       </div>
 
       {message && (
-        <div className="p-3 rounded-[4px] bg-[#F0FDF4] border border-[#BBF7D0] text-[#067647] text-xs font-medium">
+        <div className="p-3 rounded-[4px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
           {message}
         </div>
       )}
       {error && (
-        <div className="p-3 rounded-[4px] bg-[#FEF3F2] border border-[#FECACA] text-[#B42318] text-xs font-medium">
+        <div className="p-3 rounded-[4px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
           {error}
         </div>
       )}
 
       {/* Password Update */}
       <form onSubmit={handlePasswordChange} className="vellum-card rounded p-6 space-y-4">
-        <h2 className="font-light text-xl font-medium text-[#101E33]">Update Password</h2>
+        <h2 className="font-light text-xl font-medium text-[var(--text)]">Update Password</h2>
         <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-[#101E33]">Current Password</label>
+          <label className="block text-xs font-medium text-[var(--text)]">Current Password</label>
           <input
             type="password"
             required
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm"
+            className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm"
           />
         </div>
         <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-[#101E33]">New Password</label>
+          <label className="block text-xs font-medium text-[var(--text)]">New Password</label>
           <input
             type="password"
             required
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="Minimum 10 characters, with letter & digit"
-            className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm"
+            className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm"
           />
         </div>
         <button
           type="submit"
-          className="px-5 py-2.5 rounded-[4px] bg-[#101E33] text-[#F6F1E7] font-semibold text-xs font-medium"
+          className="px-5 py-2.5 rounded-[4px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-xs font-medium"
         >
           Update Password
         </button>
@@ -132,25 +132,25 @@ export default function SecuritySettingsPage() {
       {/* Session Revocation */}
       <div className="vellum-card rounded p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-bold text-lg font-medium text-[#101E33]">Active Sessions</h2>
-          <p className="text-xs text-[#5C5A52]">
+          <h2 className="font-bold text-lg font-medium text-[var(--text)]">Active Sessions</h2>
+          <p className="text-xs text-[var(--text-secondary)]">
             Sign out from all browsers and devices immediately.
           </p>
         </div>
         <button
           type="button"
           onClick={handleLogoutAll}
-          className="px-4 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] hover:bg-[#FFFCF6] text-xs font-medium text-[#101E33]"
+          className="px-4 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--text)]"
         >
           Sign Out All Devices
         </button>
       </div>
 
       {/* Delete Account */}
-      <form onSubmit={handleDeleteAccount} className="vellum-card rounded p-6 border-[#FECACA] space-y-4">
+      <form onSubmit={handleDeleteAccount} className="vellum-card rounded p-6 border-[var(--risk-high-text)]/30 space-y-4">
         <div>
-          <h2 className="font-bold text-lg font-medium text-[#B42318]">Delete Account</h2>
-          <p className="text-xs text-[#5C5A52]">
+          <h2 className="font-bold text-lg font-medium text-[var(--risk-high-text)]">Delete Account</h2>
+          <p className="text-xs text-[var(--text-secondary)]">
             Permanently erase your profile, analyses, and consultation records.
           </p>
         </div>
@@ -161,7 +161,7 @@ export default function SecuritySettingsPage() {
             value={deletePassword}
             onChange={(e) => setDeletePassword(e.target.value)}
             placeholder="Confirm password to delete"
-            className="flex-1 px-3.5 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-xs"
+            className="flex-1 px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs"
           />
           <button
             type="submit"

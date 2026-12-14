@@ -35,21 +35,21 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
 
   if (isLoginPage) {
     return (
-      <div className="min-h-screen bg-[#F6F1E7] text-[#171713] flex flex-col font-sans">
-        <header className="bg-[#101E33] text-[#F6F1E7] border-b border-[#1B2F4D]">
-          <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)] h-16 flex items-center justify-between">
+      <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col font-sans">
+        <header className="bg-[var(--bg-deep)] text-[var(--text)] border-b border-[var(--line)]">
+          <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)] h-16 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logo.jpg"
                 alt="Juris AI"
-                className="w-7 h-7 rounded-[2px] object-cover border border-[#F6F1E7]/20"
+                className="w-7 h-7 rounded-[2px] object-cover border border-[var(--line-strong)]"
               />
-              <span className="font-medium text-base text-[#F6F1E7] tracking-tight">
+              <span className="font-medium text-base text-[var(--text)] tracking-tight">
                 Juris AI · Executive Console
               </span>
             </div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A6A84F]">
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--olive)]">
               Authorized Personnel Only
             </span>
           </div>
@@ -61,7 +61,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F6F1E7] text-[#5C5A52] font-mono text-xs flex items-center justify-center">
+      <div className="min-h-screen bg-[var(--bg)] text-[var(--text-muted)] font-mono text-xs flex items-center justify-center">
         Verifying administrative session...
       </div>
     );
@@ -78,8 +78,8 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
   ];
 
   return (
-    <div className="min-h-screen bg-[#F6F1E7] text-[#171713] font-sans flex flex-col overflow-x-hidden">
-      <header className="sticky top-0 z-40 bg-[#101E33] text-[#F6F1E7] border-b border-[#1B2F4D]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] font-sans flex flex-col overflow-x-hidden">
+      <header className="sticky top-0 z-40 bg-[var(--bg-deep)] text-[var(--text)] border-b border-[var(--line)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)] py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-8">
             <Link href="/console" className="flex items-center gap-2.5">
@@ -87,24 +87,25 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
               <img
                 src="/logo.jpg"
                 alt="Juris AI"
-                className="w-7 h-7 rounded-[2px] object-cover border border-[#F6F1E7]/20"
+                className="w-7 h-7 rounded-[2px] object-cover border border-[var(--line-strong)]"
               />
-              <span className="font-medium text-base text-[#F6F1E7] tracking-tight">
+              <span className="font-medium text-base text-[var(--text)] tracking-tight">
                 Juris AI Console
               </span>
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-5">
+            <nav className="hidden lg:flex items-center gap-5" aria-label="Admin console navigation">
               {navItems.map((item) => {
                 const active = pathname === item.href;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={active ? "page" : undefined}
                     className={`relative py-1.5 text-xs editorial-transition ${
                       active
-                        ? "text-[#F6F1E7] font-medium after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[1.5px] after:bg-[#A6A84F]"
-                        : "text-[#F6F1E7]/70 hover:text-[#F6F1E7]"
+                        ? "text-[var(--text)] font-medium after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:bg-[var(--olive)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text)]"
                     }`}
                   >
                     {item.label}
@@ -117,22 +118,23 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
           <button
             type="button"
             onClick={handleSignOut}
-            className="min-h-[38px] px-4 py-1.5 rounded-[4px] border border-[#F6F1E7]/25 hover:border-[#F6F1E7] text-[#F6F1E7] text-xs font-medium editorial-transition"
+            className="min-h-[40px] px-4 py-1.5 rounded-[4px] border border-[var(--line-strong)] hover:bg-[var(--surface-hover)] text-[var(--text)] text-xs font-medium editorial-transition"
           >
             Sign Out
           </button>
 
-          <nav className="lg:hidden w-full flex items-center gap-2 overflow-x-auto pt-1 pb-0.5">
+          <nav className="lg:hidden w-full flex items-center gap-2 overflow-x-auto pt-1 pb-0.5" aria-label="Mobile admin navigation">
             {navItems.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`shrink-0 min-h-[38px] flex items-center px-3 py-1.5 rounded-[4px] text-xs font-medium editorial-transition ${
+                  aria-current={active ? "page" : undefined}
+                  className={`shrink-0 min-h-[40px] flex items-center px-3 py-1.5 rounded-[4px] text-xs font-medium editorial-transition ${
                     active
-                      ? "bg-[#7A7D2E] text-[#F6F1E7]"
-                      : "text-[#F6F1E7]/75 border border-[#F6F1E7]/15 hover:text-[#F6F1E7]"
+                      ? "bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)]"
+                      : "text-[var(--text-secondary)] border border-[var(--line)] hover:text-[var(--text)]"
                   }`}
                 >
                   {item.label}
