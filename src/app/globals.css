@@ -19,7 +19,7 @@
   --line-strong: rgba(237, 231, 218, 0.24);
   --navy: #101E33;
   --navy-accent: #8FB7FF;
-  --olive: #A8B07A;
+  --olive: #B9BE7E;
   --action: #B84A1B;
   --action-hover: #C65320;
   --action-active: #A94418;
@@ -44,21 +44,21 @@
 
 /* Optional Light Mode (Warm Cream Editorial Paper) */
 [data-theme="light"] {
-  --bg: #F6F1E7;
-  --bg-deep: #EFE7D8;
+  --bg: #FAF5E9;
+  --bg-deep: #EFE6D0;
   --surface: #FFFCF6;
   --surface-raised: #F6F1E7;
   --surface-hover: #EFE7D8;
   --surface-selected: #E6DEC9;
   --overlay: rgba(16, 30, 51, 0.56);
-  --text: #171713;
+  --text: #10243E;
   --text-secondary: #43413B;
   --text-muted: #5C5A52;
   --line: #D8D0BF;
   --line-strong: #B8AE9A;
   --navy: #101E33;
   --navy-accent: #101E33;
-  --olive: #5F6224;
+  --olive: #6E711C;
   --action: #C94E18;
   --action-hover: #B34313;
   --action-active: #9B390F;
@@ -361,3 +361,7 @@
     color: #171713 !important;
   }
 }
+
+/* Responsive safeguards: no horizontal scroll on mobile/tablet */
+html, body { overflow-x: clip; max-width: 100%; }
+img, video { max-width: 100%; }

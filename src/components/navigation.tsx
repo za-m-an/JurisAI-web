@@ -201,7 +201,7 @@ export default function Navigation() {
             </button>
 
             {loading && (
-              <span className="hidden sm:block w-8 h-8 rounded-[2px] border border-[var(--line)] bg-[var(--surface)]" aria-hidden="true" />
+              <span className="hidden md:inline text-[12px] uppercase tracking-[0.18em] text-transparent select-none py-3" aria-hidden="true">Sign In</span>
             )}
             {!loading && !user && (
               <Link
@@ -212,29 +212,6 @@ export default function Navigation() {
               </Link>
             )}
 
-            {!loading && user && (
-              <button
-                type="button"
-                onClick={() => {
-                  setPanelView("account");
-                  setPanelOpen(true);
-                }}
-                className="flex items-center gap-2.5 min-h-[44px] editorial-transition"
-                aria-label={`Account options for ${user.fullName}`}
-              >
-                {user.avatarUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={user.avatarUrl} alt="" className="w-8 h-8 rounded-[2px] object-cover" />
-                ) : (
-                  <span className="w-8 h-8 rounded-[2px] bg-[var(--surface-selected)] border border-[var(--line-strong)] text-[11px] font-mono flex items-center justify-center text-[var(--text)]">
-                    {initials}
-                  </span>
-                )}
-                <span className="hidden xl:inline text-sm text-[var(--text)] max-w-[140px] truncate">
-                  {user.fullName}
-                </span>
-              </button>
-            )}
 
             <button
               ref={menuBtnRef}
@@ -297,7 +274,31 @@ export default function Navigation() {
 
               {panelView === "main" ? (
                 <>
-                  <nav className="mt-10" aria-label="Menu">
+                  {user && (
+                    <div className="panel-item mt-10 pb-8 border-b border-[var(--line)]">
+                      <div className="flex items-center gap-4">
+                        {user.avatarUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={user.avatarUrl} alt="" className="w-14 h-14 rounded-[2px] object-cover border border-[var(--line-strong)]" />
+                        ) : (
+                          <span className="w-14 h-14 rounded-[2px] bg-[var(--surface-selected)] border border-[var(--olive)] text-lg font-light text-[var(--olive)] flex items-center justify-center">
+                            {initials}
+                          </span>
+                        )}
+                        <span className="min-w-0">
+                          <span className="block text-xl font-light truncate">{user.fullName}</span>
+                          <span className="block text-sm text-[var(--text-muted)] truncate">{user.email}</span>
+                          <span className="block mt-1 text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
+                            {user.region || "BD"} · {user.subscriptionTier || "Standard"} · {user.role}
+                          </span>
+                        </span>
+                      </div>
+                      <Link href="/settings/profile" className="mt-5 inline-flex min-h-[44px] items-center text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--text-secondary)] hover:text-[var(--olive)] editorial-transition">
+                        View profile →
+                      </Link>
+                    </div>
+                  )}
+                  <nav className="mt-6" aria-label="Menu">
                     {mainLinks.map((item, i) => (
                       <Link
                         key={item.href}
@@ -310,17 +311,32 @@ export default function Navigation() {
                         <span aria-hidden="true" className="text-[var(--text-muted)]">›</span>
                       </Link>
                     ))}
-                    <button
-                      type="button"
-                      onClick={() => setPanelView("account")}
-                      className={`${drawerLinkClass(pathname.startsWith("/settings"))} panel-item w-full text-left`}
-                      style={{ animationDelay: `${80 + mainLinks.length * 60}ms` }}
-                      aria-haspopup="true"
-                    >
-                      {user ? "Account & Settings" : "Account"}
-                      <span aria-hidden="true" className="text-[var(--text-muted)]">›</span>
-                    </button>
                   </nav>
+
+                  <div className="mt-10 pt-8 border-t border-[var(--line)]">
+                    <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+                      {user ? "Account & Settings" : "Account"}
+                    </p>
+                    <nav className="mt-2" aria-label="Account and settings">
+                      {accountLinks.map((item, i) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          aria-current={pathname === item.href ? "page" : undefined}
+                          className={`flex items-center justify-between gap-4 py-[14px] text-[17px] panel-item editorial-transition ${pathname === item.href ? "text-[var(--olive)]" : "text-[var(--text)] hover:text-[var(--olive)]"}`}
+                          style={{ animationDelay: `${140 + i * 50}ms` }}
+                        >
+                          {item.label}
+                          <span aria-hidden="true" className="text-[var(--text-muted)]">›</span>
+                        </Link>
+                      ))}
+                      {user && (
+                        <button type="button" onClick={handleSignOut} className="panel-item py-[14px] text-[17px] text-[var(--risk-high-text)] hover:opacity-80 editorial-transition text-left">
+                          Sign Out
+                        </button>
+                      )}
+                    </nav>
+                  </div>
 
                   {!user && !loading && (
                     <Link

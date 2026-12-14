@@ -316,7 +316,7 @@ export default function LawFirmsPage() {
                     </p>
                     <p>
                       <strong className="text-[var(--text-secondary)] font-normal">Email:</strong>{" "}
-                      <a href={`mailto:${firm.contact.email}`} className="text-[var(--navy-accent)] hover:underline">
+                      <a href={`mailto:${firm.contact.email}`} className="text-[var(--olive)] hover:underline">
                         {firm.contact.email}
                       </a>
                     </p>

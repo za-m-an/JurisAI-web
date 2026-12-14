@@ -1,5 +1,5 @@
 import React from "react";
-import { Poppins, IBM_Plex_Mono } from "next/font/google";
+import { Poppins } from "next/font/google";
 import Navigation from "@/components/navigation";
 import MainWrapper from "@/components/main-wrapper";
 import SiteFooter from "@/components/site-footer";
@@ -15,12 +15,6 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
-  display: "swap",
-});
 
 export const metadata = {
   title: "Juris AI — Cross-Border Legal Counsel & Contract Intelligence",
@@ -45,8 +39,8 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${poppins.variable} ${ibmPlexMono.variable}`}
-      style={{ ["--font-serif" as string]: "var(--font-sans)", colorScheme: "dark" }}
+      className={poppins.variable}
+      style={{ ["--font-serif" as string]: "var(--font-sans)", ["--font-mono" as string]: "var(--font-sans)", colorScheme: "dark" }}
     >
       <head>
         <meta name="theme-color" content="#0B1626" />

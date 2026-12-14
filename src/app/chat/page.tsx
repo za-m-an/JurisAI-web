@@ -283,7 +283,7 @@ function CopilotContent() {
                 type="button"
                 onClick={() => handleSelectConversation(c.id)}
                 aria-current={activeConvId === c.id ? "true" : undefined}
-                className={`w-full text-left py-4 border-b border-[var(--line)] editorial-transition group ${
+                className={`w-full text-left px-4 py-3 rounded-full editorial-transition group ${
                   activeConvId === c.id ? "" : "opacity-70 hover:opacity-100"
                 }`}
               >
@@ -344,49 +344,44 @@ function CopilotContent() {
 
         <div className="flex-1 overflow-y-auto min-h-[320px] py-8">
           {messages.length === 0 && (
-            <div className="max-w-3xl">
-              <p className="text-lg sm:text-xl font-light leading-relaxed text-[var(--text-secondary)]">
-                Explore statutory remedies, contract enforceability, and negotiation
-                strategy under your selected governing law. AI-assisted analysis —
-                keep privileged secrets out, and have qualified counsel review before acting.
+            <div className="max-w-[700px] mx-auto pt-[6vh]">
+              <h2 className="text-center text-[clamp(30px,4.5vw,42px)] font-normal leading-tight text-[var(--text)]">
+                Where should counsel begin?
+              </h2>
+              <p className="mt-4 text-center text-[15px] font-light leading-relaxed text-[var(--text-muted)] max-w-xl mx-auto">
+                Statutory remedies, enforceability, and negotiation strategy under
+                your governing law. Have qualified counsel review before acting.
               </p>
-              <p className="mt-12 mb-2 text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
-                Begin with a question
-              </p>
-              <div className="border-t border-[var(--line)]">
+              <div className="mt-12 space-y-1">
                 {prompts.map((prompt, i) => (
                   <button
                     key={prompt}
                     type="button"
                     onClick={() => setInput(prompt)}
-                    className="index-row w-full text-left px-1"
+                    className="w-full flex items-center gap-4 text-left px-5 py-3.5 rounded-full hover:bg-[var(--surface-hover)] editorial-transition group"
                   >
                     <span className="text-[12px] tracking-[0.14em] text-[var(--olive)] pt-1">0{i + 1}</span>
                     <span className="text-[16px] sm:text-[17px] font-light leading-relaxed text-[var(--text)]">{prompt}</span>
-                    <span className="index-arrow text-[var(--text-muted)]" aria-hidden="true">→</span>
+                    <span className="ml-auto text-[var(--text-muted)] group-hover:text-[var(--olive)] editorial-transition" aria-hidden="true">→</span>
                   </button>
                 ))}
               </div>
             </div>
           )}
 
-          <div className="space-y-10 max-w-3xl">
+          <div className="space-y-12 max-w-[700px] mx-auto">
             {messages.map((m) =>
               m.role === "user" ? (
                 <div key={m.id} className="flex justify-end">
                   <div className="max-w-[85%] sm:max-w-[75%]">
-                    <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] text-right mb-2">You</p>
-                    <div className="bg-[var(--surface-selected)] border-l-2 border-[var(--olive)] px-5 py-4 text-[15px] leading-relaxed text-[var(--text)] whitespace-pre-wrap">
+                    <div className="bg-[var(--surface-selected)] rounded-[28px] px-6 py-4 text-base leading-relaxed text-[var(--text)] whitespace-pre-wrap">
                       {m.content}
                     </div>
                   </div>
                 </div>
               ) : (
-                <article key={m.id}>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--olive)] mb-3">
-                    Juris <span className="font-semibold">AI</span> · Counsel
-                  </p>
-                  <div className="border-t border-[var(--line)] pt-5">
+                <article key={m.id} aria-label="Juris AI counsel response">
+                  <div>
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
                       components={{
@@ -421,13 +416,17 @@ function CopilotContent() {
                       {m.content}
                     </ReactMarkdown>
                   </div>
+                  <div className="mt-5 flex items-center gap-1">
+                    <button type="button" onClick={() => navigator.clipboard?.writeText(m.content)} aria-label="Copy response" title="Copy" className="min-h-[40px] min-w-[40px] rounded-full text-[var(--text-muted)] hover:text-[var(--olive)] hover:bg-[var(--surface-hover)] editorial-transition">⧉</button>
+                    <span className="text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)] ml-2">Juris AI · Counsel</span>
+                  </div>
                 </article>
               )
             )}
           </div>
 
           {sending && (
-            <div className="max-w-3xl mt-10" role="status" aria-label="Formulating counsel">
+            <div className="max-w-[700px] mx-auto mt-12" role="status" aria-label="Formulating counsel">
               <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--olive)] mb-3">Juris AI · Counsel</p>
               <div className="h-px bg-[var(--line)] overflow-hidden" aria-hidden="true">
                 <div className="pulse-line h-px bg-[var(--olive)]" />
@@ -438,11 +437,8 @@ function CopilotContent() {
           <div ref={bottomRef} />
         </div>
 
-        <form onSubmit={handleSend} className="border-t border-[var(--line)] pt-5 pb-2">
-          <label htmlFor="copilot-composer" className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] mb-2">
-            Legal question or clause to review
-          </label>
-          <div className="flex items-end gap-5">
+        <form onSubmit={handleSend} className="pt-4 pb-2 max-w-[660px] mx-auto w-full">
+          <div className="flex items-end gap-2 rounded-[32px] bg-[var(--surface)] border border-[var(--line)] shadow-[0_12px_40px_var(--shadow)] px-3 py-2">
             <textarea
               id="copilot-composer"
               aria-label="Legal question or clause to review"
@@ -455,19 +451,19 @@ function CopilotContent() {
                   handleSend(e);
                 }
               }}
-              placeholder="Ask about statutory remedies, enforceability, or strategic next steps…"
-              className="field-line flex-1 resize-none py-3 text-base sm:text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
+              placeholder="Ask Juris AI"
+              className="flex-1 resize-none bg-transparent outline-none px-4 py-3 text-base font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
             />
             <button
               type="submit"
               aria-label="Send message to Legal Copilot"
               disabled={!input.trim() || sending}
-              className="min-h-[52px] px-7 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] disabled:bg-transparent disabled:text-[var(--text-muted)] disabled:border disabled:border-[var(--line-strong)] disabled:cursor-not-allowed text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition shrink-0"
+              className="min-h-[48px] px-6 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] disabled:bg-[var(--surface-selected)] disabled:text-[var(--text-muted)] disabled:cursor-not-allowed text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition shrink-0"
             >
               {sending ? "Sending" : "Send →"}
             </button>
           </div>
-          <p className="mt-3 text-[11px] text-[var(--text-muted)]">Enter to send · Shift + Enter for a new line</p>
+          <p className="mt-3 text-center text-[12px] text-[var(--text-muted)]">Juris AI can make mistakes. Qualified counsel should review before execution. · Enter to send</p>
         </form>
       </section>
     </div>

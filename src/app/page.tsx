@@ -1,4 +1,5 @@
 import React from "react";
+import { IMAGES } from "@/lib/images";
 import Link from "next/link";
 import {
   FeaturedMemorandaCarousel,
@@ -192,6 +193,26 @@ export default function LandingPage() {
       {/* PROOF MARQUEE WITH PAUSE CONTROL */}
       <ProofMarqueeBand />
 
+      {/* EDITORIAL IMAGE STRIP */}
+      <section aria-label="Juris AI in practice" className="border-b border-[var(--line)]">
+        <div className="grid grid-cols-1 sm:grid-cols-3">
+          {[
+            { src: IMAGES.analyzer, alt: "Contract document under review on a navy desk", label: "Document Analyzer", href: "/analyze" },
+            { src: IMAGES.chambers, alt: "Quiet law chambers interior at dusk", label: "Legal Copilot", href: "/chat" },
+            { src: IMAGES.counsel, alt: "Courthouse colonnade in golden light", label: "Law Firms & Chambers", href: "/lawyers" },
+          ].map((item) => (
+            <Link key={item.href} href={item.href} className="group relative block overflow-hidden border-b sm:border-b-0 sm:border-r last:border-r-0 border-[var(--line)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.src} alt={item.alt} loading="lazy" className="h-56 sm:h-64 lg:h-80 w-full object-cover editorial-transition group-hover:scale-[1.03]" />
+              <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-[var(--overlay)] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text)]">
+                {item.label}
+                <span aria-hidden="true" className="text-[var(--olive)]">→</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* WORKFLOW BAND */}
       <section className="bg-[var(--bg-deep)] text-[var(--text)] py-16 sm:py-20 lg:py-24 border-b border-[var(--line)]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] space-y-10">
@@ -319,7 +340,7 @@ export default function LandingPage() {
                   <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{card.desc}</p>
                 </div>
                 <div className="pt-5 mt-5 flex items-center justify-between border-t border-[var(--line)]">
-                  <span className="text-xs font-medium text-[var(--navy-accent)]">Open workspace</span>
+                  <span className="text-xs font-medium text-[var(--olive)]">Open workspace</span>
                   <span className="w-11 h-11 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface-raised)] group-hover:bg-[var(--surface-selected)] text-[var(--text)] flex items-center justify-center editorial-transition">
                     <svg className="w-4 h-4 group-hover:translate-x-0.5 editorial-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -368,6 +389,20 @@ export default function LandingPage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* DHAKA / SCALES EDITORIAL BAND */}
+      <section aria-label="Juris AI across jurisdictions" className="grid grid-cols-1 md:grid-cols-2 border-b border-[var(--line)]">
+        <figure className="relative overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={IMAGES.dhaka} alt="Dhaka skyline at dusk through law office windows" loading="lazy" className="h-64 md:h-96 w-full object-cover" />
+          <figcaption className="absolute bottom-0 inset-x-0 bg-[var(--overlay)] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.24em]">Dhaka · Bangladesh</figcaption>
+        </figure>
+        <figure className="relative overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={IMAGES.scales} alt="Brass scales of justice on a navy surface" loading="lazy" className="h-64 md:h-96 w-full object-cover" />
+          <figcaption className="absolute bottom-0 inset-x-0 bg-[var(--overlay)] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.24em]">Statutory balance · BD / US / EU</figcaption>
+        </figure>
       </section>
 
       {/* TWO-PATHWAY CLOSING CTA */}

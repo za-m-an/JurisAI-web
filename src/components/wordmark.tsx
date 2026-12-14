@@ -2,14 +2,16 @@ import React from "react";
 
 /**
  * Juris AI wordmark — typographic, no generic AI logo image.
- * Olive line-mark (three strokes, echoing Shanta's mark language)
+ * Pillar J mark (concept 03, chosen by the user)
  * beside "Juris" in light weight and "AI" in semibold.
  */
 export function LogoMark({ className = "w-9 h-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 36 36" className={className} aria-hidden="true" fill="none">
-      <rect x="1" y="1" width="34" height="34" stroke="var(--olive)" strokeWidth="1.5" />
-      <path d="M9 12h18M9 18h13M9 24h8" stroke="var(--olive)" strokeWidth="2.5" strokeLinecap="square" />
+      {/* Pillar J — courthouse column: capital bars over a hooked stem */}
+      <path d="M8 5h20M8 9.5h20" stroke="var(--olive)" strokeWidth="2.4" strokeLinecap="square" />
+      <path d="M21 9.5v15c0 4.4-3.1 7-7.4 7-2.2 0-4-.8-5.1-2.2" stroke="var(--olive)" strokeWidth="2.4" strokeLinecap="square" />
+      <path d="M15.5 9.5v13" stroke="var(--olive)" strokeWidth="1.4" strokeLinecap="square" opacity="0.65" />
     </svg>
   );
 }

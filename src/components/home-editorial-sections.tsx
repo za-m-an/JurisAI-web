@@ -215,7 +215,7 @@ export function FeaturedMemorandaCarousel() {
             <div className="pt-1">
               <Link
                 href="/analyze"
-                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-[var(--navy-accent)] hover:underline underline-offset-4 group"
+                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-[var(--olive)] hover:underline underline-offset-4 group"
               >
                 <span>Analyze an agreement</span>
                 <svg className="w-4 h-4 group-hover:translate-x-1 editorial-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
@@ -330,7 +330,7 @@ export function JurisdictionCounselDiscovery() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] relative">
         <div
           aria-hidden="true"
-          className="chapter-outline text-[clamp(56px,11vw,148px)] font-light uppercase select-none -mb-6 sm:-mb-10"
+          className="chapter-outline text-[clamp(56px,11vw,148px)] font-light uppercase select-none mb-4 opacity-70"
         >
           COUNSEL
         </div>
@@ -404,7 +404,7 @@ export function JurisdictionCounselDiscovery() {
 
                 <Link
                   href={`/lawyers?region=${firm.region}&firm=${encodeURIComponent(firm.name)}`}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-medium text-[var(--navy-accent)] hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-medium text-[var(--olive)] hover:underline underline-offset-4"
                 >
                   <span>Request consultation</span>
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">

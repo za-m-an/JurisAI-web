@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { IMAGES } from "@/lib/images";
 import LoadingScreen from "@/components/loading-screen";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -71,6 +72,23 @@ export default function SettingsHubPage() {
 
   return (
     <div className="max-w-5xl mx-auto pb-12">
+      {/* Facebook-style profile header: cover, overlapping avatar, name + meta */}
+      <div className="relative mb-14">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={IMAGES.chambers} alt="" className="h-44 sm:h-56 w-full object-cover rounded-b-[8px]" />
+        <div className="flex flex-wrap items-end gap-5 px-2 sm:px-6 -mt-12">
+          <span className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[var(--surface-selected)] border-4 border-[var(--bg)] text-3xl font-light text-[var(--olive)] flex items-center justify-center shrink-0">
+            {(user?.fullName || "U").split(" ").map((x) => x[0]).slice(0, 2).join("").toUpperCase()}
+          </span>
+          <span className="min-w-0 pb-1">
+            <span className="block text-3xl sm:text-4xl font-light text-[var(--text)] truncate">{user?.fullName}</span>
+            <span className="block mt-1 text-sm text-[var(--text-muted)] truncate">{user?.email} · {user?.region} · {(user?.subscriptionTier || "Standard")} plan</span>
+          </span>
+          <Link href="/settings/profile" className="ml-auto mb-1 inline-flex min-h-[44px] items-center px-6 rounded-[6px] bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-sm font-medium editorial-transition">
+            Edit profile
+          </Link>
+        </div>
+      </div>
       <header className="space-y-4 pb-10">
         <span className="eyebrow">Preferences</span>
         <h1 className="display text-[clamp(36px,5vw,64px)] text-[var(--text)]">Account settings.</h1>
