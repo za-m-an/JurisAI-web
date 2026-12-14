@@ -31,6 +31,7 @@ export default function LawFirmsPage() {
   const [loadingRegion, setLoadingRegion] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPractice, setSelectedPractice] = useState<string>("ALL");
+  const [visibleCount, setVisibleCount] = useState<number>(20);
   const [consultationFirm, setConsultationFirm] = useState<{ name: string; region: string } | null>(null);
 
   useEffect(() => {
@@ -105,6 +106,10 @@ export default function LawFirmsPage() {
       return matchesPractice && matchesQuery;
     });
   }, [firms, searchQuery, selectedPractice]);
+
+  useEffect(() => {
+    setVisibleCount(20);
+  }, [region, searchQuery, selectedPractice]);
 
   if (loadingAuth) return <LoadingScreen label="Preparing counsel directory" />;
 
@@ -242,7 +247,15 @@ export default function LawFirmsPage() {
         </div>
       ) : (
         <div className="pt-4">
-          {filteredFirms.map((firm) => (
+          <div className="py-3 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--text-muted)]">
+            <span>
+              Showing {Math.min(visibleCount, filteredFirms.length)} of {filteredFirms.length} chambers in {region}
+            </span>
+            {filteredFirms.length !== firms.length && (
+              <span>{firms.length} total in {region}</span>
+            )}
+          </div>
+          {filteredFirms.slice(0, visibleCount).map((firm) => (
             <article key={firm.id} className="py-10 border-b border-[var(--line)]">
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-7">
                 <div className="space-y-1.5">
@@ -328,6 +341,17 @@ export default function LawFirmsPage() {
               </div>
             </article>
           ))}
+          {filteredFirms.length > visibleCount && (
+            <div className="pt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + 20)}
+                className="min-h-[44px] px-6 py-2.5 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono uppercase tracking-[0.14em] text-[var(--text)] editorial-transition"
+              >
+                Show more chambers ({filteredFirms.length - visibleCount} remaining)
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

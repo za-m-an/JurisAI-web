@@ -20,6 +20,8 @@ export default function ConsoleLawFirmsPage() {
   const [firms, setFirms] = useState<LawFirmRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
+  const [filterRegion, setFilterRegion] = useState<"ALL" | "BD" | "US" | "EU">("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const [name, setName] = useState("");
   const [leadCounsel, setLeadCounsel] = useState("");
@@ -91,6 +93,24 @@ export default function ConsoleLawFirmsPage() {
   }
 
   if (loading) return <LoadingScreen label="Loading law firms" />;
+
+  const regionCounts = {
+    ALL: firms.length,
+    BD: firms.filter((f) => f.region === "BD").length,
+    US: firms.filter((f) => f.region === "US").length,
+    EU: firms.filter((f) => f.region === "EU").length,
+  };
+  const q = searchQuery.trim().toLowerCase();
+  const visibleFirms = firms.filter((f) => {
+    if (filterRegion !== "ALL" && f.region !== filterRegion) return false;
+    if (!q) return true;
+    return (
+      f.name.toLowerCase().includes(q) ||
+      f.city.toLowerCase().includes(q) ||
+      f.leadCounsel.toLowerCase().includes(q) ||
+      f.specialties.some((s) => s.toLowerCase().includes(q))
+    );
+  });
 
   return (
     <div className="space-y-8 pb-10">
@@ -209,9 +229,39 @@ export default function ConsoleLawFirmsPage() {
         </div>
       </form>
 
+      {/* Existing Directory Filter Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
+        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter directory by region">
+          {(["ALL", "BD", "US", "EU"] as const).map((code) => (
+            <button
+              key={code}
+              type="button"
+              role="tab"
+              aria-selected={filterRegion === code}
+              onClick={() => setFilterRegion(code)}
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-[2px] text-xs font-mono border editorial-transition ${
+                filterRegion === code
+                  ? "bg-[var(--surface-selected)] border-[var(--olive)] text-[var(--text)] font-semibold"
+                  : "bg-[var(--surface)] border-[var(--line)] text-[var(--text-secondary)] hover:text-[var(--text)]"
+              }`}
+            >
+              {code} ({regionCounts[code]})
+            </button>
+          ))}
+        </div>
+        <input
+          type="search"
+          aria-label="Search directory firms"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Filter by firm, city, counsel, or practice..."
+          className="w-full sm:w-72 px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs text-[var(--text)]"
+        />
+      </div>
+
       {/* Existing Directory */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {firms.map((f) => (
+        {visibleFirms.map((f) => (
           <div key={f.id} className="vellum-card p-5 space-y-2">
             <div className="flex items-start justify-between gap-2">
               <div>

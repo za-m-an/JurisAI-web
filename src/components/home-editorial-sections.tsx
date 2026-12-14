@@ -321,9 +321,53 @@ export function FeaturedMemorandaCarousel() {
   );
 }
 
+interface LivePublicFirm {
+  id: string;
+  name: string;
+  leadCounsel: string;
+  region: "BD" | "US" | "EU";
+  city: string;
+  specialties: string[];
+  experienceYears: number;
+  recentNews: string;
+}
+
 export function JurisdictionCounselDiscovery() {
   const [region, setRegion] = useState<"BD" | "US" | "EU">("BD");
-  const filtered = SAMPLE_DIRECTORY.filter((f) => f.region === region);
+  const [liveFirms, setLiveFirms] = useState<LivePublicFirm[] | null>(null);
+  const [totalInRegion, setTotalInRegion] = useState<number | null>(null);
+  const [loadingRegion, setLoadingRegion] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    setLoadingRegion(true);
+    fetch(`/api/law-firms?public=1&region=${region}&limit=4`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!active) return;
+        if (data && Array.isArray(data.lawFirms) && data.lawFirms.length > 0) {
+          setLiveFirms(data.lawFirms);
+          setTotalInRegion(typeof data.totalInRegion === "number" ? data.totalInRegion : data.lawFirms.length);
+        } else {
+          setLiveFirms(null);
+          setTotalInRegion(null);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setLiveFirms(null);
+          setTotalInRegion(null);
+        }
+      })
+      .finally(() => {
+        if (active) setLoadingRegion(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [region]);
+
+  const fallback = SAMPLE_DIRECTORY.filter((f) => f.region === region);
 
   return (
     <section className="relative py-16 sm:py-20 lg:py-24 bg-[var(--bg)] border-b border-[var(--line)] overflow-hidden">
@@ -340,7 +384,9 @@ export function JurisdictionCounselDiscovery() {
             <div className="flex items-center gap-3">
               <span className="w-6 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
               <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)] font-medium">
-                Regional counsel directory · Sample preview
+                {totalInRegion
+                  ? `Regional counsel directory · ${totalInRegion} chambers in ${region}`
+                  : "Regional counsel directory"}
               </span>
             </div>
             <h2 className="text-[clamp(30px,4vw,52px)] font-light text-[var(--text)] leading-[1.06]">
@@ -353,7 +399,7 @@ export function JurisdictionCounselDiscovery() {
             <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] px-2">
               Region
             </span>
-            <div className="flex items-center gap-1.5" role="tablist" aria-label="Filter sample directory by region">
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Filter regional counsel directory by region">
               {(["BD", "US", "EU"] as const).map((code) => (
                 <button
                   key={code}
@@ -374,47 +420,122 @@ export function JurisdictionCounselDiscovery() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filtered.map((firm) => (
-            <div
-              key={firm.name}
-              className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between gap-5 editorial-transition"
-            >
-              <div className="space-y-1.5">
-                <span className="inline-block text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
-                  Sample directory entry · {firm.region}
-                </span>
-                <h3 className="text-xl font-normal text-[var(--text)]">{firm.name}</h3>
-                <p className="text-xs font-mono text-[var(--text-muted)]">{firm.location}</p>
+        {loadingRegion ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6" aria-busy="true">
+            {[1, 2, 3, 4].map((n) => (
+              <div
+                key={n}
+                className="bg-[var(--surface)] border border-[var(--line)] rounded-[2px] p-6 sm:p-7 space-y-4 animate-pulse"
+              >
+                <div className="h-3 w-32 bg-[var(--surface-raised)] rounded-[2px]" />
+                <div className="h-6 w-2/3 bg-[var(--surface-raised)] rounded-[2px]" />
+                <div className="h-12 w-full bg-[var(--bg)] rounded-[2px]" />
               </div>
-
-              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{firm.positioning}</p>
-
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--line)]">
-                <div className="flex flex-wrap gap-1.5">
-                  {firm.practice.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs px-2.5 py-0.5 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)] text-[var(--text-secondary)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <Link
-                  href={`/lawyers?region=${firm.region}&firm=${encodeURIComponent(firm.name)}`}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-medium text-[var(--olive)] hover:underline underline-offset-4"
+            ))}
+          </div>
+        ) : liveFirms && liveFirms.length > 0 ? (
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {liveFirms.map((firm) => (
+                <div
+                  key={firm.id}
+                  className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between gap-5 editorial-transition"
                 >
-                  <span>Request consultation</span>
-                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
+                  <div className="space-y-1.5">
+                    <span className="inline-block text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
+                      {firm.region} · {firm.city}
+                    </span>
+                    <h3 className="text-xl font-normal text-[var(--text)]">{firm.name}</h3>
+                    <p className="text-xs font-mono text-[var(--text-muted)]">
+                      {firm.leadCounsel} · {firm.experienceYears} yrs
+                    </p>
+                  </div>
+
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-3">
+                    {firm.recentNews || "Commercial & statutory representation."}
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--line)]">
+                    <div className="flex flex-wrap gap-1.5">
+                      {firm.specialties.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-xs px-2.5 py-0.5 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)] text-[var(--text-secondary)]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <Link
+                      href={`/lawyers?region=${firm.region}&firm=${encodeURIComponent(firm.name)}`}
+                      className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-medium text-[var(--olive)] hover:underline underline-offset-4"
+                    >
+                      <span>Request consultation</span>
+                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                      </svg>
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {totalInRegion && totalInRegion > liveFirms.length && (
+              <div className="flex justify-end">
+                <Link
+                  href={`/lawyers?region=${region}`}
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono uppercase tracking-[0.14em] text-[var(--text)] editorial-transition"
+                >
+                  <span>Explore all {totalInRegion} chambers in {region}</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
-            </div>
-          ))}
-        </div>
+            )}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {fallback.map((firm) => (
+              <div
+                key={firm.name}
+                className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between gap-5 editorial-transition"
+              >
+                <div className="space-y-1.5">
+                  <span className="inline-block text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
+                    Sample directory entry · {firm.region}
+                  </span>
+                  <h3 className="text-xl font-normal text-[var(--text)]">{firm.name}</h3>
+                  <p className="text-xs font-mono text-[var(--text-muted)]">{firm.location}</p>
+                </div>
+
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{firm.positioning}</p>
+
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--line)]">
+                  <div className="flex flex-wrap gap-1.5">
+                    {firm.practice.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-xs px-2.5 py-0.5 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)] text-[var(--text-secondary)]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <Link
+                    href={`/lawyers?region=${firm.region}&firm=${encodeURIComponent(firm.name)}`}
+                    className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-medium text-[var(--olive)] hover:underline underline-offset-4"
+                  >
+                    <span>Request consultation</span>
+                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

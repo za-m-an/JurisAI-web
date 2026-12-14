@@ -8,8 +8,46 @@ export const runtime = "nodejs";
 export async function GET(req: NextRequest) {
   try {
     await ensureMigrated();
-    const user = await requireUser(req);
     const { searchParams } = new URL(req.url);
+    const isPublic = searchParams.get("public") === "1";
+
+    if (isPublic) {
+      const rawRegion = (searchParams.get("region") || "BD").toUpperCase();
+      const regionFilter = rawRegion === "US" || rawRegion === "EU" ? rawRegion : "BD";
+      const limit = Math.min(24, Math.max(1, Number(searchParams.get("limit") || 6) || 6));
+
+      const [countRes, rowsRes] = await Promise.all([
+        query<{ total: number }>(
+          "SELECT COUNT(*)::int AS total FROM law_firms WHERE region = $1",
+          [regionFilter]
+        ),
+        query(
+          `SELECT id, name, lead_counsel, region, city, specialties, experience_years, recent_news
+           FROM law_firms
+           WHERE region = $1
+           ORDER BY experience_years DESC, name ASC
+           LIMIT $2`,
+          [regionFilter, limit]
+        ),
+      ]);
+
+      return NextResponse.json({
+        lawFirms: rowsRes.rows.map((f) => ({
+          id: f.id,
+          name: f.name,
+          leadCounsel: f.lead_counsel,
+          region: f.region,
+          city: f.city,
+          specialties: f.specialties || [],
+          experienceYears: f.experience_years || 10,
+          recentNews: f.recent_news || "",
+        })),
+        totalInRegion: Number(countRes.rows[0]?.total ?? 0),
+        region: regionFilter,
+      });
+    }
+
+    const user = await requireUser(req);
     const regionFilter = searchParams.get("region") || user.region || "BD";
     const analysisId = searchParams.get("analysisId");
 

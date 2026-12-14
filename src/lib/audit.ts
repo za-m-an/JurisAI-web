@@ -20,6 +20,7 @@ export type AuditAction =
   | "admin_integration_updated"
   | "admin_settings_updated"
   | "console_create_law_firm"
+  | "console_bulk_sync_law_firms"
   | "console_delete_law_firm"
   | "rate_limited";
 
