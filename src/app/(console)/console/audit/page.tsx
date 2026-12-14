@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import LoadingScreen from "@/components/loading-screen";
 
 export default function ConsoleAuditPage() {
   const [logs, setLogs] = useState<any[]>([]);
@@ -15,13 +16,7 @@ export default function ConsoleAuditPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) {
-    return (
-      <div className="py-16 text-center text-xs font-mono uppercase text-[var(--text-secondary)]">
-        Loading Activity...
-      </div>
-    );
-  }
+  if (loading) return <LoadingScreen label="Loading activity record" />;
 
   return (
     <div className="space-y-6 pb-10">

@@ -4,6 +4,7 @@ import React, { Suspense, useEffect, useRef, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import LoadingScreen from "@/components/loading-screen";
 
 interface ChatMessage {
   id: string;
@@ -243,256 +244,205 @@ function CopilotContent() {
     }
   }
 
-  if (loading) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-          Preparing Legal Copilot...
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <LoadingScreen label="Preparing Legal Copilot" />;
+
+  const prompts = [
+    "Is a 5-year post-termination non-compete enforceable under Bangladesh Contract Act 1872 s. 27?",
+    "How do Bangladeshi courts distinguish liquidated damages from penalties under s. 74?",
+    "Can a commercial agreement shorten the statutory limitation period for filing claims under s. 28?",
+    "Draft a balanced arbitration and governing-law clause for a cross-border supply contract.",
+  ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-11rem)] min-h-[540px]">
-      {/* Sidebar: Past Consultations */}
-      <aside className="lg:col-span-3 vellum-card p-4 flex flex-col justify-between overflow-hidden">
-        <div className="space-y-4 overflow-hidden flex flex-col">
-          <div className="flex items-center justify-between pb-3 border-b border-[var(--line)]">
-            <h2 className="font-bold text-lg font-medium text-[var(--text)]">
-              Consultations
-            </h2>
-            <button
-              type="button"
-              onClick={handleNewConsultation}
-              className="px-2.5 py-1 rounded-md bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-[11px] font-medium hover:bg-[#222729] editorial-transition"
-            >
-              + New
-            </button>
+    <div className="grid grid-cols-1 lg:grid-cols-12 lg:h-[calc(100vh-13rem)] lg:min-h-[560px]">
+      {/* Consultation index */}
+      <aside className="lg:col-span-3 lg:border-r border-[var(--line)] lg:pr-8 pb-8 lg:pb-0 flex flex-col min-h-0">
+        <div className="flex items-end justify-between gap-4 pb-5 border-b border-[var(--line)]">
+          <div>
+            <span className="eyebrow">Archive</span>
+            <h2 className="mt-2 text-2xl font-light text-[var(--text)]">Consultations</h2>
           </div>
-
-          <div className="flex-1 overflow-y-auto space-y-1.5 pr-1">
-            {conversations.length === 0 ? (
-              <p className="text-xs text-[var(--text-secondary)] py-4 text-center">
-                No prior consultations yet.
-              </p>
-            ) : (
-              conversations.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => handleSelectConversation(c.id)}
-                  className={`w-full text-left px-3 py-2.5 rounded-[2px] text-xs editorial-transition border ${
-                    activeConvId === c.id
-                      ? "bg-[var(--surface-raised)] border-[var(--line)] text-[var(--text)] font-semibold"
-                      : "bg-transparent border-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-raised)] hover:text-[var(--text)]"
-                  }`}
-                >
-                  <div className="truncate">{c.title}</div>
-                  <div className="text-[10px] text-[var(--text-secondary)] mt-0.5">
-                    {new Date(c.updatedAt).toLocaleDateString()}
-                  </div>
-                </button>
-              ))
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={handleNewConsultation}
+            className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--olive)] hover:text-[var(--text)] editorial-transition py-2"
+          >
+            + New
+          </button>
         </div>
 
-        <div className="pt-3 border-t border-[var(--line)] space-y-1.5">
-          <label
-            htmlFor="copilot-jurisdiction"
-            className="block text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)]"
-          >
-            Governing Law Scope
-          </label>
-          <select
-            id="copilot-jurisdiction"
-            value={jurisdiction}
-            onChange={(e) => setJurisdiction(e.target.value as "BD" | "US" | "EU")}
-            className="w-full min-h-[40px] px-3 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs font-medium text-[var(--text)]"
-          >
-            <option value="BD">Bangladesh (BD)</option>
-            <option value="US">United States (US)</option>
-            <option value="EU">European Union (EU)</option>
-          </select>
+        <div className="flex-1 overflow-y-auto min-h-0 max-h-56 lg:max-h-none">
+          {conversations.length === 0 ? (
+            <p className="text-sm text-[var(--text-muted)] py-6 leading-relaxed">
+              No prior consultations yet. Your first question begins the archive.
+            </p>
+          ) : (
+            conversations.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => handleSelectConversation(c.id)}
+                aria-current={activeConvId === c.id ? "true" : undefined}
+                className={`w-full text-left py-4 border-b border-[var(--line)] editorial-transition group ${
+                  activeConvId === c.id ? "" : "opacity-70 hover:opacity-100"
+                }`}
+              >
+                <span className={`block text-[15px] leading-snug truncate group-hover:text-[var(--olive)] editorial-transition ${activeConvId === c.id ? "text-[var(--olive)]" : "text-[var(--text)]"}`}>
+                  {c.title}
+                </span>
+                <span className="block mt-1 text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                  {new Date(c.updatedAt).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
+                </span>
+              </button>
+            ))
+          )}
+        </div>
+
+        <div className="pt-6">
+          <span id="copilot-jurisdiction-label" className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] mb-3">
+            Governing law
+          </span>
+          <div className="grid grid-cols-3 border border-[var(--line)]" role="radiogroup" aria-labelledby="copilot-jurisdiction-label">
+            {(["BD", "US", "EU"] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                role="radio"
+                aria-checked={jurisdiction === code}
+                onClick={() => setJurisdiction(code)}
+                className={`min-h-[48px] text-sm tracking-[0.14em] border-r last:border-r-0 border-[var(--line)] editorial-transition ${
+                  jurisdiction === code
+                    ? "bg-[var(--surface-selected)] text-[var(--olive)] font-medium"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
+                }`}
+              >
+                {code}
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-[var(--text-muted)]">
+            {jurisdiction === "BD" ? "Bangladesh" : jurisdiction === "US" ? "United States" : "European Union"} statutory codes
+          </p>
         </div>
       </aside>
 
-      {/* Main Copilot Chat Area — Strictly Chat Only, Zero File Uploads */}
-      <section className="lg:col-span-9 vellum-card flex flex-col overflow-hidden">
-        {/* Header */}
-        <div className="px-6 py-4 border-b border-[var(--line)] bg-[var(--bg)] flex flex-wrap items-center justify-between gap-3">
+      {/* Counsel column */}
+      <section className="lg:col-span-9 lg:pl-10 flex flex-col min-h-0 border-t lg:border-t-0 border-[var(--line)] pt-8 lg:pt-0">
+        <header className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[var(--line)]">
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--olive)]">
-              Legal Advisory Assistant
-            </span>
-            <h1 className="text-xl font-light text-[var(--text)]">
-              Juris AI Copilot
-            </h1>
+            <span className="eyebrow">Legal Copilot</span>
+            <h1 className="page-title mt-3 text-[var(--text)]">Counsel, on record.</h1>
+          </div>
+          {linkedAnalysis && (
+            <p className="text-xs text-[var(--text-secondary)] pb-2">
+              <span className="font-mono text-[var(--olive)]">{linkedAnalysis.referenceCode}</span>
+              {" · "}
+              <span className="font-medium text-[var(--text)]">{linkedAnalysis.docName}</span>
+            </p>
+          )}
+        </header>
+
+        <div className="flex-1 overflow-y-auto min-h-[320px] py-8">
+          {messages.length === 0 && (
+            <div className="max-w-3xl">
+              <p className="text-lg sm:text-xl font-light leading-relaxed text-[var(--text-secondary)]">
+                Explore statutory remedies, contract enforceability, and negotiation
+                strategy under your selected governing law. AI-assisted analysis —
+                keep privileged secrets out, and have qualified counsel review before acting.
+              </p>
+              <p className="mt-12 mb-2 text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+                Begin with a question
+              </p>
+              <div className="border-t border-[var(--line)]">
+                {prompts.map((prompt, i) => (
+                  <button
+                    key={prompt}
+                    type="button"
+                    onClick={() => setInput(prompt)}
+                    className="index-row w-full text-left px-1"
+                  >
+                    <span className="text-[12px] tracking-[0.14em] text-[var(--olive)] pt-1">0{i + 1}</span>
+                    <span className="text-[16px] sm:text-[17px] font-light leading-relaxed text-[var(--text)]">{prompt}</span>
+                    <span className="index-arrow text-[var(--text-muted)]" aria-hidden="true">→</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="space-y-10 max-w-3xl">
+            {messages.map((m) =>
+              m.role === "user" ? (
+                <div key={m.id} className="flex justify-end">
+                  <div className="max-w-[85%] sm:max-w-[75%]">
+                    <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] text-right mb-2">You</p>
+                    <div className="bg-[var(--surface-selected)] border-l-2 border-[var(--olive)] px-5 py-4 text-[15px] leading-relaxed text-[var(--text)] whitespace-pre-wrap">
+                      {m.content}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <article key={m.id}>
+                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--olive)] mb-3">
+                    Juris <span className="font-semibold">AI</span> · Counsel
+                  </p>
+                  <div className="border-t border-[var(--line)] pt-5">
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        h1: ({ children }) => <h2 className="section-title text-[var(--text)] mt-6 mb-3 first:mt-0">{children}</h2>,
+                        h2: ({ children }) => <h3 className="text-xl font-normal text-[var(--olive)] mt-7 mb-2.5 first:mt-0">{children}</h3>,
+                        h3: ({ children }) => <h4 className="text-base font-medium text-[var(--text)] mt-5 mb-1.5">{children}</h4>,
+                        p: ({ children }) => <p className="text-[15px] sm:text-base text-[var(--text)]/90 leading-[1.75] mb-4 last:mb-0">{children}</p>,
+                        strong: ({ children }) => <strong className="font-medium text-[var(--text)]">{children}</strong>,
+                        ul: ({ children }) => <ul className="list-disc pl-5 space-y-2 mb-4 text-[15px] text-[var(--text-secondary)]">{children}</ul>,
+                        ol: ({ children }) => <ol className="list-decimal pl-5 space-y-2 mb-4 text-[15px] text-[var(--text-secondary)]">{children}</ol>,
+                        li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+                        blockquote: ({ children }) => (
+                          <blockquote className="border-l-2 border-[var(--olive)] pl-5 py-1 my-5 text-[15px] text-[var(--text-secondary)] italic">{children}</blockquote>
+                        ),
+                        hr: () => <hr className="border-[var(--line)] my-6" />,
+                        code: ({ children }) => (
+                          <code className="font-mono text-[13px] px-1.5 py-0.5 bg-[var(--surface)] border border-[var(--line)] text-[var(--olive)]">{children}</code>
+                        ),
+                        table: ({ children }) => (
+                          <div className="overflow-x-auto my-5 border border-[var(--line)]">
+                            <table className="w-full text-left border-collapse text-sm">{children}</table>
+                          </div>
+                        ),
+                        thead: ({ children }) => (
+                          <thead className="bg-[var(--surface-raised)] border-b border-[var(--line)] text-[11px] uppercase tracking-[0.14em] text-[var(--olive)]">{children}</thead>
+                        ),
+                        tbody: ({ children }) => <tbody className="divide-y divide-[var(--line)]">{children}</tbody>,
+                        th: ({ children }) => <th className="py-2.5 px-3.5 font-medium">{children}</th>,
+                        td: ({ children }) => <td className="py-2.5 px-3.5 text-[var(--text)]/90 align-top">{children}</td>,
+                      }}
+                    >
+                      {m.content}
+                    </ReactMarkdown>
+                  </div>
+                </article>
+              )
+            )}
           </div>
 
-          {linkedAnalysis && (
-            <div className="px-3 py-1.5 rounded-[2px] bg-[var(--surface-raised)] border border-[var(--line)] text-xs text-[var(--text)] flex items-center gap-2">
-              <span className="font-mono text-[10px] font-semibold">
-                {linkedAnalysis.referenceCode}
-              </span>
-              <span className="truncate max-w-[200px] font-medium">
-                {linkedAnalysis.docName}
-              </span>
-            </div>
-          )}
-        </div>
-
-        {/* Message Stream */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-5">
-          {messages.length === 0 && (
-            <div className="h-full flex flex-col items-center justify-center text-center max-w-xl mx-auto space-y-5 py-6">
-              <div className="w-10 h-10 rounded-[2px] bg-[var(--surface-raised)] border border-[var(--line-strong)] text-[var(--olive)] flex items-center justify-center font-semibold text-lg">
-                J
-              </div>
-              <div className="space-y-2">
-                <h2 className="font-light text-2xl text-[var(--text)]">
-                  Ask Legal Copilot
-                </h2>
-                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                  Explore statutory remedies, contract enforceability, and negotiation strategy under your selected governing law. Outputs are AI-assisted informational analysis—avoid submitting privileged secrets and have qualified counsel review before acting.
-                </p>
-              </div>
-              <div className="w-full space-y-2 text-left">
-                <p className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] text-center">
-                  Suggested prompts (click to populate composer)
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {[
-                    "Is a 5-year post-termination non-compete enforceable under Bangladesh Contract Act 1872 s. 27?",
-                    "How do Bangladeshi courts distinguish liquidated damages from penalties under s. 74?",
-                    "Can a commercial agreement shorten the statutory limitation period for filing claims under s. 28?",
-                    "Draft a balanced arbitration and governing-law clause for a cross-border supply contract.",
-                  ].map((prompt) => (
-                    <button
-                      key={prompt}
-                      type="button"
-                      onClick={() => setInput(prompt)}
-                      className="p-3 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)] hover:border-[var(--line-strong)] text-left text-xs text-[var(--text-secondary)] hover:text-[var(--text)] leading-relaxed editorial-transition"
-                    >
-                      {prompt}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {messages.map((m) => (
-            <div
-              key={m.id}
-              className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
-            >
-              <div
-                className={`max-w-[85%] rounded px-5 py-4 text-sm leading-relaxed ${
-                  m.role === "user"
-                    ? "bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold whitespace-pre-wrap"
-                    : "bg-[var(--bg)] border border-[var(--line)] text-[var(--text)]"
-                }`}
-              >
-                {m.role === "user" ? (
-                  m.content
-                ) : (
-                  <ReactMarkdown
-                    remarkPlugins={[remarkGfm]}
-                    components={{
-                      h1: ({ children }) => (
-                        <h1 className="font-light text-xl sm:text-2xl font-light text-[var(--text)] border-b border-[var(--line)] pb-2 mt-4 mb-3 first:mt-0">
-                          {children}
-                        </h1>
-                      ),
-                      h2: ({ children }) => (
-                        <h2 className="font-bold text-lg sm:text-xl font-light text-[var(--olive)] mt-5 mb-2.5 pt-2 border-t border-[var(--line)] first:mt-0 first:border-t-0 first:pt-0">
-                          {children}
-                        </h2>
-                      ),
-                      h3: ({ children }) => (
-                        <h3 className="font-bold text-base font-normal text-[var(--text)] mt-4 mb-1.5">
-                          {children}
-                        </h3>
-                      ),
-                      p: ({ children }) => (
-                        <p className="text-sm text-[var(--text)]/90 leading-relaxed mb-3 last:mb-0">
-                          {children}
-                        </p>
-                      ),
-                      strong: ({ children }) => (
-                        <strong className="font-semibold text-[var(--text)]">{children}</strong>
-                      ),
-                      ul: ({ children }) => (
-                        <ul className="list-disc pl-5 space-y-1.5 mb-3 text-sm text-[var(--text-secondary)]">
-                          {children}
-                        </ul>
-                      ),
-                      ol: ({ children }) => (
-                        <ol className="list-decimal pl-5 space-y-1.5 mb-3 text-sm text-[var(--text-secondary)]">
-                          {children}
-                        </ol>
-                      ),
-                      li: ({ children }) => <li className="leading-relaxed">{children}</li>,
-                      blockquote: ({ children }) => (
-                        <blockquote className="border-l-2 border-[var(--olive)] bg-[var(--surface)] pl-3.5 pr-3 py-2 my-3 rounded-r text-xs sm:text-sm text-[var(--text-secondary)] italic">
-                          {children}
-                        </blockquote>
-                      ),
-                      hr: () => <hr className="border-[var(--line)] my-4" />,
-                      code: ({ children }) => (
-                        <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--surface)] border border-[var(--line)] text-[var(--olive)]">
-                          {children}
-                        </code>
-                      ),
-                      table: ({ children }) => (
-                        <div className="overflow-x-auto my-4 rounded border border-[var(--line)]">
-                          <table className="w-full text-left border-collapse text-xs">
-                            {children}
-                          </table>
-                        </div>
-                      ),
-                      thead: ({ children }) => (
-                        <thead className="bg-[var(--surface)] border-b border-[var(--line)] text-[10px] font-mono uppercase tracking-wider text-[var(--olive)]">
-                          {children}
-                        </thead>
-                      ),
-                      tbody: ({ children }) => (
-                        <tbody className="divide-y divide-[var(--line)] bg-[var(--bg)]">
-                          {children}
-                        </tbody>
-                      ),
-                      th: ({ children }) => <th className="py-2 px-3 font-semibold">{children}</th>,
-                      td: ({ children }) => <td className="py-2 px-3 text-[var(--text)]/90 align-top">{children}</td>,
-                    }}
-                  >
-                    {m.content}
-                  </ReactMarkdown>
-                )}
-              </div>
-            </div>
-          ))}
-
           {sending && (
-            <div className="flex justify-start">
-              <div className="rounded px-5 py-3.5 bg-[var(--bg)] border border-[var(--line)] text-xs font-mono text-[var(--text-secondary)]">
-                Formulating legal counsel...
+            <div className="max-w-3xl mt-10" role="status" aria-label="Formulating counsel">
+              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--olive)] mb-3">Juris AI · Counsel</p>
+              <div className="h-px bg-[var(--line)] overflow-hidden" aria-hidden="true">
+                <div className="pulse-line h-px bg-[var(--olive)]" />
               </div>
+              <p className="mt-3 text-sm font-light text-[var(--text-muted)]">Formulating counsel…</p>
             </div>
           )}
           <div ref={bottomRef} />
         </div>
 
-        {/* Pure Text Input Bar (No File Upload) */}
-        <form
-          onSubmit={handleSend}
-          className="p-4 border-t border-[var(--line)] bg-[var(--surface)] flex items-end gap-3"
-        >
-          <div className="flex-1 space-y-1">
-            <label htmlFor="copilot-composer" className="block text-[11px] font-mono text-[var(--text-muted)]">
-              Legal question or clause to review
-            </label>
+        <form onSubmit={handleSend} className="border-t border-[var(--line)] pt-5 pb-2">
+          <label htmlFor="copilot-composer" className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] mb-2">
+            Legal question or clause to review
+          </label>
+          <div className="flex items-end gap-5">
             <textarea
               id="copilot-composer"
               aria-label="Legal question or clause to review"
@@ -505,18 +455,19 @@ function CopilotContent() {
                   handleSend(e);
                 }
               }}
-              placeholder="Ask about statutory remedies, contract enforceability, or strategic next steps..."
-              className="w-full resize-none px-4 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
+              placeholder="Ask about statutory remedies, enforceability, or strategic next steps…"
+              className="field-line flex-1 resize-none py-3 text-base sm:text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
             />
+            <button
+              type="submit"
+              aria-label="Send message to Legal Copilot"
+              disabled={!input.trim() || sending}
+              className="min-h-[52px] px-7 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] disabled:bg-transparent disabled:text-[var(--text-muted)] disabled:border disabled:border-[var(--line-strong)] disabled:cursor-not-allowed text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition shrink-0"
+            >
+              {sending ? "Sending" : "Send →"}
+            </button>
           </div>
-          <button
-            type="submit"
-            aria-label="Send message to Legal Copilot"
-            disabled={!input.trim() || sending}
-            className="min-h-[44px] px-5 py-3 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] disabled:bg-[var(--surface-raised)] disabled:text-[var(--text-muted)] disabled:border disabled:border-[var(--line-strong)] disabled:cursor-not-allowed text-xs font-semibold editorial-transition shrink-0"
-          >
-            {sending ? "Sending…" : "Send"}
-          </button>
+          <p className="mt-3 text-[11px] text-[var(--text-muted)]">Enter to send · Shift + Enter for a new line</p>
         </form>
       </section>
     </div>
@@ -525,15 +476,7 @@ function CopilotContent() {
 
 export default function CopilotPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-[60vh] flex items-center justify-center">
-          <div className="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-            Preparing Legal Copilot...
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={<LoadingScreen label="Preparing Legal Copilot" />}>
       <CopilotContent />
     </Suspense>
   );

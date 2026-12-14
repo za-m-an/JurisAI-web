@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import LoadingScreen from "@/components/loading-screen";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -67,13 +68,7 @@ export default function SecuritySettingsPage() {
     }
   }
 
-  if (loading) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[var(--text-secondary)]">
-        Loading Security...
-      </div>
-    );
-  }
+  if (loading) return <LoadingScreen label="Preparing security settings" />;
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 pb-10">

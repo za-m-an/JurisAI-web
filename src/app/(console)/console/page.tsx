@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import LoadingScreen from "@/components/loading-screen";
 import Link from "next/link";
 
 export default function ConsoleOverviewPage() {
@@ -20,16 +21,7 @@ export default function ConsoleOverviewPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) {
-    return (
-      <div className="py-20 space-y-4">
-        <span className="eyebrow">Administration</span>
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
-          Loading executive overview…
-        </p>
-      </div>
-    );
-  }
+  if (loading) return <LoadingScreen label="Preparing executive overview" />;
 
   const activeProvider = settings?.["ai.provider_main"] || "openrouter";
   const activeModel = settings?.["ai.model_main"] || "Not Selected";
@@ -119,7 +111,7 @@ export default function ConsoleOverviewPage() {
               key={m.num}
               className="py-7 pr-6 border-b border-[var(--line)] sm:[&:nth-child(odd)]:border-r xl:border-r xl:last:border-r-0 xl:pl-6 xl:first:pl-0"
             >
-              <p className="flex items-baseline gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+              <p className="flex items-baseline gap-3 text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
                 <span className="text-[var(--olive)]">{m.num}</span> {m.label}
               </p>
               <p className="mt-4 text-[clamp(28px,3vw,40px)] font-light leading-none text-[var(--text)] capitalize truncate tabular-nums">
@@ -143,7 +135,7 @@ export default function ConsoleOverviewPage() {
       <section aria-label="Console directory">
         <div className="flex items-baseline justify-between gap-4 pb-2">
           <span className="eyebrow">Directory</span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+          <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
             04 Sections
           </span>
         </div>
@@ -154,7 +146,7 @@ export default function ConsoleOverviewPage() {
                 {item.num}
               </span>
               <span>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                <span className="block text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
                   {item.tag}
                 </span>
                 <span className="block mt-1.5 text-[clamp(22px,3vw,34px)] font-light leading-tight text-[var(--text)]">

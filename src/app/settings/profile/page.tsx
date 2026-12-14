@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import LoadingScreen from "@/components/loading-screen";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -80,13 +81,7 @@ export default function ProfileSettingsPage() {
     }
   }
 
-  if (loading) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[var(--text-secondary)]">
-        Loading Profile...
-      </div>
-    );
-  }
+  if (loading) return <LoadingScreen label="Preparing your profile" />;
 
   const initials = fullName
     .split(" ")
@@ -96,19 +91,19 @@ export default function ProfileSettingsPage() {
     .toUpperCase() || "U";
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6 pb-10">
-      <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
+    <div className="max-w-3xl mx-auto pb-12">
+      <div className="border-b border-[var(--line)] pb-8">
         <div>
-          <Link href="/settings" className="text-xs text-[var(--text)] hover:underline">
-            &larr; Back to Settings
+          <Link href="/settings" className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] hover:text-[var(--olive)] editorial-transition">
+            ← Settings
           </Link>
-          <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)] mt-2">
+          <h1 className="page-title text-[var(--text)] mt-4">
             Profile &amp; Avatar
           </h1>
         </div>
       </div>
 
-      <form onSubmit={handleSave} className="vellum-card p-6 sm:p-8 space-y-6">
+      <form onSubmit={handleSave} className="pt-10 space-y-10">
         {message && (
           <div className="p-3 rounded-[2px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
             {message}
@@ -126,16 +121,16 @@ export default function ProfileSettingsPage() {
             <img
               src={avatarUrl}
               alt="Profile Avatar"
-              className="w-16 h-16 rounded-full object-cover border border-[var(--line)]"
+              className="w-20 h-20 rounded-[2px] object-cover border border-[var(--line-strong)]"
             />
           ) : (
-            <div className="w-16 h-16 rounded-full bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] text-xl font-light flex items-center justify-center">
+            <div className="w-20 h-20 rounded-[2px] bg-[var(--surface-selected)] text-[var(--olive)] border border-[var(--olive)] text-2xl font-light flex items-center justify-center">
               {initials}
             </div>
           )}
           <div className="space-y-2">
             <div className="flex items-center gap-3">
-              <label className="px-3.5 py-1.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--text)] cursor-pointer editorial-transition">
+              <label className="inline-flex items-center min-h-[44px] px-5 rounded-[2px] border border-[var(--line-strong)] hover:border-[var(--olive)] text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--text)] cursor-pointer editorial-transition">
                 Upload Image
                 <input
                   type="file"
@@ -160,33 +155,33 @@ export default function ProfileSettingsPage() {
 
         <div className="space-y-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[var(--text)]">Full Name</label>
+            <label className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">Full Name</label>
             <input
               type="text"
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)]"
+              className="field-line w-full py-3 text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[var(--text)]">Organisation</label>
+            <label className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">Organisation</label>
             <input
               type="text"
               value={organisation}
               onChange={(e) => setOrganisation(e.target.value)}
               placeholder="Optional company or chambers name"
-              className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)]"
+              className="field-line w-full py-3 text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[var(--text)]">Primary Region / Jurisdiction</label>
+            <label className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">Primary Region / Jurisdiction</label>
             <select
               value={region}
               onChange={(e) => setRegion(e.target.value as "BD" | "US" | "EU")}
-              className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)]"
+              className="field-line w-full py-3 text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
             >
               <option value="BD">Bangladesh (BD)</option>
               <option value="US">United States (US)</option>
@@ -199,9 +194,9 @@ export default function ProfileSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium editorial-transition"
+            className="min-h-[52px] px-8 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition disabled:opacity-60"
           >
-            {saving ? "Saving..." : "Save Profile"}
+            {saving ? "Saving…" : "Save profile"}
           </button>
         </div>
       </form>

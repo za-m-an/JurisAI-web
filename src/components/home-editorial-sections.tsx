@@ -134,7 +134,7 @@ export function ProofMarqueeBand() {
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] py-3 flex items-center gap-4">
         <div className="flex-1 overflow-hidden">
-          <div className="juris-marquee-track font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)]">
+          <div className="juris-marquee-track text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
             <span className="px-4">{marqueeText}{marqueeText}</span>
             <span className="px-4" aria-hidden="true">{marqueeText}{marqueeText}</span>
           </div>
@@ -184,7 +184,7 @@ export function FeaturedMemorandaCarousel() {
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-3">
             <span className="w-6 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)] font-medium">
+            <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)] font-medium">
               Featured sample memoranda
             </span>
           </div>
@@ -200,7 +200,7 @@ export function FeaturedMemorandaCarousel() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface-raised)] font-mono text-xs uppercase tracking-[0.12em] text-[var(--text-secondary)]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface-raised)] text-xs font-medium uppercase tracking-[0.24em] text-[var(--text-secondary)]">
               Sample analysis · {current.jurisdiction}
             </div>
 
@@ -278,7 +278,7 @@ export function FeaturedMemorandaCarousel() {
                   <span className="font-mono text-xs text-[var(--text-secondary)] tabular-nums">
                     SAMPLE REF: {current.id}
                   </span>
-                  <span className="font-mono text-xs uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-[2px] bg-[var(--verified-bg)] text-[var(--verified-text)] border border-[var(--verified-text)]/25">
+                  <span className="text-xs font-medium uppercase tracking-[0.24em] px-2.5 py-0.5 rounded-[2px] bg-[var(--verified-bg)] text-[var(--verified-text)] border border-[var(--verified-text)]/25">
                     Citation-linked
                   </span>
                 </div>
@@ -289,7 +289,7 @@ export function FeaturedMemorandaCarousel() {
                       {current.clauseRef} — {current.clauseTitle}
                     </span>
                     <span
-                      className={`font-mono text-xs uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-[2px] font-semibold ${
+                      className={`text-xs font-medium uppercase tracking-[0.24em] px-2.5 py-0.5 rounded-[2px] font-semibold ${
                         current.severity === "High risk"
                           ? "bg-[var(--risk-high-bg)] text-[var(--risk-high-text)] border border-[var(--risk-high-text)]/25"
                           : "bg-[var(--risk-moderate-bg)] text-[var(--risk-moderate-text)] border border-[var(--risk-moderate-text)]/25"
@@ -339,7 +339,7 @@ export function JurisdictionCounselDiscovery() {
           <div className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-6 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
-              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)] font-medium">
+              <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)] font-medium">
                 Regional counsel directory · Sample preview
               </span>
             </div>
@@ -350,7 +350,7 @@ export function JurisdictionCounselDiscovery() {
 
           {/* Single unified BD / US / EU region selector */}
           <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[2px] p-2 flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)] px-2">
+            <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] px-2">
               Region
             </span>
             <div className="flex items-center gap-1.5" role="tablist" aria-label="Filter sample directory by region">
@@ -381,7 +381,7 @@ export function JurisdictionCounselDiscovery() {
               className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between gap-5 editorial-transition"
             >
               <div className="space-y-1.5">
-                <span className="inline-block font-mono text-xs uppercase tracking-[0.12em] text-[var(--olive)]">
+                <span className="inline-block text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
                   Sample directory entry · {firm.region}
                 </span>
                 <h3 className="text-xl font-normal text-[var(--text)]">{firm.name}</h3>

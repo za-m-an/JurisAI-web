@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import LoadingScreen from "@/components/loading-screen";
 
 interface IntegrationItem {
   slug: string;
@@ -188,13 +189,7 @@ export default function ConsoleIntegrationsPage() {
     setBanner(`Token Optimizer ${next ? "enabled" : "disabled"} across Copilot and Document Analyzer.`);
   }
 
-  if (loading) {
-    return (
-      <div className="py-16 text-center text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-        Loading Providers...
-      </div>
-    );
-  }
+  if (loading) return <LoadingScreen label="Loading providers" />;
 
   const aiProviders = PROVIDER_SLUGS.map(
     (slug) =>

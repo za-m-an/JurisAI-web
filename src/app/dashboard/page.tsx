@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import LoadingScreen from "@/components/loading-screen";
 
 interface UserInfo {
   id: string;
@@ -39,7 +40,6 @@ interface ConversationItem {
 
 export default function HomeWorkspacePage() {
   const router = useRouter();
-  const slideRef = useRef<HTMLDivElement>(null);
   const [user, setUser] = useState<UserInfo | null>(null);
   const [quota, setQuota] = useState<QuotaInfo | null>(null);
   const [analyses, setAnalyses] = useState<AnalysisSummary[]>([]);
@@ -84,25 +84,14 @@ export default function HomeWorkspacePage() {
     };
   }, [router]);
 
-  function scrollSlides(direction: "left" | "right") {
-    if (!slideRef.current) return;
-    const offset = direction === "left" ? -340 : 340;
-    slideRef.current.scrollBy({ left: offset, behavior: "smooth" });
-  }
-
-  if (loading) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-          Loading workspace...
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <LoadingScreen label="Preparing your chambers" />;
 
   const analysesUsed = quota?.analysesUsedThisMonth ?? 0;
   const analysesLimit = quota?.analysesLimitPerMonth ?? 3;
   const usagePct = Math.min(100, Math.round((analysesUsed / Math.max(1, analysesLimit)) * 100));
+  const chatsUsed = quota?.chatsUsedToday ?? 0;
+  const chatsLimit = quota?.chatsLimitPerDay ?? 30;
+  const chatsPct = Math.min(100, Math.round((chatsUsed / Math.max(1, chatsLimit)) * 100));
 
   const recentItems = [
     ...analyses.map((a) => ({
@@ -126,271 +115,183 @@ export default function HomeWorkspacePage() {
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   const ongoingCase = analyses.find((a) => a.status === "done");
+  const firstName = user?.fullName?.split(" ")[0] || "Counsel";
 
   return (
-    <div className="space-y-10 pb-8">
-      {/* SECTION 1: Monthly Usage & Subscription Tier */}
-      <section className="glass-vellum rounded-[2px] p-6 sm:p-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[var(--line)]">
-          <div className="space-y-1">
-            <span className="text-xs font-medium text-[var(--olive)]">
-              Monthly allowance
-            </span>
-            <h1 className="text-3xl font-light text-[var(--text)]">
-              {user?.fullName} — Chambers
-            </h1>
-            <p className="text-sm text-[var(--text-secondary)]">
-              Active jurisdiction: <strong className="text-[var(--text)]">{user?.region || "BD"}</strong> ·{" "}
-              Tier: <span className="capitalize font-medium text-[var(--text)]">{user?.subscriptionTier || "Standard"}</span> ({user?.role})
-            </p>
-          </div>
+    <div className="pb-10">
+      {/* Chambers header */}
+      <header className="flex flex-wrap items-end justify-between gap-6 pb-10 border-b border-[var(--line)]">
+        <div>
+          <span className="eyebrow">Chambers Overview</span>
+          <h1 className="page-title mt-4 text-[var(--text)]">
+            Good day, <span className="text-[var(--olive)]">{firstName}.</span>
+          </h1>
+          <p className="mt-4 text-base text-[var(--text-secondary)]">
+            {user?.fullName} · {user?.region || "BD"} jurisdiction ·{" "}
+            <span className="capitalize">{user?.subscriptionTier || "Standard"}</span> tier
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-5 pb-2">
+          <Link href="/chat" className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--text)] hover:text-[var(--olive)] editorial-transition py-3">
+            Legal Copilot
+          </Link>
+          <Link
+            href="/analyze"
+            className="inline-flex items-center justify-center min-h-[52px] px-7 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition"
+          >
+            Analyze a document
+          </Link>
+        </div>
+      </header>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/analyze"
-              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-xs font-semibold editorial-transition"
-            >
-              Analyze New Document
-            </Link>
-            <Link
-              href="/settings/subscription"
-              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--text)] editorial-transition"
-            >
-              Manage Tier
-            </Link>
+      {/* Allowance as a Shanta-style stats band: olive numerals, hairlines */}
+      <section aria-label="Usage allowance" className="grid grid-cols-1 sm:grid-cols-3 border-b border-[var(--line)]">
+        <div className="py-9 pr-8 sm:border-r border-[var(--line)]">
+          <p className="text-[clamp(44px,5vw,64px)] font-light leading-none text-[var(--olive)] tabular-nums">
+            {Math.max(0, analysesLimit - analysesUsed)}
+          </p>
+          <p className="mt-3 text-sm text-[var(--text-secondary)]">
+            Document analyses remaining
+            <span className="block text-xs text-[var(--text-muted)] mt-1 tabular-nums">{analysesUsed} of {analysesLimit} used this month</span>
+          </p>
+          <div className="mt-5 h-px bg-[var(--line)]" aria-hidden="true">
+            <div className="h-px bg-[var(--olive)] editorial-transition" style={{ width: `${usagePct}%` }} />
           </div>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-[var(--text)]">Monthly Document Analyses</span>
-              <span className="font-mono text-[var(--text-secondary)] tabular-nums">
-                {analysesUsed} / {analysesLimit} used
-              </span>
-            </div>
-            <div className="w-full h-2 rounded-full bg-[var(--bg)] border border-[var(--line)] overflow-hidden">
-              <div
-                className="h-full bg-[var(--action)] editorial-transition"
-                style={{ width: `${usagePct}%` }}
-              />
-            </div>
-            <p className="text-xs text-[var(--text-secondary)] tabular-nums">
-              {Math.max(0, analysesLimit - analysesUsed)} analyses remaining in this billing cycle
-            </p>
+        <div className="py-9 sm:px-8 sm:border-r border-[var(--line)] border-t sm:border-t-0">
+          <p className="text-[clamp(44px,5vw,64px)] font-light leading-none text-[var(--olive)] tabular-nums">
+            {Math.max(0, chatsLimit - chatsUsed)}
+          </p>
+          <p className="mt-3 text-sm text-[var(--text-secondary)]">
+            Copilot consultations remaining today
+            <span className="block text-xs text-[var(--text-muted)] mt-1 tabular-nums">{chatsUsed} of {chatsLimit} used · resets daily</span>
+          </p>
+          <div className="mt-5 h-px bg-[var(--line)]" aria-hidden="true">
+            <div className="h-px bg-[var(--olive)] editorial-transition" style={{ width: `${chatsPct}%` }} />
           </div>
-
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-[var(--text)]">Daily Copilot Consultations</span>
-              <span className="font-mono text-[var(--text-secondary)] tabular-nums">
-                {quota?.chatsUsedToday ?? 0} / {quota?.chatsLimitPerDay ?? 30} today
-              </span>
-            </div>
-            <div className="w-full h-2 rounded-full bg-[var(--bg)] border border-[var(--line)] overflow-hidden">
-              <div
-                className="h-full bg-[var(--action)] editorial-transition"
-                style={{
-                  width: `${Math.min(
-                    100,
-                    Math.round(((quota?.chatsUsedToday ?? 0) / Math.max(1, quota?.chatsLimitPerDay ?? 30)) * 100)
-                  )}%`,
-                }}
-              />
-            </div>
-            <p className="text-xs text-[var(--text-secondary)]">
-              Resets daily for continuous case strategy and statutory inquiries
-            </p>
-          </div>
+        </div>
+        <div className="py-9 sm:pl-8 border-t sm:border-t-0 border-[var(--line)]">
+          <p className="text-[clamp(44px,5vw,64px)] font-light leading-none text-[var(--olive)] tabular-nums">
+            {recentItems.length}
+          </p>
+          <p className="mt-3 text-sm text-[var(--text-secondary)]">
+            Matters on record
+            <span className="block text-xs text-[var(--text-muted)] mt-1">
+              <Link href="/settings/subscription" className="hover:text-[var(--olive)] editorial-transition">Manage tier →</Link>
+            </span>
+          </p>
         </div>
       </section>
 
-      {/* SECTION 2: Recent Searches & Queries Slide */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
+      {/* Recent matters as an index, not cards */}
+      <section aria-label="Recent matters" className="pt-12">
+        <div className="flex items-baseline justify-between gap-4">
           <div>
-            <span className="text-xs font-medium text-[var(--olive)]">
-              Case archive
-            </span>
-            <h2 className="text-2xl font-light text-[var(--text)]">
-              Recent Searches &amp; Queries
-            </h2>
+            <span className="eyebrow">Case Archive</span>
+            <h2 className="section-title mt-3 text-[var(--text)]">Recent matters</h2>
           </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => scrollSlides("left")}
-              aria-label="Slide left"
-              className="p-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-[var(--text)] editorial-transition"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollSlides("right")}
-              aria-label="Slide right"
-              className="p-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-[var(--text)] editorial-transition"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
+          <span className="text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+            {recentItems.length} on record
+          </span>
         </div>
 
         {recentItems.length === 0 ? (
-          <div className="vellum-card p-8 text-center space-y-2">
-            <p className="text-sm text-[var(--text-secondary)]">
-              No recent analyses or Copilot queries yet.
+          <div className="mt-8 border-t border-[var(--line)] py-10">
+            <p className="text-lg font-light text-[var(--text-secondary)] max-w-xl leading-relaxed">
+              Nothing on record yet. Upload a contract or ask Copilot a question,
+              and your matters will be indexed here.
             </p>
-            <Link
-              href="/analyze"
-              className="inline-block text-xs font-medium text-[var(--text)] hover:underline"
-            >
-              Upload your first legal document &rarr;
+            <Link href="/analyze" className="inline-block mt-5 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--olive)] hover:text-[var(--text)] editorial-transition">
+              Upload your first document →
             </Link>
           </div>
         ) : (
-          <div
-            ref={slideRef}
-            className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth"
-            style={{ scrollbarWidth: "thin" }}
-          >
-            {recentItems.map((item) => (
-              <Link
-                key={`${item.type}-${item.id}`}
-                href={item.href}
-                className="min-w-[290px] max-w-[310px] snap-start vellum-card p-5 flex flex-col justify-between hover:border-[var(--line)] editorial-transition shrink-0"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--bg)] border border-[var(--line)] text-[var(--text-secondary)]">
-                      {item.ref}
-                    </span>
-                    <span className="text-[11px] text-[var(--text-secondary)]">
-                      {new Date(item.date).toLocaleDateString()}
-                    </span>
-                  </div>
-                  <h3 className="font-bold text-base font-medium text-[var(--text)] line-clamp-2">
+          <div className="mt-6 border-t border-[var(--line)]">
+            {recentItems.slice(0, 8).map((item, i) => (
+              <Link key={`${item.type}-${item.id}`} href={item.href} className="index-row px-1">
+                <span className="text-[12px] tracking-[0.14em] text-[var(--olive)] pt-1.5 tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+                    {item.type === "analysis" ? item.ref : "Copilot"} ·{" "}
+                    {new Date(item.date).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
+                  </span>
+                  <span className="block mt-1.5 text-[20px] sm:text-[24px] font-light leading-snug text-[var(--text)] truncate">
                     {item.title}
-                  </h3>
-                  <p className="text-xs text-[var(--text-secondary)]">{item.subtitle}</p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-[var(--line)] flex items-center justify-between text-xs font-medium text-[var(--text)]">
-                  <span>{item.type === "analysis" ? "Open Report" : "Resume Copilot"}</span>
-                  <span>&rarr;</span>
-                </div>
+                  </span>
+                  <span className="block mt-1 text-sm text-[var(--text-secondary)]">{item.subtitle}</span>
+                </span>
+                <span className="index-arrow text-[var(--text-muted)] pt-2" aria-hidden="true">→</span>
               </Link>
             ))}
           </div>
         )}
       </section>
 
-      {/* SECTION 3: Ongoing Case Legal Suggestions (Bottom) */}
-      <section className="vellum-card p-6 sm:p-8 border-l-4 border-l-[var(--olive)]">
-        <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--text)]">
-                Ongoing Case Advisory
-              </span>
-              <h2 className="text-2xl font-light text-[var(--text)]">
-                Recommended Legal Strategy
-              </h2>
-            </div>
-            {ongoingCase && (
-              <span className="text-xs font-mono text-[var(--text-secondary)]">
-                Case Ref: {ongoingCase.referenceCode}
-              </span>
-            )}
-          </div>
+      {/* Ongoing matter */}
+      <section aria-label="Ongoing case advisory" className="pt-14">
+        <span className="eyebrow">Ongoing Matter</span>
+        <h2 className="section-title mt-3 text-[var(--text)]">Recommended legal strategy</h2>
 
-          {ongoingCase ? (
-            <div className="space-y-5">
-              <div className="p-4 rounded bg-[var(--bg)] border border-[var(--line)] space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-[var(--text)]">
-                    Active Matter: {ongoingCase.docName}
-                  </p>
-                  <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-[var(--risk-high-bg)] text-[var(--risk-high-text)] border border-[var(--risk-high-text)]/30">
-                    {ongoingCase.risksCount} Risk Vectors Detected
-                  </span>
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                  {ongoingCase.briefSummary ||
-                    "Your agreement contains clauses that conflict with mandatory statutory protections. Immediate review and redlining are advised prior to execution."}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 rounded border border-[var(--line)] bg-[var(--surface)] space-y-1.5">
-                  <div className="text-[11px] font-mono uppercase text-[var(--olive)]">Step 01</div>
-                  <h3 className="text-sm font-semibold text-[var(--text)]">
-                    Draft Counter-Redlines
-                  </h3>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    Replace unenforceable restraint or penalty clauses using the verified statutory alternatives in your report.
-                  </p>
-                </div>
-                <div className="p-4 rounded border border-[var(--line)] bg-[var(--surface)] space-y-1.5">
-                  <div className="text-[11px] font-mono uppercase text-[var(--olive)]">Step 02</div>
-                  <h3 className="text-sm font-semibold text-[var(--text)]">
-                    Consult Copilot Strategy
-                  </h3>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    Expand this matter into Copilot to evaluate negotiation leverage and dispute settlement pathways.
-                  </p>
-                </div>
-                <div className="p-4 rounded border border-[var(--line)] bg-[var(--surface)] space-y-1.5">
-                  <div className="text-[11px] font-mono uppercase text-[var(--olive)]">Step 03</div>
-                  <h3 className="text-sm font-semibold text-[var(--text)]">
-                    Engage Regional Counsel
-                  </h3>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    Export your institutional letterhead memorandum and engage a top-rated {user?.region || "BD"} law firm.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
-                  href={`/chat?analysisId=${ongoingCase.id}`}
-                  className="px-4 py-2 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium editorial-transition"
-                >
-                  Expand Case in Copilot
-                </Link>
-                <Link
-                  href={`/analyses/${ongoingCase.id}`}
-                  className="px-4 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--text)] editorial-transition"
-                >
-                  View Full Report
-                </Link>
-                <Link
-                  href="/lawyers"
-                  className="px-4 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--olive)] editorial-transition"
-                >
-                  Find Matched Law Firm &rarr;
-                </Link>
-              </div>
-            </div>
-          ) : (
-            <div className="p-5 rounded bg-[var(--bg)] border border-[var(--line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <p className="text-sm text-[var(--text-secondary)]">
-                No ongoing legal matter on record. Upload a contract or ask Copilot a legal question to receive tailored case guidance here.
+        {ongoingCase ? (
+          <div className="mt-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 pb-6 border-b border-[var(--line)]">
+              <p className="text-xl font-light text-[var(--text)]">{ongoingCase.docName}</p>
+              <p className="text-xs text-[var(--text-muted)]">
+                <span className="font-mono text-[var(--olive)]">{ongoingCase.referenceCode}</span>
+                {" · "}
+                <span className="text-[var(--risk-high-text)]">{ongoingCase.risksCount} risk findings</span>
               </p>
+            </div>
+            <p className="mt-6 text-base sm:text-lg font-light leading-relaxed text-[var(--text-secondary)] max-w-3xl">
+              {ongoingCase.briefSummary ||
+                "Your agreement contains clauses that conflict with mandatory statutory protections. Immediate review and redlining are advised prior to execution."}
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 mt-10 border-t border-[var(--line)]">
+              {[
+                { num: "01", title: "Draft counter-redlines", desc: "Replace unenforceable restraint or penalty clauses using the statutory alternatives in your report." },
+                { num: "02", title: "Consult Copilot strategy", desc: "Expand this matter into Copilot to evaluate negotiation leverage and settlement pathways." },
+                { num: "03", title: "Engage regional counsel", desc: `Export your memorandum and engage a ${user?.region || "BD"} law firm for qualified review.` },
+              ].map((step) => (
+                <div key={step.num} className="py-7 md:pr-8 md:border-r md:last:border-r-0 md:pl-8 md:first:pl-0 border-b md:border-b-0 border-[var(--line)]">
+                  <p className="text-[12px] tracking-[0.18em] text-[var(--olive)]">{step.num}</p>
+                  <h3 className="mt-3 text-lg font-normal text-[var(--text)]">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{step.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-6 mt-8">
               <Link
-                href="/analyze"
-                className="shrink-0 px-4 py-2 rounded-[2px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-xs font-medium"
+                href={`/chat?analysisId=${ongoingCase.id}`}
+                className="inline-flex items-center justify-center min-h-[52px] px-7 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition"
               >
-                Open Document Analyzer
+                Expand in Copilot
+              </Link>
+              <Link href={`/analyses/${ongoingCase.id}`} className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--text)] hover:text-[var(--olive)] editorial-transition py-3">
+                View full report
+              </Link>
+              <Link href="/lawyers" className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--olive)] hover:text-[var(--text)] editorial-transition py-3">
+                Find a law firm →
               </Link>
             </div>
-          )}
-        </div>
+          </div>
+        ) : (
+          <div className="mt-8 border-t border-[var(--line)] py-10 flex flex-wrap items-center justify-between gap-6">
+            <p className="text-lg font-light text-[var(--text-secondary)] max-w-xl leading-relaxed">
+              No ongoing matter on record. Analyze a contract and tailored case
+              guidance will appear here.
+            </p>
+            <Link
+              href="/analyze"
+              className="inline-flex items-center justify-center min-h-[52px] px-7 rounded-[2px] border border-[var(--olive)] text-[var(--olive)] hover:bg-[var(--surface-hover)] text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition"
+            >
+              Open Document Analyzer
+            </Link>
+          </div>
+        )}
       </section>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import LoadingScreen from "@/components/loading-screen";
 
 interface LawFirm {
   id: string;
@@ -105,37 +106,25 @@ export default function LawFirmsPage() {
     });
   }, [firms, searchQuery, selectedPractice]);
 
-  if (loadingAuth) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-          Loading Counsel Directory...
-        </div>
-      </div>
-    );
-  }
+  if (loadingAuth) return <LoadingScreen label="Preparing counsel directory" />;
 
   return (
-    <div className="space-y-8 pb-10">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--line)] pb-6">
-        <div className="space-y-2">
-          <span className="text-xs font-mono uppercase tracking-[0.14em] text-[var(--olive)]">
-            Regional Counsel Directory
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-light text-[var(--text)]">
-            Law Firms &amp; Chambers
-          </h1>
-          <p className="text-sm text-[var(--text-secondary)] max-w-2xl">
-            Regional counsel listings organized by jurisdiction and practice area. Verify bar enrollment and direct contact details before transmitting confidential matter files.
+    <div className="pb-12">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[var(--line)]">
+        <div>
+          <span className="eyebrow">Regional Counsel</span>
+          <h1 className="page-title mt-4 text-[var(--text)]">Law firms<br />&amp; chambers.</h1>
+          <p className="mt-5 text-base sm:text-lg font-light text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+            Counsel listings by jurisdiction and practice. Verify bar enrollment
+            and contact details directly before sending confidential matter files.
           </p>
         </div>
 
         <div
           role="radiogroup"
           aria-label="Filter law firms by region"
-          className="flex flex-wrap items-center gap-2"
+          className="flex items-end gap-8 pb-2"
         >
-          <span className="text-xs text-[var(--text-secondary)] mr-1">Region:</span>
           {(["BD", "US", "EU"] as const).map((r) => (
             <button
               key={r}
@@ -143,10 +132,10 @@ export default function LawFirmsPage() {
               role="radio"
               aria-checked={region === r}
               onClick={() => setRegion(r)}
-              className={`min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[2px] text-xs font-mono font-medium editorial-transition border ${
+              className={`min-h-[44px] pb-2 text-[22px] font-light tracking-[0.08em] border-b-2 editorial-transition ${
                 region === r
-                  ? "bg-[var(--surface-selected)] text-[var(--text)] border-[var(--olive)] font-semibold"
-                  : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--line)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
+                  ? "text-[var(--olive)] border-[var(--olive)]"
+                  : "text-[var(--text-muted)] border-transparent hover:text-[var(--text)]"
               }`}
             >
               {r}
@@ -192,10 +181,10 @@ export default function LawFirmsPage() {
       )}
 
       {/* Search and Practice Filter */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end pt-10">
         <div className="md:col-span-5 space-y-1.5">
-          <label htmlFor="firm-search" className="block text-xs font-medium text-[var(--text)]">
-            Search firms, counsel, or practice area
+          <label htmlFor="firm-search" className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+            Search firms, counsel, practice
           </label>
           <input
             id="firm-search"
@@ -203,21 +192,21 @@ export default function LawFirmsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="e.g. Dhaka, Arbitration, Corporate..."
-            className="w-full min-h-[44px] px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] editorial-transition"
+            className="field-line w-full min-h-[52px] py-2 text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
           />
         </div>
 
-        <div className="md:col-span-7 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by practice area">
+        <div className="md:col-span-7 flex flex-wrap items-center gap-x-6 gap-y-1" role="group" aria-label="Filter by practice area">
           {practiceOptions.slice(0, 7).map((practice) => (
             <button
               key={practice}
               type="button"
               aria-pressed={selectedPractice === practice}
               onClick={() => setSelectedPractice(practice)}
-              className={`min-h-[38px] px-3 py-1.5 rounded-[2px] text-xs border editorial-transition ${
+              className={`min-h-[44px] px-1 py-2 text-sm border-b editorial-transition ${
                 selectedPractice === practice
-                  ? "bg-[var(--surface-selected)] border-[var(--olive)] text-[var(--text)] font-semibold"
-                  : "bg-[var(--surface)] border-[var(--line)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
+                  ? "text-[var(--olive)] border-[var(--olive)] font-medium"
+                  : "text-[var(--text-secondary)] border-transparent hover:text-[var(--text)]"
               }`}
             >
               {practice === "ALL" ? "All practices" : practice}
@@ -228,11 +217,11 @@ export default function LawFirmsPage() {
 
       {/* Loading skeleton when switching regions so stale firms are never shown */}
       {loadingRegion ? (
-        <div className="space-y-4" aria-busy="true" aria-label={`Loading ${region} law firms`}>
+        <div className="pt-6" aria-busy="true" aria-label={`Loading ${region} law firms`}>
           {[1, 2].map((n) => (
             <div
               key={n}
-              className="vellum-card-[4px] p-6 sm:p-8 space-y-4 animate-pulse"
+              className="py-10 border-b border-[var(--line)] space-y-4 animate-pulse"
             >
               <div className="h-6 w-1/3 rounded bg-[var(--surface-raised)]" />
               <div className="h-4 w-1/4 rounded bg-[var(--surface-raised)]" />
@@ -245,20 +234,20 @@ export default function LawFirmsPage() {
           ))}
         </div>
       ) : filteredFirms.length === 0 ? (
-        <div className="vellum-card-[4px] p-8 text-center space-y-2">
-          <p className="text-sm font-medium text-[var(--text)]">No matching firms found in {region}</p>
+        <div className="mt-10 border-t border-[var(--line)] py-12 space-y-2">
+          <p className="text-2xl font-light text-[var(--text)]">No matching firms in {region}.</p>
           <p className="text-xs text-[var(--text-secondary)]">
             Try clearing your search query or switching regions.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6">
+        <div className="pt-4">
           {filteredFirms.map((firm) => (
-            <article key={firm.id} className="vellum-card-[4px] p-6 sm:p-8 space-y-5">
-              <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-[var(--line)] pb-5">
+            <article key={firm.id} className="py-10 border-b border-[var(--line)]">
+              <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-7">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h2 className="font-light text-2xl text-[var(--text)]">{firm.name}</h2>
+                    <h2 className="text-[28px] sm:text-[36px] font-light leading-tight text-[var(--text)]">{firm.name}</h2>
                     <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[2px] bg-[var(--bg)] border border-[var(--line)] text-[var(--text-secondary)]">
                       {firm.city} · {firm.region}
                     </span>
@@ -266,12 +255,12 @@ export default function LawFirmsPage() {
                       Directory listing · Verify directly
                     </span>
                   </div>
-                  <p className="text-sm font-medium text-[var(--text-secondary)]">{firm.leadCounsel}</p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
+                  <p className="text-base text-[var(--olive)]">{firm.leadCounsel}</p>
+                  <div className="flex flex-wrap gap-x-5 gap-y-1.5 pt-2">
                     {firm.specialties.map((s) => (
                       <span
                         key={s}
-                        className="text-[11px] px-2.5 py-0.5 rounded-[2px] bg-[var(--bg)] border border-[var(--line)] text-[var(--text-secondary)]"
+                        className="text-[12px] uppercase tracking-[0.14em] text-[var(--text-muted)]"
                       >
                         {s}
                       </span>
@@ -293,9 +282,9 @@ export default function LawFirmsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 text-xs">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 text-sm">
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--olive)] font-semibold">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
                     Practice Overview
                   </span>
                   <p className="text-[var(--text-secondary)] leading-relaxed">
@@ -304,7 +293,7 @@ export default function LawFirmsPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--olive)] font-semibold">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
                     Listed Practice Highlights
                   </span>
                   <ul className="space-y-2 text-[var(--text-secondary)]">
@@ -317,8 +306,8 @@ export default function LawFirmsPage() {
                   </ul>
                 </div>
 
-                <div className="space-y-2 p-4 rounded-[2px] bg-[var(--bg)] border border-[var(--line)]">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text)] font-semibold">
+                <div className="space-y-2 lg:border-l lg:border-[var(--line)] lg:pl-8">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text)]">
                     Listed Chambers Details
                   </span>
                   <div className="space-y-1.5 text-[var(--text)] pt-1">

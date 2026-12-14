@@ -1,12 +1,14 @@
 import React from "react";
-import { Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Poppins, IBM_Plex_Mono } from "next/font/google";
 import Navigation from "@/components/navigation";
 import MainWrapper from "@/components/main-wrapper";
 import SiteFooter from "@/components/site-footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+// Shanta Holdings typography: geometric humanist sans, light display
+// weights, hierarchy from scale + tracking rather than boldness.
+const poppins = Poppins({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   variable: "--font-sans",
@@ -43,7 +45,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${ibmPlexMono.variable}`}
+      className={`${poppins.variable} ${ibmPlexMono.variable}`}
       style={{ ["--font-serif" as string]: "var(--font-sans)", colorScheme: "dark" }}
     >
       <head>

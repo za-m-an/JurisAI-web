@@ -68,12 +68,12 @@ export default function LandingPage() {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] relative z-10">
           <div className="flex items-center gap-3 mb-5 animate-rise">
             <span className="w-6 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)] font-medium">
+            <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)] font-medium">
               Bangladesh · United States · European Union
             </span>
           </div>
 
-          <h1 className="text-[clamp(36px,5.2vw,72px)] font-light text-[var(--text)] leading-[1.04] tracking-[-0.03em] max-w-4xl mb-8 sm:mb-10 animate-rise">
+          <h1 className="text-[clamp(42px,6.5vw,92px)] font-light text-[var(--text)] leading-[1.02] tracking-[-0.02em] max-w-5xl mb-10 sm:mb-12 animate-rise">
             Authoritative legal counsel for every contract you sign.
           </h1>
 
@@ -96,20 +96,20 @@ export default function LandingPage() {
                   </svg>
                 </Link>
 
-                <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
                   Statutory &amp; precedent grounded
                 </span>
               </div>
 
               <div className="pt-5 border-t border-[var(--line)] grid grid-cols-2 gap-6 text-xs text-[var(--text-secondary)]">
                 <div>
-                  <span className="block font-mono text-xs uppercase tracking-[0.14em] text-[var(--olive)] mb-1">
+                  <span className="block text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)] mb-1">
                     Jurisdictions
                   </span>
                   <span>BD · US · EU statutory codes</span>
                 </div>
                 <div>
-                  <span className="block font-mono text-xs uppercase tracking-[0.14em] text-[var(--olive)] mb-1">
+                  <span className="block text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)] mb-1">
                     Output
                   </span>
                   <span>Formal letterhead PDF memorandum</span>
@@ -125,7 +125,7 @@ export default function LandingPage() {
                     <span className="font-mono text-xs text-[var(--text-secondary)] tabular-nums">
                       SAMPLE REF: JRS-2026-8F4A2C
                     </span>
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-[2px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--line-strong)]">
+                    <span className="text-xs font-medium uppercase tracking-[0.24em] px-2.5 py-0.5 rounded-[2px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--line-strong)]">
                       BD Governing Law
                     </span>
                   </div>
@@ -146,7 +146,7 @@ export default function LandingPage() {
                           <span className="text-xs font-medium text-[var(--text)] font-mono">
                             Clause 3.1 — Post-Termination Restraint
                           </span>
-                          <span className="font-mono text-xs uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-[2px] bg-[var(--risk-high-bg)] text-[var(--risk-high-text)] border border-[var(--risk-high-text)]/25 font-semibold">
+                          <span className="text-xs font-medium uppercase tracking-[0.24em] px-2.5 py-0.5 rounded-[2px] bg-[var(--risk-high-bg)] text-[var(--risk-high-text)] border border-[var(--risk-high-text)]/25 font-semibold">
                             High risk
                           </span>
                         </div>
@@ -161,7 +161,7 @@ export default function LandingPage() {
                           <span className="text-xs font-medium text-[var(--text)] font-mono">
                             Clause 2.3 — Stipulated Penalty Interest
                           </span>
-                          <span className="font-mono text-xs uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-[2px] bg-[var(--risk-moderate-bg)] text-[var(--risk-moderate-text)] border border-[var(--risk-moderate-text)]/25 font-semibold">
+                          <span className="text-xs font-medium uppercase tracking-[0.24em] px-2.5 py-0.5 rounded-[2px] bg-[var(--risk-moderate-bg)] text-[var(--risk-moderate-text)] border border-[var(--risk-moderate-text)]/25 font-semibold">
                             Moderate
                           </span>
                         </div>
@@ -198,7 +198,7 @@ export default function LandingPage() {
           <div className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-6 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
-              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)]">
+              <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
                 From instrument to counsel
               </span>
             </div>
@@ -232,7 +232,7 @@ export default function LandingPage() {
           <div className="max-w-4xl space-y-5">
             <div className="flex items-center gap-3">
               <span className="w-8 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
-              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)]">
+              <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
                 Counsel principle
               </span>
             </div>
@@ -257,7 +257,7 @@ export default function LandingPage() {
 
             <div className="lg:col-span-4 order-first lg:order-none">
               <div className="bg-[var(--surface)] border border-[var(--line-strong)] p-6 rounded-[2px] space-y-4">
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)]">
+                <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
                   Memorandum structure
                 </span>
                 <h3 className="text-xl font-normal text-[var(--text)]">
@@ -296,7 +296,7 @@ export default function LandingPage() {
       <section className="py-16 sm:py-20 lg:py-24 bg-[var(--bg)] border-b border-[var(--line)]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)]">
           <div className="mb-8 space-y-2">
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)]">
+            <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
               Workspace pillars
             </span>
             <h2 className="text-[clamp(34px,5.5vw,68px)] font-light text-[var(--text)] leading-[0.98] tracking-[-0.03em]">
@@ -337,7 +337,7 @@ export default function LandingPage() {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] space-y-8">
           <div className="flex items-center gap-3">
             <span className="w-6 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)] font-medium">
+            <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)] font-medium">
               Governance &amp; confidentiality
             </span>
           </div>
@@ -374,7 +374,7 @@ export default function LandingPage() {
       <section className="py-16 sm:py-20 lg:py-24 bg-[var(--bg)]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] space-y-10">
           <div className="space-y-2">
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)]">
+            <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
               Next step
             </span>
             <h2 className="text-[clamp(32px,4.5vw,56px)] font-light text-[var(--text)] leading-[1.06]">

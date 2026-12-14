@@ -4,6 +4,7 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme, ThemePreference } from "@/components/theme-provider";
+import Wordmark from "@/components/wordmark";
 
 interface UserProfile {
   id: string;
@@ -172,20 +173,7 @@ export default function Navigation() {
             className="flex items-center gap-3.5 shrink-0"
             aria-label="Juris AI home"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo.jpg"
-              alt=""
-              className="w-10 h-10 lg:w-11 lg:h-11 rounded-[2px] object-cover border border-[var(--line-strong)]"
-            />
-            <span className="leading-none">
-              <span className="block text-[21px] lg:text-[23px] font-semibold tracking-tight text-[var(--text)]">
-                JURIS AI
-              </span>
-              <span className="block mt-[5px] text-[10px] uppercase tracking-[0.34em] text-[var(--olive)]">
-                Legal Institution
-              </span>
-            </span>
+            <Wordmark />
           </Link>
 
           <div className="flex items-center gap-6 sm:gap-9 shrink-0">
@@ -212,6 +200,9 @@ export default function Navigation() {
               </span>
             </button>
 
+            {loading && (
+              <span className="hidden sm:block w-8 h-8 rounded-[2px] border border-[var(--line)] bg-[var(--surface)]" aria-hidden="true" />
+            )}
             {!loading && !user && (
               <Link
                 href="/login"
@@ -286,7 +277,7 @@ export default function Navigation() {
                     ‹ Back
                   </button>
                 ) : (
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+                  <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
                     BD · US · EU
                   </span>
                 )}
@@ -359,7 +350,7 @@ export default function Navigation() {
                       <span className="min-w-0">
                         <span className="block text-base truncate">{user.fullName}</span>
                         <span className="block text-xs text-[var(--text-muted)] truncate">{user.email}</span>
-                        <span className="block mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--olive)]">
+                        <span className="block mt-1 text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
                           {user.region || "BD"} · {user.subscriptionTier || "Standard"} · {user.role}
                         </span>
                       </span>
@@ -397,7 +388,7 @@ export default function Navigation() {
 
               {/* Appearance + counsel note pinned to drawer foot */}
               <div className="mt-auto pt-14">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)] mb-3">
+                <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] mb-3">
                   Appearance
                 </p>
                 <div className="grid grid-cols-3 border border-[var(--line)]" role="radiogroup" aria-label="Theme preference">
@@ -428,7 +419,7 @@ export default function Navigation() {
                   Deep legal navy is the default — never pure black. Statutory analyses are
                   informational aids; qualified counsel should review before execution.
                 </p>
-                <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
                   Bangladesh · United States · European Union
                 </p>
               </div>

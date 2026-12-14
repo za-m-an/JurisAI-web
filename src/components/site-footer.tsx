@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Wordmark from "@/components/wordmark";
 
 export default function SiteFooter() {
   const pathname = usePathname();
@@ -24,7 +25,10 @@ export default function SiteFooter() {
     };
   }, [pathname]);
 
-  if (pathname.startsWith("/console")) {
+  const isAppScreen = ["/console", "/chat", "/dashboard", "/analyze", "/lawyers", "/settings", "/analyses"].some(
+    (prefix) => pathname.startsWith(prefix)
+  );
+  if (isAppScreen) {
     return null;
   }
 
@@ -33,27 +37,17 @@ export default function SiteFooter() {
       <div className="max-w-[1440px] mx-auto px-[clamp(20px,5vw,72px)] py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[var(--line)]">
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/logo.jpg"
-                alt="Juris AI"
-                className="w-8 h-8 rounded-[2px] object-cover border border-[var(--line-strong)]"
-              />
-              <span className="text-lg font-medium tracking-tight text-[var(--text)]">
-                Juris AI
-              </span>
-            </div>
+            <Wordmark />
             <p className="text-sm text-[var(--text-secondary)] max-w-sm leading-relaxed">
               Statutory Counsel &amp; Legal Advisory. Cross-border contract intelligence structured around statutory codes and formal legal memoranda.
             </p>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)] pt-1">
+            <p className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)] pt-1">
               Bangladesh · United States · European Union
             </p>
           </div>
 
           <div className="md:col-span-2 space-y-3">
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--text-muted)] font-medium">
+            <h2 className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] font-medium">
               Product
             </h2>
             <ul className="space-y-2.5 text-sm">
@@ -76,7 +70,7 @@ export default function SiteFooter() {
           </div>
 
           <div className="md:col-span-2 space-y-3">
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--text-muted)] font-medium">
+            <h2 className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] font-medium">
               Account
             </h2>
             <ul className="space-y-2.5 text-sm">
@@ -110,7 +104,7 @@ export default function SiteFooter() {
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--text-muted)] font-medium">
+            <h2 className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] font-medium">
               Counsel Notice
             </h2>
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">

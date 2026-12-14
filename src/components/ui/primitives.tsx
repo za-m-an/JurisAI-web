@@ -108,7 +108,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 export const Badge: React.FC<BadgeProps> = ({ variant = "neutral", className = "", children, ...props }) => {
-  const base = "inline-flex items-center px-2 py-0.5 rounded-[2px] font-mono text-[11px] uppercase tracking-[0.1em] border";
+  const base = "inline-flex items-center px-2 py-0.5 rounded-[2px] text-[11px] font-medium uppercase tracking-[0.24em] border";
   const styles = {
     verified: "bg-[var(--verified-bg)] text-[var(--verified-text)] border-[var(--verified-text)]/30",
     corpus: "bg-[var(--risk-moderate-bg)] text-[var(--risk-moderate-text)] border-[var(--risk-moderate-text)]/30",

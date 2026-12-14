@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import LoadingScreen from "@/components/loading-screen";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTheme, ThemePreference } from "@/components/theme-provider";
@@ -31,16 +32,7 @@ export default function SettingsHubPage() {
       .catch(() => router.replace("/login"));
   }, [router]);
 
-  if (loading) {
-    return (
-      <div className="min-h-[50vh] flex flex-col justify-center gap-4">
-        <span className="eyebrow">Preferences</span>
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
-          Loading settings…
-        </p>
-      </div>
-    );
-  }
+  if (loading) return <LoadingScreen label="Preparing your settings" />;
 
   const sections = [
     {
@@ -87,7 +79,7 @@ export default function SettingsHubPage() {
           arranged as one quiet index.
         </p>
         {user && (
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
             {user.fullName} · {user.email} · {user.region || "BD"}
           </p>
         )}
@@ -104,7 +96,7 @@ export default function SettingsHubPage() {
               across sessions and open tabs.
             </p>
           </div>
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+          <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
             Active: <span className="text-[var(--olive)] capitalize">{resolved}</span>
           </span>
         </div>
@@ -134,7 +126,7 @@ export default function SettingsHubPage() {
                   className="flex h-14 items-end p-2 border border-[var(--line-strong)] mb-4"
                   style={{ background: opt.swatch }}
                 >
-                  <span className="font-mono text-[9px] uppercase tracking-[0.18em]" style={{ color: opt.ink }}>
+                  <span className="text-[9px] font-medium uppercase tracking-[0.24em]" style={{ color: opt.ink }}>
                     Juris AI
                   </span>
                 </span>
@@ -155,7 +147,7 @@ export default function SettingsHubPage() {
           <Link key={sec.href} href={sec.href} className="index-row px-2 sm:px-4">
             <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--olive)] pt-1.5">{sec.num}</span>
             <span>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+              <span className="block text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
                 {sec.tag} · {sec.current}
               </span>
               <span className="block mt-1.5 text-[clamp(22px,3vw,32px)] font-light leading-tight text-[var(--text)]">

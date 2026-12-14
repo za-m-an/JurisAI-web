@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import LoadingScreen from "@/components/loading-screen";
 
 interface LawFirmRow {
   id: string;
@@ -89,13 +90,7 @@ export default function ConsoleLawFirmsPage() {
     }
   }
 
-  if (loading) {
-    return (
-      <div className="py-16 text-center text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-        Loading Law Firms...
-      </div>
-    );
-  }
+  if (loading) return <LoadingScreen label="Loading law firms" />;
 
   return (
     <div className="space-y-8 pb-10">

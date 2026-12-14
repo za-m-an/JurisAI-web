@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { LogoMark } from "@/components/wordmark";
+import LoadingScreen from "@/components/loading-screen";
 
 interface Citation {
   source?: string;
@@ -141,15 +143,7 @@ export default function AnalysisReportPage() {
     window.print();
   }
 
-  if (loading) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-          Preparing Legal Memorandum...
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <LoadingScreen label="Preparing your memorandum" />;
 
   if (error || !analysis) {
     return (
@@ -247,23 +241,18 @@ export default function AnalysisReportPage() {
       </div>
 
       {/* Formal Institutional Letterhead Document Container */}
-      <article className="print-container vellum-card-[4px] bg-[var(--surface)] p-5 sm:p-8 lg:p-12 space-y-8 overflow-x-hidden">
+      <article className="print-container vellum-card bg-[var(--surface)] p-5 sm:p-8 lg:p-12 space-y-8 overflow-x-hidden">
         {/* Institutional Letterhead Header (Visible on Screen & Print with Color) */}
         <header
           className="print-letterhead-banner border-b-2 pb-6 space-y-3"
-          style={{ borderColor: "#2563EB" }}
+          style={{ borderColor: "var(--olive)" }}
         >
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/logo.jpg"
-                  alt="Juris AI"
-                  className="w-11 h-11 rounded-sm object-cover border border-[var(--olive)]/60"
-                />
+                <LogoMark className="w-11 h-11 shrink-0" />
                 <div>
-                  <h2 className="font-bold text-lg sm:text-xl font-bold tracking-tight text-[var(--text)]">
+                  <h2 className="text-xl sm:text-2xl font-light tracking-tight text-[var(--text)]">
                     {letterhead.chamberTitle}
                   </h2>
                   <p className="print-gold text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
@@ -276,7 +265,7 @@ export default function AnalysisReportPage() {
             <div className="sm:text-right space-y-1">
               <span
                 className="print-gold inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded border text-[var(--olive)]"
-                style={{ borderColor: "#2563EB" }}
+                style={{ borderColor: "var(--olive)" }}
               >
                 {letterhead.sealText}
               </span>

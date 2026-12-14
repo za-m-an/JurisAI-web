@@ -50,17 +50,13 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-[72vh] flex items-center justify-center py-6 sm:py-8">
-      <div className="w-full max-w-md glass-vellum rounded-[2px] p-6 sm:p-10 space-y-6">
-        <div className="space-y-2 border-b border-[var(--line)] pb-5">
-          <span className="text-xs font-medium text-[var(--olive)]">
-            Client Portal
-          </span>
-          <h1 className="text-3xl font-light text-[var(--text)]">
-            Sign in to Juris AI
-          </h1>
-          <p className="text-sm text-[var(--text-secondary)]">
-            Access your legal analyses, Copilot workspace, and regional counsel.
+    <div className="min-h-[72vh] flex items-center py-10">
+      <div className="w-full max-w-xl mx-auto space-y-10">
+        <div className="border-b border-[var(--line)] pb-8">
+          <span className="eyebrow">Client Portal</span>
+          <h1 className="page-title mt-4 text-[var(--text)]">Welcome back.</h1>
+          <p className="mt-4 text-base sm:text-lg font-light text-[var(--text-secondary)] leading-relaxed">
+            Your analyses, Copilot workspace, and regional counsel — on record.
           </p>
         </div>
 
@@ -70,9 +66,9 @@ export default function LoginPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-8">
           <div className="space-y-1.5">
-            <label htmlFor="email" className="block text-xs font-medium text-[var(--text)]">
+            <label htmlFor="email" className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
               Email Address
             </label>
             <input
@@ -83,12 +79,12 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="counsel@firm.com"
-              className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
+              className="field-line w-full py-3 text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="password" className="block text-xs font-medium text-[var(--text)]">
+            <label htmlFor="password" className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
               Password
             </label>
             <div className="relative">
@@ -100,7 +96,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••"
-                className="w-full px-3.5 py-2.5 pr-16 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
+                className="field-line w-full py-3 pr-16 text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
               />
               <button
                 type="button"
@@ -117,9 +113,9 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full min-h-[44px] py-2.5 px-4 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] disabled:opacity-60 text-[var(--action-text)] text-sm font-semibold editorial-transition"
+            className="w-full min-h-[56px] px-4 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] disabled:opacity-60 text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition"
           >
-            {submitting ? "Signing in..." : "Sign In"}
+            {submitting ? "Signing in…" : "Sign in →"}
           </button>
         </form>
 

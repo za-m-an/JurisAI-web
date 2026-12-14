@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import LoadingScreen from "@/components/loading-screen";
 
 const AGENT_STEPS = [
   {
@@ -118,71 +119,44 @@ export default function DocumentAnalyzerPage() {
     }
   }
 
-  if (loadingAuth) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-          Loading Document Analyzer...
-        </div>
-      </div>
-    );
-  }
+  if (loadingAuth) return <LoadingScreen label="Preparing Document Analyzer" />;
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 pb-10">
-      <div className="space-y-2 border-b border-[var(--line)] pb-6">
-        <span className="text-xs font-medium text-[var(--olive)]">
-          Statutory legal review
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-light text-[var(--text)]">
-          Document Analyzer
-        </h1>
-        <p className="text-sm text-[var(--text-secondary)] max-w-2xl">
-          Upload a legal agreement, select the governing law for your jurisdiction,
-          and provide any additional case context for a comprehensive statutory review.
+    <div className="max-w-5xl mx-auto pb-12">
+      <header className="pb-10 border-b border-[var(--line)]">
+        <span className="eyebrow">Document Analyzer</span>
+        <h1 className="page-title mt-4 text-[var(--text)]">Read the contract<br />before it reads you.</h1>
+        <p className="mt-5 text-base sm:text-lg font-light text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+          Upload an agreement, choose its governing law, and add case context.
+          You receive clause-level statutory findings and a formal memorandum.
         </p>
-      </div>
+      </header>
 
       {analyzing ? (
-        <div className="glass-vellum rounded-[2px] p-8 sm:p-10 space-y-6">
-          <div className="space-y-1">
-            <span className="text-xs font-medium text-[var(--olive)]">
-              Review in progress
-            </span>
-            <h2 className="text-2xl font-light text-[var(--text)]">
-              Examining Your Legal Document
-            </h2>
+        <div className="pt-12">
+          <div>
+            <span className="eyebrow">Review in progress</span>
+            <h2 className="section-title mt-3 text-[var(--text)]">Examining your document…</h2>
+            <div className="mt-8 h-px bg-[var(--line)] overflow-hidden" aria-hidden="true">
+              <div className="loading-line h-px bg-[var(--olive)]" />
+            </div>
           </div>
 
-          <div className="space-y-4 pt-2">
+          <div className="mt-4">
             {AGENT_STEPS.map((step, idx) => {
               const isDone = idx < activeStep;
               const isCurrent = idx === activeStep;
               return (
                 <div
                   key={step.title}
-                  className={`p-4 rounded-[2px] border editorial-transition flex items-start gap-4 ${
-                    isCurrent
-                      ? "border-[var(--olive)] bg-[var(--surface-raised)]"
-                      : isDone
-                      ? "border-[var(--line)] bg-[var(--bg)]"
-                      : "border-[var(--line)] bg-[var(--surface)] opacity-55"
-                  }`}
+                  className={`py-6 border-b border-[var(--line)] editorial-transition flex items-baseline gap-6 ${isCurrent || isDone ? "" : "opacity-45"}`}
                 >
-                  <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono shrink-0 mt-0.5 tabular-nums ${
-                      isDone
-                        ? "bg-[#166534] text-white"
-                        : isCurrent
-                        ? "bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold"
-                        : "bg-[var(--bg)] border border-[var(--line)] text-[var(--text-secondary)]"
-                    }`}
-                  >
+                  <span className={`text-sm tracking-[0.14em] tabular-nums shrink-0 ${isDone || isCurrent ? "text-[var(--olive)]" : "text-[var(--text-muted)]"}`}>
                     {isDone ? "✓" : `0${idx + 1}`}
-                  </div>
+                  </span>
                   <div>
-                    <h3 className="text-sm font-semibold text-[var(--text)]">{step.title}</h3>
-                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">{step.desc}</p>
+                    <h3 className={`text-lg sm:text-xl font-light ${isCurrent ? "text-[var(--olive)]" : "text-[var(--text)]"}`}>{step.title}</h3>
+                    <p className="text-sm text-[var(--text-secondary)] mt-1">{step.desc}</p>
                   </div>
                 </div>
               );
@@ -190,7 +164,7 @@ export default function DocumentAnalyzerPage() {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="vellum-card-[4px] p-6 sm:p-8 space-y-6">
+        <form onSubmit={handleSubmit} className="pt-10 space-y-12">
           {error && (
             <div className="p-3.5 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
               {error}
@@ -199,10 +173,8 @@ export default function DocumentAnalyzerPage() {
 
           {/* 1. Governing Law Selection */}
           <div className="space-y-2">
-            <span id="gov-law-label" className="block text-xs font-medium text-[var(--text)]">
-              1. Select Governing Law
-            </span>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-labelledby="gov-law-label">
+            <span id="gov-law-label" className="eyebrow">01 · Governing law</span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--line)] mt-5" role="radiogroup" aria-labelledby="gov-law-label">
               {[
                 { code: "BD" as const, title: "Bangladesh Law", sub: "Contract Act, Penal Code, Labour & Statutory Codes" },
                 { code: "US" as const, title: "United States Law", sub: "Federal Commercial, Antitrust & Arbitration Codes" },
@@ -214,19 +186,19 @@ export default function DocumentAnalyzerPage() {
                   role="radio"
                   aria-checked={governingLaw === law.code}
                   onClick={() => setGoverningLaw(law.code)}
-                  className={`p-3.5 min-h-[44px] rounded-[2px] border text-left editorial-transition ${
+                  className={`p-6 min-h-[44px] text-left border-b sm:border-b-0 sm:border-r last:border-b-0 sm:last:border-r-0 border-[var(--line)] editorial-transition ${
                     governingLaw === law.code
-                      ? "border-[var(--olive)] bg-[var(--surface-selected)]"
-                      : "border-[var(--line)] bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)]"
+                      ? "bg-[var(--surface-selected)]"
+                      : "hover:bg-[var(--surface-hover)]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[var(--text)]">{law.title}</span>
-                    <span className="text-xs font-mono px-1.5 py-0.5 rounded-[2px] bg-[var(--surface)] border border-[var(--line)] text-[var(--olive)]">
+                    <span className="text-base font-normal text-[var(--text)]">{law.title}</span>
+                    <span className="text-sm tracking-[0.18em] text-[var(--olive)]">
                       {law.code}
                     </span>
                   </div>
-                  <p className="text-xs text-[var(--text-secondary)] mt-1 leading-snug">{law.sub}</p>
+                  <p className="text-sm text-[var(--text-secondary)] mt-2 leading-relaxed">{law.sub}</p>
                 </button>
               ))}
             </div>
@@ -235,9 +207,7 @@ export default function DocumentAnalyzerPage() {
           {/* 2. Document Upload or Paste */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="block text-xs font-medium text-[var(--text)]">
-                2. Upload Document or Paste Clauses
-              </span>
+              <span className="eyebrow">02 · The document</span>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -290,7 +260,7 @@ export default function DocumentAnalyzerPage() {
                 }}
                 onDragLeave={() => setDragging(false)}
                 onDrop={handleFileDrop}
-                className={`border-2 border-dashed rounded p-8 text-center editorial-transition ${
+                className={`border border-dashed p-10 sm:p-14 text-center editorial-transition ${
                   dragging
                     ? "border-[var(--olive)] bg-[var(--surface-raised)]"
                     : "border-[var(--line)] bg-[var(--bg)] hover:border-[var(--line)]"
@@ -304,10 +274,10 @@ export default function DocumentAnalyzerPage() {
                   className="hidden"
                 />
                 <label htmlFor="doc-upload" className="cursor-pointer space-y-2 block">
-                  <div className="mx-auto w-10 h-10 rounded-full bg-[var(--surface)] border border-[var(--line)] flex items-center justify-center text-[var(--text)]">
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                    </svg>
+                  <div className="mx-auto flex flex-col items-center gap-2" aria-hidden="true">
+                    <span className="block w-10 h-[2px] bg-[var(--olive)]" />
+                    <span className="block w-7 h-[2px] bg-[var(--olive)]" />
+                    <span className="block w-4 h-[2px] bg-[var(--olive)]" />
                   </div>
                   {file ? (
                     <div className="space-y-2">
@@ -331,9 +301,7 @@ export default function DocumentAnalyzerPage() {
                     </div>
                   ) : (
                     <div className="space-y-0.5">
-                      <p className="text-sm font-medium text-[var(--text)]">
-                        Click to select or drag and drop your contract
-                      </p>
+                      <p className="text-xl font-light text-[var(--text)] pt-3">Drop your contract here, or click to select</p>
                       <p className="text-xs text-[var(--text-secondary)]">
                         Accepted formats: text-based PDF, DOCX, and TXT (up to 4 MB). AI-generated analysis requires review by qualified counsel.
                       </p>
@@ -353,7 +321,7 @@ export default function DocumentAnalyzerPage() {
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Paste the full agreement or disputed contract clauses here (minimum 200 characters)..."
-                  className="w-full px-4 py-3 rounded border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
+                  className="w-full px-5 py-4 border border-[var(--line)] bg-[var(--surface)] text-[15px] leading-relaxed text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] editorial-transition"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
                   <span className={text.length > 0 && text.length < 200 ? "text-[var(--risk-moderate-text)]" : "text-[var(--text-muted)]"}>
@@ -371,25 +339,23 @@ export default function DocumentAnalyzerPage() {
 
           {/* 3. Extra Context Prompt Box */}
           <div className="space-y-2">
-            <label htmlFor="extraContext" className="block text-xs font-medium text-[var(--text)]">
-              3. Extra Case Context &amp; Instructions <span className="text-[var(--text-secondary)] font-normal">(Optional)</span>
-            </label>
+            <label htmlFor="extraContext" className="eyebrow">03 · Case context <span className="normal-case tracking-normal text-[var(--text-muted)]">(optional)</span></label>
             <textarea
               id="extraContext"
               rows={3}
               value={extraContext}
               onChange={(e) => setExtraContext(e.target.value)}
               placeholder="Describe your position (e.g., 'We are the distributor negotiating termination penalties and non-compete limits') or highlight specific clauses of concern..."
-              className="w-full px-4 py-3 rounded border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
+              className="field-line w-full py-3 text-base font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
             />
           </div>
 
           <div className="pt-2 flex items-center justify-end">
             <button
               type="submit"
-              className="px-6 py-3 rounded bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-sm font-medium editorial-transition shadow-sm"
+              className="min-h-[56px] px-9 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition"
             >
-              Begin Legal Analysis
+              Begin legal analysis →
             </button>
           </div>
         </form>

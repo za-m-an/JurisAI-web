@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme, ThemePreference } from "@/components/theme-provider";
+import Wordmark from "@/components/wordmark";
+import LoadingScreen from "@/components/loading-screen";
 
 const NAV_ITEMS = [
   { label: "Overview", href: "/console", note: "Executive summary" },
@@ -69,17 +71,8 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
       <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col font-sans">
         <header className="border-b border-[var(--line)]">
           <div className="max-w-[1440px] mx-auto px-[clamp(20px,4vw,64px)] h-[68px] flex items-center justify-between gap-4">
-            <Link href="/" className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.jpg" alt="" className="w-9 h-9 rounded-[2px] object-cover border border-[var(--line-strong)]" />
-              <span className="leading-none">
-                <span className="block text-[17px] font-medium tracking-tight">Juris AI</span>
-                <span className="block mt-1 font-mono text-[9px] uppercase tracking-[0.22em] text-[var(--olive)]">
-                  Executive Console
-                </span>
-              </span>
-            </Link>
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--olive)]">
+            <Link href="/" aria-label="Juris AI home"><Wordmark sub="Executive Console" /></Link>
+            <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
               Authorized Personnel Only
             </span>
           </div>
@@ -89,16 +82,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
     );
   }
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-[var(--bg)] flex flex-col items-center justify-center gap-4">
-        <span className="eyebrow">Executive Console</span>
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
-          Verifying administrative session…
-        </p>
-      </div>
-    );
-  }
+  if (loading) return <LoadingScreen full label="Verifying administrative session" />;
 
   const activeItem =
     NAV_ITEMS.find((i) => pathname === i.href) ||
@@ -107,23 +91,14 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="px-6 pt-7 pb-6 border-b border-[var(--line)]">
-        <Link href="/console" className="flex items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.jpg" alt="" className="w-10 h-10 rounded-[2px] object-cover border border-[var(--line-strong)]" />
-          <span className="leading-none">
-            <span className="block text-lg font-medium tracking-tight text-[var(--text)]">Juris AI</span>
-            <span className="block mt-1.5 font-mono text-[9px] uppercase tracking-[0.22em] text-[var(--olive)]">
-              Executive Console
-            </span>
-          </span>
-        </Link>
-        <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+        <Link href="/console" aria-label="Juris AI console"><Wordmark sub="Executive Console" /></Link>
+        <p className="mt-5 text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
           Administration · BD / US / EU
         </p>
       </div>
 
       <nav className="flex-1 overflow-y-auto py-4" aria-label="Admin console navigation">
-        <p className="px-6 pb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+        <p className="px-6 pb-2 text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
           Index
         </p>
         {NAV_ITEMS.map((item) => {
@@ -148,7 +123,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
 
       <div className="border-t border-[var(--line)] px-6 py-5 space-y-5">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)] mb-2.5">
+          <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] mb-2.5">
             Appearance
           </p>
           <div className="grid grid-cols-3 border border-[var(--line)]" role="radiogroup" aria-label="Theme preference">
@@ -229,12 +204,12 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
                 <span className="block w-5 h-px bg-[var(--olive)]" aria-hidden="true" />
                 <span className="block w-3.5 h-px bg-current" aria-hidden="true" />
               </button>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)] truncate">
+              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] truncate">
                 Console <span className="text-[var(--olive)]">/</span>{" "}
                 <span className="text-[var(--text)]">{activeItem?.label || "Overview"}</span>
               </p>
             </div>
-            <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--olive)]">
+            <span className="hidden sm:inline text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
               Authorized Personnel Only
             </span>
           </div>
@@ -244,7 +219,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
           {children}
         </main>
 
-        <footer className="border-t border-[var(--line)] px-4 sm:px-6 lg:px-[clamp(28px,4vw,56px)] py-5 flex flex-wrap gap-3 items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+        <footer className="border-t border-[var(--line)] px-4 sm:px-6 lg:px-[clamp(28px,4vw,56px)] py-5 flex flex-wrap gap-3 items-center justify-between text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
           <span>Juris AI · Executive Console</span>
           <span>Bangladesh · United States · European Union</span>
         </footer>

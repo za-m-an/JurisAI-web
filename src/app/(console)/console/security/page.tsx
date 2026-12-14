@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import LoadingScreen from "@/components/loading-screen";
 
 export default function ConsoleSecurityPage() {
   const [info, setInfo] = useState<any>(null);

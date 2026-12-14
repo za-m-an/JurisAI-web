@@ -86,7 +86,8 @@
     color: var(--text);
     font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.65;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -245,7 +246,7 @@
 
 
 /* ---- Shanta-style editorial system (Juris AI adaptation) ---- */
-.eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-family:var(--font-mono),monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--olive)}
+.eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--olive)}
 .eyebrow::before{content:"";width:1.75rem;height:1px;background:var(--olive)}
 .display{font-weight:300;letter-spacing:-.03em;line-height:1.02}
 .hairline-t{border-top:1px solid var(--line)}
@@ -280,6 +281,20 @@
   .options-panel,.options-panel .panel-item{animation:none!important}
   .menu-link:hover{padding-left:0}
 }
+
+
+/* Loading line: one olive stroke drawing itself, Shanta intro style */
+@keyframes juris-loading-line{0%{transform:translateX(-100%)}55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.loading-line{width:100%;animation:juris-loading-line 1.6s var(--ease-in-out) infinite}
+@keyframes juris-pulse-line{0%,100%{opacity:.25;transform:scaleX(.35)}50%{opacity:1;transform:scaleX(1)}}
+.pulse-line{transform-origin:left;animation:juris-pulse-line 1.8s var(--ease-in-out) infinite}
+@media (prefers-reduced-motion: reduce){.loading-line,.pulse-line{animation:none!important}}
+/* Big quiet page titles, Shanta display scale */
+.page-title{font-weight:300;letter-spacing:-.02em;line-height:1.04;font-size:clamp(38px,5.5vw,68px)}
+.section-title{font-weight:300;letter-spacing:-.015em;line-height:1.1;font-size:clamp(26px,3.4vw,42px)}
+/* Underline text fields (search / composer) */
+.field-line{background:transparent;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;outline:none;transition:border-color var(--duration-micro) var(--ease-out)}
+.field-line:focus{border-bottom-color:var(--olive)}
 
 /* Institutional Letterhead Print Stylesheet — White Paper + Legal Navy & Olive */
 @media print {
