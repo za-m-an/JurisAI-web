@@ -73,7 +73,7 @@ export default function ConsoleUsersPage() {
         <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
           Access Control
         </span>
-        <h1 className="text-3xl font-light text-[var(--text)]">
+        <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)]">
           Users &amp; Role Management
         </h1>
         <p className="text-sm text-[var(--text-secondary)]">
@@ -82,12 +82,12 @@ export default function ConsoleUsersPage() {
       </div>
 
       {message && (
-        <div className="p-3 rounded-[4px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
+        <div className="p-3 rounded-[2px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
           {message}
         </div>
       )}
 
-      <div className="vellum-card rounded overflow-hidden">
+      <div className="vellum-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
@@ -113,7 +113,7 @@ export default function ConsoleUsersPage() {
                     <select
                       value={u.role}
                       onChange={(e) => handleRoleChange(u.id, e.target.value)}
-                      className="px-2.5 py-1.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-medium text-[var(--text)]"
+                      className="px-2.5 py-1.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs font-medium text-[var(--text)]"
                     >
                       <option value="common">Common</option>
                       <option value="business">Business</option>

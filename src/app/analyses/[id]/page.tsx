@@ -153,13 +153,13 @@ export default function AnalysisReportPage() {
 
   if (error || !analysis) {
     return (
-      <div className="max-w-2xl mx-auto vellum-card rounded p-8 text-center space-y-4">
+      <div className="max-w-2xl mx-auto vellum-card p-8 text-center space-y-4">
         <h1 className="font-light text-2xl text-[var(--text)]">Report Unavailable</h1>
         <p className="text-sm text-[var(--text-secondary)]">{error}</p>
         <button
           type="button"
           onClick={() => router.push("/analyze")}
-          className="px-4 py-2 rounded-[4px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-xs font-medium"
+          className="px-4 py-2 rounded-[2px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-xs font-medium"
         >
           Return to Document Analyzer
         </button>
@@ -211,9 +211,9 @@ export default function AnalysisReportPage() {
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-12">
       {/* Top Action Bar (Hidden in Print / PDF) */}
-      <div className="no-print glass-vellum rounded-[4px] p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="no-print glass-vellum rounded-[2px] p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="text-xs font-mono px-2.5 py-1 rounded-[4px] bg-[var(--surface)]/90 border border-[var(--line)] text-[var(--text)] font-medium tabular-nums">
+          <span className="text-xs font-mono px-2.5 py-1 rounded-[2px] bg-[var(--surface)]/90 border border-[var(--line)] text-[var(--text)] font-medium tabular-nums">
             {analysis.referenceCode}
           </span>
           <span className="text-xs text-[var(--text-secondary)]">
@@ -225,7 +225,7 @@ export default function AnalysisReportPage() {
           <button
             type="button"
             onClick={handlePrintLetterheadPdf}
-            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--text)] editorial-transition flex items-center gap-1.5"
+            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--text)] editorial-transition flex items-center gap-1.5"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -236,7 +236,7 @@ export default function AnalysisReportPage() {
           <button
             type="button"
             onClick={handleExpandInCopilot}
-            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs editorial-transition flex items-center gap-1.5"
+            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs editorial-transition flex items-center gap-1.5"
           >
             <span>Expand</span>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -247,7 +247,7 @@ export default function AnalysisReportPage() {
       </div>
 
       {/* Formal Institutional Letterhead Document Container */}
-      <article className="print-container vellum-card rounded-[4px] bg-[var(--surface)] p-5 sm:p-8 lg:p-12 space-y-8 overflow-x-hidden">
+      <article className="print-container vellum-card-[4px] bg-[var(--surface)] p-5 sm:p-8 lg:p-12 space-y-8 overflow-x-hidden">
         {/* Institutional Letterhead Header (Visible on Screen & Print with Color) */}
         <header
           className="print-letterhead-banner border-b-2 pb-6 space-y-3"
@@ -523,13 +523,13 @@ export default function AnalysisReportPage() {
 
       {/* AI-Suggested Counsel Panel (Screen Only) */}
       {suggestedFirms.length > 0 && (
-        <section className="no-print vellum-card rounded p-6 sm:p-8 space-y-4">
+        <section className="no-print vellum-card p-6 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-4">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--olive)]">
                 AI Counsel Matching
               </span>
-              <h2 className="font-light text-xl font-medium text-[var(--text)]">
+              <h2 className="text-xl font-light text-[var(--text)]">
                 Recommended Lawyers &amp; Firms for This Matter
               </h2>
             </div>

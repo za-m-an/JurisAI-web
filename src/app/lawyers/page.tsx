@@ -143,7 +143,7 @@ export default function LawFirmsPage() {
               role="radio"
               aria-checked={region === r}
               onClick={() => setRegion(r)}
-              className={`min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[4px] text-xs font-mono font-medium editorial-transition border ${
+              className={`min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[2px] text-xs font-mono font-medium editorial-transition border ${
                 region === r
                   ? "bg-[var(--surface-selected)] text-[var(--text)] border-[var(--olive)] font-semibold"
                   : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--line)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
@@ -159,7 +159,7 @@ export default function LawFirmsPage() {
       {consultationFirm && (
         <div
           role="status"
-          className="p-4 sm:p-5 rounded-[4px] bg-[var(--surface-raised)] border border-[var(--olive)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="p-4 sm:p-5 rounded-[2px] bg-[var(--surface-raised)] border border-[var(--olive)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div className="space-y-1">
             <p className="text-xs font-mono uppercase tracking-[0.12em] text-[var(--olive)]">
@@ -172,7 +172,7 @@ export default function LawFirmsPage() {
           <button
             type="button"
             onClick={() => setConsultationFirm(null)}
-            className="min-h-[40px] px-3.5 py-2 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text)] shrink-0"
+            className="min-h-[40px] px-3.5 py-2 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text)] shrink-0"
           >
             Dismiss
           </button>
@@ -180,12 +180,12 @@ export default function LawFirmsPage() {
       )}
 
       {matchedCaseTitle && (
-        <div className="glass-vellum p-4 rounded-[4px] flex flex-wrap items-center justify-between gap-2">
+        <div className="glass-vellum p-4 rounded-[2px] flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs text-[var(--text)]">
             <strong>Matter context:</strong> Showing {region} directory entries relevant to{" "}
             <span className="font-semibold">{matchedCaseTitle}</span>
           </p>
-          <span className="text-xs px-2.5 py-0.5 rounded-[4px] bg-[var(--surface)] border border-[var(--line)] text-[var(--olive)]">
+          <span className="text-xs px-2.5 py-0.5 rounded-[2px] bg-[var(--surface)] border border-[var(--line)] text-[var(--olive)]">
             Directory preview
           </span>
         </div>
@@ -203,7 +203,7 @@ export default function LawFirmsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="e.g. Dhaka, Arbitration, Corporate..."
-            className="w-full min-h-[44px] px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] editorial-transition"
+            className="w-full min-h-[44px] px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] editorial-transition"
           />
         </div>
 
@@ -214,7 +214,7 @@ export default function LawFirmsPage() {
               type="button"
               aria-pressed={selectedPractice === practice}
               onClick={() => setSelectedPractice(practice)}
-              className={`min-h-[38px] px-3 py-1.5 rounded-[4px] text-xs border editorial-transition ${
+              className={`min-h-[38px] px-3 py-1.5 rounded-[2px] text-xs border editorial-transition ${
                 selectedPractice === practice
                   ? "bg-[var(--surface-selected)] border-[var(--olive)] text-[var(--text)] font-semibold"
                   : "bg-[var(--surface)] border-[var(--line)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
@@ -232,7 +232,7 @@ export default function LawFirmsPage() {
           {[1, 2].map((n) => (
             <div
               key={n}
-              className="vellum-card rounded-[4px] p-6 sm:p-8 space-y-4 animate-pulse"
+              className="vellum-card-[4px] p-6 sm:p-8 space-y-4 animate-pulse"
             >
               <div className="h-6 w-1/3 rounded bg-[var(--surface-raised)]" />
               <div className="h-4 w-1/4 rounded bg-[var(--surface-raised)]" />
@@ -245,7 +245,7 @@ export default function LawFirmsPage() {
           ))}
         </div>
       ) : filteredFirms.length === 0 ? (
-        <div className="vellum-card rounded-[4px] p-8 text-center space-y-2">
+        <div className="vellum-card-[4px] p-8 text-center space-y-2">
           <p className="text-sm font-medium text-[var(--text)]">No matching firms found in {region}</p>
           <p className="text-xs text-[var(--text-secondary)]">
             Try clearing your search query or switching regions.
@@ -254,7 +254,7 @@ export default function LawFirmsPage() {
       ) : (
         <div className="grid grid-cols-1 gap-6">
           {filteredFirms.map((firm) => (
-            <article key={firm.id} className="vellum-card rounded-[4px] p-6 sm:p-8 space-y-5">
+            <article key={firm.id} className="vellum-card-[4px] p-6 sm:p-8 space-y-5">
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-[var(--line)] pb-5">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2.5">
@@ -271,7 +271,7 @@ export default function LawFirmsPage() {
                     {firm.specialties.map((s) => (
                       <span
                         key={s}
-                        className="text-[11px] px-2.5 py-0.5 rounded-[4px] bg-[var(--bg)] border border-[var(--line)] text-[var(--text-secondary)]"
+                        className="text-[11px] px-2.5 py-0.5 rounded-[2px] bg-[var(--bg)] border border-[var(--line)] text-[var(--text-secondary)]"
                       >
                         {s}
                       </span>
@@ -286,7 +286,7 @@ export default function LawFirmsPage() {
                       setConsultationFirm({ name: firm.name, region: firm.region });
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
-                    className="min-h-[44px] px-5 py-2.5 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-xs font-semibold editorial-transition"
+                    className="min-h-[44px] px-5 py-2.5 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-xs font-semibold editorial-transition"
                   >
                     Request consultation
                   </button>
@@ -317,7 +317,7 @@ export default function LawFirmsPage() {
                   </ul>
                 </div>
 
-                <div className="space-y-2 p-4 rounded-[4px] bg-[var(--bg)] border border-[var(--line)]">
+                <div className="space-y-2 p-4 rounded-[2px] bg-[var(--bg)] border border-[var(--line)]">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text)] font-semibold">
                     Listed Chambers Details
                   </span>

@@ -144,7 +144,7 @@ export default function DocumentAnalyzerPage() {
       </div>
 
       {analyzing ? (
-        <div className="glass-vellum rounded-[4px] p-8 sm:p-10 space-y-6">
+        <div className="glass-vellum rounded-[2px] p-8 sm:p-10 space-y-6">
           <div className="space-y-1">
             <span className="text-xs font-medium text-[var(--olive)]">
               Review in progress
@@ -161,7 +161,7 @@ export default function DocumentAnalyzerPage() {
               return (
                 <div
                   key={step.title}
-                  className={`p-4 rounded-[4px] border editorial-transition flex items-start gap-4 ${
+                  className={`p-4 rounded-[2px] border editorial-transition flex items-start gap-4 ${
                     isCurrent
                       ? "border-[var(--olive)] bg-[var(--surface-raised)]"
                       : isDone
@@ -190,9 +190,9 @@ export default function DocumentAnalyzerPage() {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="vellum-card rounded-[4px] p-6 sm:p-8 space-y-6">
+        <form onSubmit={handleSubmit} className="vellum-card-[4px] p-6 sm:p-8 space-y-6">
           {error && (
-            <div className="p-3.5 rounded-[4px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
+            <div className="p-3.5 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
               {error}
             </div>
           )}
@@ -214,7 +214,7 @@ export default function DocumentAnalyzerPage() {
                   role="radio"
                   aria-checked={governingLaw === law.code}
                   onClick={() => setGoverningLaw(law.code)}
-                  className={`p-3.5 min-h-[44px] rounded-[4px] border text-left editorial-transition ${
+                  className={`p-3.5 min-h-[44px] rounded-[2px] border text-left editorial-transition ${
                     governingLaw === law.code
                       ? "border-[var(--olive)] bg-[var(--surface-selected)]"
                       : "border-[var(--line)] bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)]"
@@ -253,11 +253,11 @@ export default function DocumentAnalyzerPage() {
                       "Clause 5 — Limitation of Claims: Any claim by Distributor must be brought within 60 days or be permanently extinguished."
                     );
                   }}
-                  className="min-h-[38px] px-3 py-1 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--olive)] editorial-transition"
+                  className="min-h-[38px] px-3 py-1 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--olive)] editorial-transition"
                 >
                   Use sample agreement
                 </button>
-                <div className="inline-flex rounded-[4px] border border-[var(--line)] bg-[var(--bg)] p-0.5">
+                <div className="inline-flex rounded-[2px] border border-[var(--line)] bg-[var(--bg)] p-0.5">
                   <button
                     type="button"
                     aria-pressed={inputMode === "file"}
@@ -323,7 +323,7 @@ export default function DocumentAnalyzerPage() {
                             e.stopPropagation();
                             setFile(null);
                           }}
-                          className="min-h-[36px] px-3 py-1 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--risk-high-text)] editorial-transition"
+                          className="min-h-[36px] px-3 py-1 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--risk-high-text)] editorial-transition"
                         >
                           Remove file
                         </button>

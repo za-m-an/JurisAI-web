@@ -102,20 +102,20 @@ export default function ProfileSettingsPage() {
           <Link href="/settings" className="text-xs text-[var(--text)] hover:underline">
             &larr; Back to Settings
           </Link>
-          <h1 className="text-3xl font-light text-[var(--text)] mt-1">
+          <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)] mt-2">
             Profile &amp; Avatar
           </h1>
         </div>
       </div>
 
-      <form onSubmit={handleSave} className="vellum-card rounded p-6 sm:p-8 space-y-6">
+      <form onSubmit={handleSave} className="vellum-card p-6 sm:p-8 space-y-6">
         {message && (
-          <div className="p-3 rounded-[4px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
+          <div className="p-3 rounded-[2px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
             {message}
           </div>
         )}
         {error && (
-          <div className="p-3 rounded-[4px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
+          <div className="p-3 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
             {error}
           </div>
         )}
@@ -129,13 +129,13 @@ export default function ProfileSettingsPage() {
               className="w-16 h-16 rounded-full object-cover border border-[var(--line)]"
             />
           ) : (
-            <div className="w-16 h-16 rounded-full bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold font-light text-xl font-semibold flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] text-xl font-light flex items-center justify-center">
               {initials}
             </div>
           )}
           <div className="space-y-2">
             <div className="flex items-center gap-3">
-              <label className="px-3.5 py-1.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--text)] cursor-pointer editorial-transition">
+              <label className="px-3.5 py-1.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--text)] cursor-pointer editorial-transition">
                 Upload Image
                 <input
                   type="file"
@@ -166,7 +166,7 @@ export default function ProfileSettingsPage() {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)]"
+              className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)]"
             />
           </div>
 
@@ -177,7 +177,7 @@ export default function ProfileSettingsPage() {
               value={organisation}
               onChange={(e) => setOrganisation(e.target.value)}
               placeholder="Optional company or chambers name"
-              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)]"
+              className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)]"
             />
           </div>
 
@@ -186,7 +186,7 @@ export default function ProfileSettingsPage() {
             <select
               value={region}
               onChange={(e) => setRegion(e.target.value as "BD" | "US" | "EU")}
-              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)]"
+              className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)]"
             >
               <option value="BD">Bangladesh (BD)</option>
               <option value="US">United States (US)</option>
@@ -199,7 +199,7 @@ export default function ProfileSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium editorial-transition"
+            className="px-5 py-2.5 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium editorial-transition"
           >
             {saving ? "Saving..." : "Save Profile"}
           </button>

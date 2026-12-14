@@ -29,12 +29,12 @@ export default function ConsoleAuditPage() {
         <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
           Compliance Ledger
         </span>
-        <h1 className="text-3xl font-light text-[var(--text)]">
+        <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)]">
           Platform Activity Log
         </h1>
       </div>
 
-      <div className="vellum-card rounded overflow-hidden">
+      <div className="vellum-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>

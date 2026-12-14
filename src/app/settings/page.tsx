@@ -33,10 +33,11 @@ export default function SettingsHubPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-          Loading Settings...
-        </div>
+      <div className="min-h-[50vh] flex flex-col justify-center gap-4">
+        <span className="eyebrow">Preferences</span>
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
+          Loading settings…
+        </p>
       </div>
     );
   }
@@ -44,73 +45,78 @@ export default function SettingsHubPage() {
   const sections = [
     {
       href: "/settings/profile",
-      tag: "01 — Identity",
+      num: "01",
+      tag: "Identity",
       title: "Profile & Avatar",
       desc: "Update your name, organisation, primary region, and upload a custom profile avatar.",
-      current: user?.fullName || "Manage Profile",
+      current: user?.fullName || "Manage profile",
     },
     {
       href: "/settings/language",
-      tag: "02 — Localization",
+      num: "02",
+      tag: "Localization",
       title: "Language & Regional Format",
       desc: "Switch application language (English / বাংলা) and regional legal formatting preferences.",
       current: user?.language === "bn" ? "বাংলা (Bengali)" : "English",
     },
     {
       href: "/settings/subscription",
-      tag: "03 — Plan & Billing",
+      num: "03",
+      tag: "Plan & Billing",
       title: "Subscription & Tier",
       desc: "Review monthly document allowance, upgrade your legal tier, or manage plan limits.",
       current: `${(user?.subscriptionTier || "Standard").toUpperCase()} Plan`,
     },
     {
       href: "/settings/security",
-      tag: "04 — Account Security",
+      num: "04",
+      tag: "Account Security",
       title: "Password & Account Control",
       desc: "Update your password, revoke all active browser sessions, or permanently delete your account.",
-      current: "Protected Session",
+      current: "Protected session",
     },
   ];
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 pb-10">
-      <div className="space-y-2 border-b border-[var(--line)] pb-6">
-        <span className="text-xs font-mono uppercase tracking-[0.16em] text-[var(--olive)]">
-          Preferences
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-light text-[var(--text)]">
-          Account Settings
-        </h1>
-        <p className="text-sm text-[var(--text-secondary)]">
-          Manage appearance, profile, language, subscription, and account security.
+    <div className="max-w-5xl mx-auto pb-12">
+      <header className="space-y-4 pb-10">
+        <span className="eyebrow">Preferences</span>
+        <h1 className="display text-[clamp(36px,5vw,64px)] text-[var(--text)]">Account settings.</h1>
+        <p className="text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
+          Appearance, profile, language, subscription, and account security —
+          arranged as one quiet index.
         </p>
-      </div>
+        {user && (
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+            {user.fullName} · {user.email} · {user.region || "BD"}
+          </p>
+        )}
+      </header>
 
-      {/* Appearance Section (Dark default / Light / System) */}
-      <section className="vellum-card p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--line)] pb-4">
+      {/* Appearance */}
+      <section aria-label="Appearance" className="border-t border-[var(--line)] py-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
           <div>
-            <span className="text-xs font-mono uppercase tracking-[0.14em] text-[var(--olive)]">
-              Appearance
-            </span>
-            <h2 className="text-xl font-normal text-[var(--text)] mt-0.5">
-              Interface Theme
-            </h2>
-            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-              Deep legal navy dark mode is the default. Changes persist across sessions and open tabs.
+            <span className="eyebrow">Appearance</span>
+            <h2 className="mt-3 text-2xl font-light text-[var(--text)]">Interface theme</h2>
+            <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+              Deep legal navy dark mode is the default — never pure black. Changes persist
+              across sessions and open tabs.
             </p>
           </div>
-          <span className="text-xs font-mono text-[var(--text-muted)]">
-            Active: <strong className="text-[var(--text)] capitalize">{resolved}</strong>
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+            Active: <span className="text-[var(--olive)] capitalize">{resolved}</span>
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Interface theme">
-          {([
-            { id: "dark" as ThemePreference, label: "Dark (Default)", desc: "Deep legal navy surfaces for focused reading" },
-            { id: "light" as ThemePreference, label: "Light", desc: "Warm editorial cream paper and charcoal ink" },
-            { id: "system" as ThemePreference, label: "System", desc: "Match your operating system preference" },
-          ]).map((opt) => {
+        <div className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--line)]" role="radiogroup" aria-label="Interface theme">
+          {(
+            [
+              { id: "dark", label: "Dark — Default", desc: "Deep legal navy surfaces for focused reading", swatch: "#0B1626", ink: "#F3EDE0" },
+              { id: "light", label: "Light", desc: "Warm editorial cream paper and charcoal ink", swatch: "#F6F1E7", ink: "#171713" },
+              { id: "system", label: "System", desc: "Match your operating system preference", swatch: "linear-gradient(90deg,#0B1626 50%,#F6F1E7 50%)", ink: "#A8B07A" },
+            ] as { id: ThemePreference; label: string; desc: string; swatch: string; ink: string }[]
+          ).map((opt) => {
             const active = preference === opt.id;
             return (
               <button
@@ -119,47 +125,50 @@ export default function SettingsHubPage() {
                 role="radio"
                 aria-checked={active}
                 onClick={() => setPreference(opt.id)}
-                className={`p-4 rounded-[4px] border text-left min-h-[44px] editorial-transition ${
-                  active
-                    ? "border-[var(--olive)] bg-[var(--surface-selected)]"
-                    : "border-[var(--line)] bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)]"
+                className={`min-h-[44px] p-5 text-left border-b sm:border-b-0 sm:border-r last:border-b-0 sm:last:border-r-0 border-[var(--line)] editorial-transition ${
+                  active ? "bg-[var(--surface-selected)]" : "bg-[var(--surface)] hover:bg-[var(--surface-hover)]"
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <span
+                  aria-hidden="true"
+                  className="flex h-14 items-end p-2 border border-[var(--line-strong)] mb-4"
+                  style={{ background: opt.swatch }}
+                >
+                  <span className="font-mono text-[9px] uppercase tracking-[0.18em]" style={{ color: opt.ink }}>
+                    Juris AI
+                  </span>
+                </span>
+                <span className="flex items-center justify-between gap-3">
                   <span className="text-sm font-medium text-[var(--text)]">{opt.label}</span>
-                  <span className={`w-2.5 h-2.5 rounded-full ${active ? "bg-[var(--olive)]" : "border border-[var(--line-strong)]"}`} />
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] mt-1">{opt.desc}</p>
+                  <span aria-hidden="true" className={`w-2 h-2 shrink-0 ${active ? "bg-[var(--olive)]" : "border border-[var(--line-strong)]"}`} />
+                </span>
+                <span className="block mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">{opt.desc}</span>
               </button>
             );
           })}
         </div>
       </section>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      {/* Settings index */}
+      <section aria-label="Settings sections" className="border-t border-[var(--line)]">
         {sections.map((sec) => (
-          <Link
-            key={sec.href}
-            href={sec.href}
-            className="vellum-card rounded p-6 flex flex-col justify-between hover:border-[var(--olive)]/50 editorial-transition group"
-          >
-            <div className="space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--olive)]">
-                {sec.tag}
+          <Link key={sec.href} href={sec.href} className="index-row px-2 sm:px-4">
+            <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--olive)] pt-1.5">{sec.num}</span>
+            <span>
+              <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                {sec.tag} · {sec.current}
               </span>
-              <h2 className="font-light text-xl font-medium text-[var(--text)] group-hover:text-[var(--text)] editorial-transition">
+              <span className="block mt-1.5 text-[clamp(22px,3vw,32px)] font-light leading-tight text-[var(--text)]">
                 {sec.title}
-              </h2>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{sec.desc}</p>
-            </div>
-
-            <div className="mt-6 pt-4 border-t border-[var(--line)] flex items-center justify-between text-xs">
-              <span className="font-mono text-[11px] text-[var(--text-secondary)]">{sec.current}</span>
-              <span className="font-medium text-[var(--text)]">Open &rarr;</span>
-            </div>
+              </span>
+              <span className="block mt-2 text-sm text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+                {sec.desc}
+              </span>
+            </span>
+            <span className="index-arrow text-xl text-[var(--text-muted)] pt-2" aria-hidden="true">→</span>
           </Link>
         ))}
-      </div>
+      </section>
     </div>
   );
 }

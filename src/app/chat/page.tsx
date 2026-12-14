@@ -256,7 +256,7 @@ function CopilotContent() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-11rem)] min-h-[540px]">
       {/* Sidebar: Past Consultations */}
-      <aside className="lg:col-span-3 vellum-card rounded p-4 flex flex-col justify-between overflow-hidden">
+      <aside className="lg:col-span-3 vellum-card p-4 flex flex-col justify-between overflow-hidden">
         <div className="space-y-4 overflow-hidden flex flex-col">
           <div className="flex items-center justify-between pb-3 border-b border-[var(--line)]">
             <h2 className="font-bold text-lg font-medium text-[var(--text)]">
@@ -282,7 +282,7 @@ function CopilotContent() {
                   key={c.id}
                   type="button"
                   onClick={() => handleSelectConversation(c.id)}
-                  className={`w-full text-left px-3 py-2.5 rounded-[4px] text-xs editorial-transition border ${
+                  className={`w-full text-left px-3 py-2.5 rounded-[2px] text-xs editorial-transition border ${
                     activeConvId === c.id
                       ? "bg-[var(--surface-raised)] border-[var(--line)] text-[var(--text)] font-semibold"
                       : "bg-transparent border-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-raised)] hover:text-[var(--text)]"
@@ -309,7 +309,7 @@ function CopilotContent() {
             id="copilot-jurisdiction"
             value={jurisdiction}
             onChange={(e) => setJurisdiction(e.target.value as "BD" | "US" | "EU")}
-            className="w-full min-h-[40px] px-3 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-medium text-[var(--text)]"
+            className="w-full min-h-[40px] px-3 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs font-medium text-[var(--text)]"
           >
             <option value="BD">Bangladesh (BD)</option>
             <option value="US">United States (US)</option>
@@ -319,20 +319,20 @@ function CopilotContent() {
       </aside>
 
       {/* Main Copilot Chat Area — Strictly Chat Only, Zero File Uploads */}
-      <section className="lg:col-span-9 vellum-card rounded flex flex-col overflow-hidden">
+      <section className="lg:col-span-9 vellum-card flex flex-col overflow-hidden">
         {/* Header */}
         <div className="px-6 py-4 border-b border-[var(--line)] bg-[var(--bg)] flex flex-wrap items-center justify-between gap-3">
           <div>
             <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--olive)]">
               Legal Advisory Assistant
             </span>
-            <h1 className="font-light text-xl font-medium text-[var(--text)]">
+            <h1 className="text-xl font-light text-[var(--text)]">
               Juris AI Copilot
             </h1>
           </div>
 
           {linkedAnalysis && (
-            <div className="px-3 py-1.5 rounded-[4px] bg-[var(--surface-raised)] border border-[var(--line)] text-xs text-[var(--text)] flex items-center gap-2">
+            <div className="px-3 py-1.5 rounded-[2px] bg-[var(--surface-raised)] border border-[var(--line)] text-xs text-[var(--text)] flex items-center gap-2">
               <span className="font-mono text-[10px] font-semibold">
                 {linkedAnalysis.referenceCode}
               </span>
@@ -347,7 +347,7 @@ function CopilotContent() {
         <div className="flex-1 overflow-y-auto p-6 space-y-5">
           {messages.length === 0 && (
             <div className="h-full flex flex-col items-center justify-center text-center max-w-xl mx-auto space-y-5 py-6">
-              <div className="w-10 h-10 rounded-[4px] bg-[var(--surface-raised)] border border-[var(--line-strong)] text-[var(--olive)] flex items-center justify-center font-semibold text-lg">
+              <div className="w-10 h-10 rounded-[2px] bg-[var(--surface-raised)] border border-[var(--line-strong)] text-[var(--olive)] flex items-center justify-center font-semibold text-lg">
                 J
               </div>
               <div className="space-y-2">
@@ -373,7 +373,7 @@ function CopilotContent() {
                       key={prompt}
                       type="button"
                       onClick={() => setInput(prompt)}
-                      className="p-3 rounded-[4px] border border-[var(--line)] bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)] hover:border-[var(--line-strong)] text-left text-xs text-[var(--text-secondary)] hover:text-[var(--text)] leading-relaxed editorial-transition"
+                      className="p-3 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)] hover:border-[var(--line-strong)] text-left text-xs text-[var(--text-secondary)] hover:text-[var(--text)] leading-relaxed editorial-transition"
                     >
                       {prompt}
                     </button>
@@ -506,14 +506,14 @@ function CopilotContent() {
                 }
               }}
               placeholder="Ask about statutory remedies, contract enforceability, or strategic next steps..."
-              className="w-full resize-none px-4 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
+              className="w-full resize-none px-4 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
             />
           </div>
           <button
             type="submit"
             aria-label="Send message to Legal Copilot"
             disabled={!input.trim() || sending}
-            className="min-h-[44px] px-5 py-3 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] disabled:bg-[var(--surface-raised)] disabled:text-[var(--text-muted)] disabled:border disabled:border-[var(--line-strong)] disabled:cursor-not-allowed text-xs font-semibold editorial-transition shrink-0"
+            className="min-h-[44px] px-5 py-3 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] disabled:bg-[var(--surface-raised)] disabled:text-[var(--text-muted)] disabled:border disabled:border-[var(--line-strong)] disabled:cursor-not-allowed text-xs font-semibold editorial-transition shrink-0"
           >
             {sending ? "Sending…" : "Send"}
           </button>

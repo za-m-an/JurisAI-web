@@ -119,7 +119,10 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[var(--text-muted)]">
+        <div aria-hidden="true" className="chapter-outline text-[clamp(56px,11vw,150px)] font-light uppercase leading-none pt-10 select-none">
+          Juris AI
+        </div>
+        <div className="pt-6 mt-2 border-t border-[var(--line)] flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[var(--text-muted)]">
           <span>© {new Date().getFullYear()} Juris AI. All rights reserved.</span>
           <span className="font-mono text-xs tracking-[0.12em]">
             STATUTORY &amp; PRECEDENT GROUNDED

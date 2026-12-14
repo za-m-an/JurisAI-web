@@ -94,13 +94,13 @@ export default function SubscriptionSettingsPage() {
         <Link href="/settings" className="text-xs text-[var(--text)] hover:underline">
           &larr; Back to Settings
         </Link>
-        <h1 className="text-3xl font-light text-[var(--text)] mt-1">
+        <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)] mt-2">
           Subscription &amp; Tier Management
         </h1>
       </div>
 
       {message && (
-        <div className="p-3.5 rounded-[4px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
+        <div className="p-3.5 rounded-[2px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
           {message}
         </div>
       )}
@@ -111,13 +111,13 @@ export default function SubscriptionSettingsPage() {
           return (
             <div
               key={t.id}
-              className={`vellum-card rounded p-6 flex flex-col justify-between ${
+              className={`vellum-card p-6 flex flex-col justify-between ${
                 active ? "border-[var(--olive)] ring-1 ring-[var(--olive)]" : ""
               }`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="font-light text-xl font-medium text-[var(--text)]">{t.name}</h2>
+                  <h2 className="text-xl font-light text-[var(--text)]">{t.name}</h2>
                   {active && (
                     <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--surface-raised)] text-[var(--text)] font-semibold">
                       Active
@@ -140,7 +140,7 @@ export default function SubscriptionSettingsPage() {
                 type="button"
                 disabled={active || saving}
                 onClick={() => handleSelectTier(t.id)}
-                className={`mt-6 w-full py-2.5 rounded-[4px] text-xs font-medium editorial-transition ${
+                className={`mt-6 w-full py-2.5 rounded-[2px] text-xs font-medium editorial-transition ${
                   active
                     ? "bg-[var(--bg)] border border-[var(--line)] text-[var(--text-secondary)] cursor-default"
                     : "bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold"

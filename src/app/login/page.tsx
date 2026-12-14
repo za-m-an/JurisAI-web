@@ -51,7 +51,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-[72vh] flex items-center justify-center py-6 sm:py-8">
-      <div className="w-full max-w-md glass-vellum rounded-[4px] p-6 sm:p-10 space-y-6">
+      <div className="w-full max-w-md glass-vellum rounded-[2px] p-6 sm:p-10 space-y-6">
         <div className="space-y-2 border-b border-[var(--line)] pb-5">
           <span className="text-xs font-medium text-[var(--olive)]">
             Client Portal
@@ -65,7 +65,7 @@ export default function LoginPage() {
         </div>
 
         {error && (
-          <div className="p-3.5 rounded-[4px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
+          <div className="p-3.5 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
             {error}
           </div>
         )}
@@ -83,7 +83,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="counsel@firm.com"
-              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
+              className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
             />
           </div>
 
@@ -100,7 +100,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••"
-                className="w-full px-3.5 py-2.5 pr-16 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
+                className="w-full px-3.5 py-2.5 pr-16 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
               />
               <button
                 type="button"
@@ -117,7 +117,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full min-h-[44px] py-2.5 px-4 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] disabled:opacity-60 text-[var(--action-text)] text-sm font-semibold editorial-transition"
+            className="w-full min-h-[44px] py-2.5 px-4 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] disabled:opacity-60 text-[var(--action-text)] text-sm font-semibold editorial-transition"
           >
             {submitting ? "Signing in..." : "Sign In"}
           </button>
@@ -127,7 +127,7 @@ export default function LoginPage() {
           <p className="text-xs text-[var(--text-secondary)]">First time visiting Juris AI?</p>
           <Link
             href="/register"
-            className="flex items-center justify-center min-h-[44px] w-full py-2.5 px-4 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--text)] editorial-transition"
+            className="flex items-center justify-center min-h-[44px] w-full py-2.5 px-4 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--text)] editorial-transition"
           >
             Create an Account
           </Link>

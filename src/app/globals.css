@@ -163,13 +163,13 @@
 .vellum-card {
   background-color: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 .app-panel {
   background-color: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 2px;
   box-shadow: 0 18px 46px var(--shadow);
 }
 
@@ -241,6 +241,44 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* ---- Shanta-style editorial system (Juris AI adaptation) ---- */
+.eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-family:var(--font-mono),monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--olive)}
+.eyebrow::before{content:"";width:1.75rem;height:1px;background:var(--olive)}
+.display{font-weight:300;letter-spacing:-.03em;line-height:1.02}
+.hairline-t{border-top:1px solid var(--line)}
+/* Nav link: quiet label, olive rule sweeps in from the left */
+.nav-link{position:relative;display:inline-flex;align-items:baseline;gap:.45rem;padding:.5rem 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);transition:color var(--duration-micro) var(--ease-out)}
+.nav-link .nav-num{font-family:var(--font-mono),monospace;font-size:10px;letter-spacing:.08em;color:var(--olive)}
+.nav-link::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--olive);transform:scaleX(0);transform-origin:left;transition:transform var(--duration-ui) var(--ease-out)}
+.nav-link:hover,.nav-link[data-active="true"]{color:var(--text)}
+.nav-link:hover::after,.nav-link[data-active="true"]::after{transform:scaleX(1)}
+/* Full-screen options / menu panel */
+@keyframes juris-panel-in{from{opacity:0}to{opacity:1}}
+@keyframes juris-panel-item{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.options-panel{animation:juris-panel-in 420ms var(--ease-out) both}
+.options-panel .panel-item{animation:juris-panel-item 700ms var(--ease-out) both}
+.menu-link{display:flex;align-items:baseline;gap:1.25rem;padding:1.1rem 0;border-bottom:1px solid var(--line);color:var(--text);transition:color var(--duration-micro) var(--ease-out),padding-left var(--duration-ui) var(--ease-out)}
+.menu-link:hover{color:var(--olive);padding-left:.75rem}
+.menu-link .menu-num{font-family:var(--font-mono),monospace;font-size:11px;letter-spacing:.14em;color:var(--olive)}
+.menu-link .menu-arrow{margin-left:auto;opacity:0;transform:translateX(-8px);transition:opacity var(--duration-micro) var(--ease-out),transform var(--duration-ui) var(--ease-out)}
+.menu-link:hover .menu-arrow{opacity:1;transform:translateX(0)}
+/* Numbered editorial index rows (settings, admin directory) */
+.index-row{display:grid;grid-template-columns:auto 1fr auto;gap:1.25rem;align-items:baseline;padding:1.5rem 0;border-bottom:1px solid var(--line);transition:background-color var(--duration-micro) var(--ease-out)}
+.index-row:hover{background:var(--surface)}
+.index-row .index-arrow{transition:transform var(--duration-ui) var(--ease-out),color var(--duration-micro) var(--ease-out)}
+.index-row:hover .index-arrow{transform:translateX(6px);color:var(--olive)}
+/* Admin sidebar rows */
+.admin-link{display:flex;align-items:baseline;gap:.9rem;padding:.85rem 1.25rem;border-left:2px solid transparent;color:var(--text-secondary);font-size:14px;transition:color var(--duration-micro) var(--ease-out),background-color var(--duration-micro) var(--ease-out),border-color var(--duration-micro) var(--ease-out)}
+.admin-link .admin-num{font-family:var(--font-mono),monospace;font-size:10px;letter-spacing:.12em;color:var(--text-muted)}
+.admin-link:hover{color:var(--text);background:var(--surface)}
+.admin-link[data-active="true"]{color:var(--text);background:var(--surface-selected);border-left-color:var(--olive)}
+.admin-link[data-active="true"] .admin-num{color:var(--olive)}
+@media (prefers-reduced-motion: reduce){
+  .options-panel,.options-panel .panel-item{animation:none!important}
+  .menu-link:hover{padding-left:0}
 }
 
 /* Institutional Letterhead Print Stylesheet — White Paper + Legal Navy & Olive */

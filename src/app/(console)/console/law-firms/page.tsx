@@ -103,7 +103,7 @@ export default function ConsoleLawFirmsPage() {
         <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
           Regional Representation
         </span>
-        <h1 className="text-3xl font-light text-[var(--text)]">
+        <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)]">
           Law Firms &amp; Counsel Directory
         </h1>
         <p className="text-sm text-[var(--text-secondary)]">
@@ -112,14 +112,14 @@ export default function ConsoleLawFirmsPage() {
       </div>
 
       {message && (
-        <div className="p-3 rounded-[4px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
+        <div className="p-3 rounded-[2px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
           {message}
         </div>
       )}
 
       {/* Add Law Firm Form */}
-      <form onSubmit={handleCreate} className="vellum-card rounded p-6 space-y-4">
-        <h2 className="font-light text-xl font-medium text-[var(--text)]">Add New Law Firm</h2>
+      <form onSubmit={handleCreate} className="vellum-card p-6 space-y-4">
+        <h2 className="text-xl font-light text-[var(--text)]">Add New Law Firm</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <input
             type="text"
@@ -127,7 +127,7 @@ export default function ConsoleLawFirmsPage() {
             placeholder="Firm Name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs"
+            className="px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs"
           />
           <input
             type="text"
@@ -135,12 +135,12 @@ export default function ConsoleLawFirmsPage() {
             placeholder="Lead Barrister / Counsel"
             value={leadCounsel}
             onChange={(e) => setLeadCounsel(e.target.value)}
-            className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs"
+            className="px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs"
           />
           <select
             value={region}
             onChange={(e) => setRegion(e.target.value as "BD" | "US" | "EU")}
-            className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs"
+            className="px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs"
           >
             <option value="BD">Bangladesh (BD)</option>
             <option value="US">United States (US)</option>
@@ -152,7 +152,7 @@ export default function ConsoleLawFirmsPage() {
             placeholder="City (e.g., Motijheel, Dhaka)"
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs"
+            className="px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs"
           />
           <input
             type="text"
@@ -160,7 +160,7 @@ export default function ConsoleLawFirmsPage() {
             placeholder="Specialties (comma-separated)"
             value={specialties}
             onChange={(e) => setSpecialties(e.target.value)}
-            className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs"
+            className="px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs"
           />
           <input
             type="number"
@@ -170,7 +170,7 @@ export default function ConsoleLawFirmsPage() {
             placeholder="Years of Experience"
             value={experienceYears}
             onChange={(e) => setExperienceYears(Number(e.target.value))}
-            className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs"
+            className="px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs"
           />
           <input
             type="text"
@@ -178,7 +178,7 @@ export default function ConsoleLawFirmsPage() {
             placeholder="Phone Number"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs"
+            className="px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs"
           />
           <input
             type="email"
@@ -186,7 +186,7 @@ export default function ConsoleLawFirmsPage() {
             placeholder="Chambers Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs"
+            className="px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs"
           />
           <input
             type="text"
@@ -194,7 +194,7 @@ export default function ConsoleLawFirmsPage() {
             placeholder="Office Address"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
-            className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs"
+            className="px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs"
           />
         </div>
         <input
@@ -202,12 +202,12 @@ export default function ConsoleLawFirmsPage() {
           placeholder="Recent Firm News / Recognition (optional)"
           value={recentNews}
           onChange={(e) => setRecentNews(e.target.value)}
-          className="w-full px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs"
+          className="w-full px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs"
         />
         <div className="flex justify-end">
           <button
             type="submit"
-            className="px-5 py-2 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium"
+            className="px-5 py-2 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium"
           >
             Add Law Firm
           </button>
@@ -217,7 +217,7 @@ export default function ConsoleLawFirmsPage() {
       {/* Existing Directory */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {firms.map((f) => (
-          <div key={f.id} className="vellum-card rounded p-5 space-y-2">
+          <div key={f.id} className="vellum-card p-5 space-y-2">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h3 className="font-bold text-lg font-medium text-[var(--text)]">{f.name}</h3>

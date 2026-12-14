@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/primitives";
 
 export default function NotFound() {
   return (
-    <div className="max-w-lg mx-auto my-16 bg-[var(--surface)] border border-hairline rounded-[4px] p-8 shadow-subtle text-center space-y-4">
+    <div className="max-w-lg mx-auto my-16 bg-[var(--surface)] border border-hairline rounded-[2px] p-8 shadow-subtle text-center space-y-4">
       <div className="font-bold text-5xl font-bold text-accent">404</div>
       <h1 className="font-light text-xl font-bold text-ink">Document or Page Not Found</h1>
       <p className="text-xs text-ink-muted leading-relaxed">

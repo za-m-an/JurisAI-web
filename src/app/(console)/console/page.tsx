@@ -22,8 +22,11 @@ export default function ConsoleOverviewPage() {
 
   if (loading) {
     return (
-      <div className="py-16 text-center text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-        Loading Executive Overview...
+      <div className="py-20 space-y-4">
+        <span className="eyebrow">Administration</span>
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
+          Loading executive overview…
+        </p>
       </div>
     );
   }
@@ -32,119 +35,142 @@ export default function ConsoleOverviewPage() {
   const activeModel = settings?.["ai.model_main"] || "Not Selected";
   const tokenOpt = Boolean(settings?.["ai.token_optimization_enabled"]);
 
+  const metrics = [
+    {
+      num: "01",
+      label: "Registered Users",
+      value: String(stats?.usersCount ?? 0),
+      href: "/console/users",
+      cta: "Manage roles",
+    },
+    {
+      num: "02",
+      label: "Analyses Completed",
+      value: String(stats?.analysesCount ?? 0),
+      href: "/console/audit",
+      cta: "View activity",
+    },
+    {
+      num: "03",
+      label: "Active AI Provider",
+      value: activeProvider,
+      detail: activeModel,
+      href: "/console/integrations",
+      cta: "Configure AI",
+    },
+    {
+      num: "04",
+      label: "Token Cost Optimizer",
+      value: tokenOpt ? "Enabled" : "Standard",
+      href: "/console/integrations",
+      cta: "Configure AI",
+    },
+  ];
+
+  const directory = [
+    {
+      num: "01",
+      tag: "AI & Models",
+      title: "Providers & Key Swapping",
+      desc: "Hot-swap keys for OpenAI, DeepSeek, Anthropic, Gemini, and OpenRouter, load live models, set the active provider, and toggle the Token Optimizer.",
+      href: "/console/integrations",
+    },
+    {
+      num: "02",
+      tag: "Accounts",
+      title: "User & Role Management",
+      desc: "View registered accounts, update user roles, and manage active session access.",
+      href: "/console/users",
+    },
+    {
+      num: "03",
+      tag: "Representation",
+      title: "Law Firms & Counsel Directory",
+      desc: "Add and manage regional law firms, practice specialties, notable cases, and chambers contact details.",
+      href: "/console/law-firms",
+    },
+    {
+      num: "04",
+      tag: "Controls",
+      title: "Limits, Security & Audit",
+      desc: "Set usage limits, review sessions and two-factor security, and inspect the administrative activity record.",
+      href: "/console/settings",
+    },
+  ];
+
   return (
-    <div className="space-y-8">
-      <div className="space-y-1 border-b border-[var(--line)] pb-5">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
-          Administration
-        </span>
-        <h1 className="text-3xl font-light text-[var(--text)]">
-          Executive Overview
+    <div className="space-y-14">
+      <header className="space-y-4">
+        <span className="eyebrow">Administration</span>
+        <h1 className="display text-[clamp(36px,5vw,64px)] text-[var(--text)]">
+          Executive overview.
         </h1>
-        <p className="text-sm text-[var(--text-secondary)]">
-          Manage AI providers, user roles, regional law firms, and cost controls.
+        <p className="text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
+          Manage AI providers, user roles, regional law firms, and cost controls —
+          quietly, from one index.
         </p>
-      </div>
+      </header>
 
-      {/* Key Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="vellum-card rounded p-5 space-y-1">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-            Registered Users
-          </span>
-          <div className="text-3xl font-semibold text-[var(--text)]">
-            {stats?.usersCount ?? 0}
-          </div>
-          <Link href="/console/users" className="text-xs text-[var(--text)] hover:underline inline-block pt-1">
-            Manage Roles &rarr;
-          </Link>
+      {/* Metrics as a hairline ledger, not dashboard cards */}
+      <section aria-label="Key metrics" className="border-t border-[var(--line)]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+          {metrics.map((m) => (
+            <div
+              key={m.num}
+              className="py-7 pr-6 border-b border-[var(--line)] sm:[&:nth-child(odd)]:border-r xl:border-r xl:last:border-r-0 xl:pl-6 xl:first:pl-0"
+            >
+              <p className="flex items-baseline gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                <span className="text-[var(--olive)]">{m.num}</span> {m.label}
+              </p>
+              <p className="mt-4 text-[clamp(28px,3vw,40px)] font-light leading-none text-[var(--text)] capitalize truncate tabular-nums">
+                {m.value}
+              </p>
+              {m.detail && (
+                <p className="mt-2 font-mono text-[11px] text-[var(--text-muted)] truncate">{m.detail}</p>
+              )}
+              <Link
+                href={m.href}
+                className="mt-4 inline-block text-xs text-[var(--text-secondary)] hover:text-[var(--olive)] editorial-transition"
+              >
+                {m.cta} →
+              </Link>
+            </div>
+          ))}
         </div>
+      </section>
 
-        <div className="vellum-card rounded p-5 space-y-1">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-            Analyses Completed
+      {/* Directory index */}
+      <section aria-label="Console directory">
+        <div className="flex items-baseline justify-between gap-4 pb-2">
+          <span className="eyebrow">Directory</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+            04 Sections
           </span>
-          <div className="text-3xl font-semibold text-[var(--text)]">
-            {stats?.analysesCount ?? 0}
-          </div>
-          <Link href="/console/audit" className="text-xs text-[var(--text)] hover:underline inline-block pt-1">
-            View Activity &rarr;
-          </Link>
         </div>
-
-        <div className="vellum-card rounded p-5 space-y-1">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-            Active AI Provider
-          </span>
-          <div className="text-xl font-semibold text-[var(--text)] capitalize truncate">
-            {activeProvider}
-          </div>
-          <div className="text-[11px] font-mono text-[var(--text-secondary)] truncate">{activeModel}</div>
+        <div className="border-t border-[var(--line)]">
+          {directory.map((item) => (
+            <Link key={item.num} href={item.href} className="index-row group px-2 sm:px-4">
+              <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--olive)] pt-1.5">
+                {item.num}
+              </span>
+              <span>
+                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                  {item.tag}
+                </span>
+                <span className="block mt-1.5 text-[clamp(22px,3vw,34px)] font-light leading-tight text-[var(--text)]">
+                  {item.title}
+                </span>
+                <span className="block mt-2 text-sm text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+                  {item.desc}
+                </span>
+              </span>
+              <span className="index-arrow text-xl text-[var(--text-muted)] pt-2" aria-hidden="true">
+                →
+              </span>
+            </Link>
+          ))}
         </div>
-
-        <div className="vellum-card rounded p-5 space-y-1">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
-            Token Cost Optimizer
-          </span>
-          <div className="text-xl font-semibold text-[var(--text)]">
-            {tokenOpt ? "Enabled" : "Standard"}
-          </div>
-          <Link href="/console/integrations" className="text-xs text-[var(--text)] hover:underline inline-block pt-1">
-            Configure AI &rarr;
-          </Link>
-        </div>
-      </div>
-
-      {/* Quick Navigation */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <Link
-          href="/console/integrations"
-          className="vellum-card rounded p-6 hover:border-[var(--olive)]/50 editorial-transition space-y-2"
-        >
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--olive)]">
-            01 — AI &amp; Models
-          </span>
-          <h2 className="font-light text-xl font-medium text-[var(--text)]">
-            Providers &amp; Key Swapping
-          </h2>
-          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            Hot-swap keys for OpenAI, DeepSeek, Anthropic, Gemini, and OpenRouter,
-            load live models, set active provider, and toggle Token Optimizer.
-          </p>
-        </Link>
-
-        <Link
-          href="/console/users"
-          className="vellum-card rounded p-6 hover:border-[var(--olive)]/50 editorial-transition space-y-2"
-        >
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--olive)]">
-            02 — Accounts
-          </span>
-          <h2 className="font-light text-xl font-medium text-[var(--text)]">
-            User &amp; Role Management
-          </h2>
-          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            View registered accounts, update user roles, and manage active session
-            access.
-          </p>
-        </Link>
-
-        <Link
-          href="/console/law-firms"
-          className="vellum-card rounded p-6 hover:border-[var(--olive)]/50 editorial-transition space-y-2"
-        >
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--olive)]">
-            03 — Representation
-          </span>
-          <h2 className="font-light text-xl font-medium text-[var(--text)]">
-            Law Firms &amp; Counsel Directory
-          </h2>
-          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            Directly add and manage regional law firms, practice specialties,
-            notable cases, and chambers contact details.
-          </p>
-        </Link>
-      </div>
+      </section>
     </div>
   );
 }

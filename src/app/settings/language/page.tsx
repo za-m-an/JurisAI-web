@@ -55,14 +55,14 @@ export default function LanguageSettingsPage() {
         <Link href="/settings" className="text-xs text-[var(--text)] hover:underline">
           &larr; Back to Settings
         </Link>
-        <h1 className="text-3xl font-light text-[var(--text)] mt-1">
+        <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)] mt-2">
           Language &amp; Localization
         </h1>
       </div>
 
-      <form onSubmit={handleSave} className="vellum-card rounded p-6 sm:p-8 space-y-6">
+      <form onSubmit={handleSave} className="vellum-card p-6 sm:p-8 space-y-6">
         {message && (
-          <div className="p-3 rounded-[4px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
+          <div className="p-3 rounded-[2px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
             {message}
           </div>
         )}
@@ -99,7 +99,7 @@ export default function LanguageSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium editorial-transition"
+            className="px-5 py-2.5 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium editorial-transition"
           >
             {saving ? "Saving..." : "Save Language"}
           </button>

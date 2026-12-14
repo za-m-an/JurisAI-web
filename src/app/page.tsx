@@ -88,7 +88,7 @@ export default function LandingPage() {
               <div className="flex flex-wrap items-center gap-4">
                 <Link
                   href="/login"
-                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-sm font-semibold editorial-transition"
+                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-sm font-semibold editorial-transition"
                 >
                   <span>Get Started</span>
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
@@ -119,8 +119,8 @@ export default function LandingPage() {
 
             {/* Inset Sharp Statutory Report Card */}
             <div className="lg:col-span-7">
-              <div className="bg-[var(--bg-deep)] border border-[var(--line)] p-4 sm:p-6 rounded-[4px]">
-                <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[4px] overflow-hidden shadow-[0_18px_46px_var(--shadow)]">
+              <div className="bg-[var(--bg-deep)] border border-[var(--line)] p-4 sm:p-6 rounded-[2px]">
+                <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[2px] overflow-hidden shadow-[0_18px_46px_var(--shadow)]">
                   <div className="px-5 py-3.5 border-b border-[var(--line)] bg-[var(--surface-raised)] flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs text-[var(--text-secondary)] tabular-nums">
                       SAMPLE REF: JRS-2026-8F4A2C
@@ -141,7 +141,7 @@ export default function LandingPage() {
                     </div>
 
                     <div className="space-y-3">
-                      <div className="p-4 rounded-[4px] border border-[var(--line)] bg-[var(--surface-raised)]">
+                      <div className="p-4 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)]">
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                           <span className="text-xs font-medium text-[var(--text)] font-mono">
                             Clause 3.1 — Post-Termination Restraint
@@ -156,7 +156,7 @@ export default function LandingPage() {
                         </p>
                       </div>
 
-                      <div className="p-4 rounded-[4px] border border-[var(--line)] bg-[var(--surface-raised)]">
+                      <div className="p-4 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)]">
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                           <span className="text-xs font-medium text-[var(--text)] font-mono">
                             Clause 2.3 — Stipulated Penalty Interest
@@ -256,7 +256,7 @@ export default function LandingPage() {
             </div>
 
             <div className="lg:col-span-4 order-first lg:order-none">
-              <div className="bg-[var(--surface)] border border-[var(--line-strong)] p-6 rounded-[4px] space-y-4">
+              <div className="bg-[var(--surface)] border border-[var(--line-strong)] p-6 rounded-[2px] space-y-4">
                 <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--olive)]">
                   Memorandum structure
                 </span>
@@ -309,7 +309,7 @@ export default function LandingPage() {
               <Link
                 key={card.num}
                 href={card.href}
-                className="group bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[4px] p-6 sm:p-7 flex flex-col justify-between min-h-[250px] editorial-transition"
+                className="group bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between min-h-[250px] editorial-transition"
               >
                 <div className="space-y-3">
                   <span className="font-mono text-xs text-[var(--olive)] tracking-[0.14em]">
@@ -320,7 +320,7 @@ export default function LandingPage() {
                 </div>
                 <div className="pt-5 mt-5 flex items-center justify-between border-t border-[var(--line)]">
                   <span className="text-xs font-medium text-[var(--navy-accent)]">Open workspace</span>
-                  <span className="w-11 h-11 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface-raised)] group-hover:bg-[var(--surface-selected)] text-[var(--text)] flex items-center justify-center editorial-transition">
+                  <span className="w-11 h-11 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface-raised)] group-hover:bg-[var(--surface-selected)] text-[var(--text)] flex items-center justify-center editorial-transition">
                     <svg className="w-4 h-4 group-hover:translate-x-0.5 editorial-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
@@ -393,7 +393,7 @@ export default function LandingPage() {
               </p>
               <Link
                 href="/analyze"
-                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-sm font-semibold editorial-transition"
+                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-sm font-semibold editorial-transition"
               >
                 <span>Analyze an agreement</span>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
@@ -412,7 +412,7 @@ export default function LandingPage() {
               </p>
               <Link
                 href="/lawyers"
-                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--text)] text-sm font-medium editorial-transition"
+                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--text)] text-sm font-medium editorial-transition"
               >
                 <span>Browse regional law firms</span>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">

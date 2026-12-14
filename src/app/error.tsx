@@ -18,7 +18,7 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <div className="max-w-lg mx-auto my-16 bg-[var(--surface)] border border-rose-200 rounded-[4px] p-8 shadow-subtle text-center space-y-4">
+    <div className="max-w-lg mx-auto my-16 bg-[var(--surface)] border border-rose-200 rounded-[2px] p-8 shadow-subtle text-center space-y-4">
       <div className="font-bold text-5xl font-bold text-rose-800">500</div>
       <h1 className="font-light text-xl font-bold text-ink">System Error Encountered</h1>
       <p className="text-xs text-ink-muted leading-relaxed">

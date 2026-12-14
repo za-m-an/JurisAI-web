@@ -5,8 +5,12 @@ import { usePathname } from "next/navigation";
 
 export default function MainWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isFullBleed = pathname === "/" || pathname.startsWith("/console");
+  const isConsole = pathname.startsWith("/console");
+  const isFullBleed = pathname === "/";
 
+  if (isConsole) {
+    return <div className="flex-1 w-full">{children}</div>;
+  }
   if (isFullBleed) {
     return <main className="flex-1 w-full">{children}</main>;
   }

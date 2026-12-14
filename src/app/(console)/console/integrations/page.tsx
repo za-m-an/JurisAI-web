@@ -218,7 +218,7 @@ export default function ConsoleIntegrationsPage() {
           <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
             AI Routing &amp; Cost Control
           </span>
-          <h1 className="text-3xl font-light text-[var(--text)]">
+          <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)]">
             Providers &amp; Model Selection
           </h1>
           <p className="text-sm text-[var(--text-secondary)]">
@@ -241,10 +241,10 @@ export default function ConsoleIntegrationsPage() {
       )}
 
       {/* Token Optimizer Control */}
-      <section className="vellum-card rounded p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="vellum-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <h2 className="font-light text-xl font-medium text-[var(--text)]">Token Optimizer</h2>
+            <h2 className="text-xl font-light text-[var(--text)]">Token Optimizer</h2>
             <span
               className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
                 tokenOpt
@@ -262,7 +262,7 @@ export default function ConsoleIntegrationsPage() {
         <button
           type="button"
           onClick={handleToggleTokenOpt}
-          className={`px-5 py-2.5 rounded-[4px] text-xs font-medium editorial-transition shrink-0 ${
+          className={`px-5 py-2.5 rounded-[2px] text-xs font-medium editorial-transition shrink-0 ${
             tokenOpt
               ? "bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold"
               : "border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] hover:bg-[var(--surface)]"
@@ -289,14 +289,14 @@ export default function ConsoleIntegrationsPage() {
             return (
               <div
                 key={item.slug}
-                className={`vellum-card rounded p-6 space-y-4 ${
+                className={`vellum-card p-6 space-y-4 ${
                   isActive ? "border-[var(--olive)] ring-1 ring-[var(--olive)]" : ""
                 }`}
               >
                 <div className="flex items-start justify-between gap-3 border-b border-[var(--line)] pb-4">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <h3 className="font-light text-xl font-medium text-[var(--text)]">
+                      <h3 className="text-xl font-light text-[var(--text)]">
                         {item.name}
                       </h3>
                       {isActive && (
@@ -342,13 +342,13 @@ export default function ConsoleIntegrationsPage() {
                         setKeyInputs((prev) => ({ ...prev, [item.slug]: e.target.value }))
                       }
                       placeholder={item.hasApiKey ? "Enter new key to replace saved..." : "Paste provider API key..."}
-                      className="flex-1 px-3 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono"
+                      className="flex-1 px-3 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono"
                     />
                     <button
                       type="button"
                       disabled={busySlug === item.slug}
                       onClick={() => handleSaveKey(item)}
-                      className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--text)]"
+                      className="px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--text)]"
                     >
                       Save
                     </button>
@@ -361,7 +361,7 @@ export default function ConsoleIntegrationsPage() {
                     type="button"
                     disabled={busySlug === item.slug}
                     onClick={() => handleTestKey(item.slug)}
-                    className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--text)]"
+                    className="px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--text)]"
                   >
                     Test Key
                   </button>
@@ -369,7 +369,7 @@ export default function ConsoleIntegrationsPage() {
                     type="button"
                     disabled={busySlug === item.slug}
                     onClick={() => handleLoadModels(item.slug)}
-                    className="px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--surface-raised)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--text)]"
+                    className="px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--text)]"
                   >
                     {busySlug === item.slug ? "Loading..." : "Load Models"}
                   </button>
@@ -382,7 +382,7 @@ export default function ConsoleIntegrationsPage() {
                     onChange={(e) =>
                       setSelectedModels((prev) => ({ ...prev, [item.slug]: e.target.value }))
                     }
-                    className="flex-1 px-3 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono text-[var(--text)]"
+                    className="flex-1 px-3 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono text-[var(--text)]"
                   >
                     {models.length === 0 ? (
                       <option value={chosenModel}>
@@ -401,7 +401,7 @@ export default function ConsoleIntegrationsPage() {
                     type="button"
                     disabled={busySlug === item.slug}
                     onClick={() => handleSetActive(item.slug)}
-                    className={`px-4 py-2 rounded-[4px] text-xs font-medium editorial-transition shrink-0 ${
+                    className={`px-4 py-2 rounded-[2px] text-xs font-medium editorial-transition shrink-0 ${
                       isActive
                         ? "bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold"
                         : "bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] font-semibold"
@@ -418,10 +418,10 @@ export default function ConsoleIntegrationsPage() {
 
       {/* Advisory Service Connection (RAG Hot-Swap) */}
       {ragService && (
-        <section className="vellum-card rounded p-6 space-y-4">
+        <section className="vellum-card p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
             <div>
-              <h2 className="font-light text-xl font-medium text-[var(--text)]">
+              <h2 className="text-xl font-light text-[var(--text)]">
                 Legal Advisory Service Connection
               </h2>
               <p className="text-xs text-[var(--text-secondary)]">
@@ -446,7 +446,7 @@ export default function ConsoleIntegrationsPage() {
                 type="url"
                 value={urlInputs["rag"] || ""}
                 onChange={(e) => setUrlInputs((prev) => ({ ...prev, rag: e.target.value }))}
-                className="w-full px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono"
+                className="w-full px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono"
               />
             </div>
             <div className="space-y-1.5">
@@ -456,7 +456,7 @@ export default function ConsoleIntegrationsPage() {
                 value={keyInputs["rag"] || ""}
                 onChange={(e) => setKeyInputs((prev) => ({ ...prev, rag: e.target.value }))}
                 placeholder={ragService.hasApiKey ? `Saved (${ragService.maskedKey})` : "Enter key..."}
-                className="w-full px-3.5 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono"
+                className="w-full px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono"
               />
             </div>
           </div>
@@ -465,14 +465,14 @@ export default function ConsoleIntegrationsPage() {
             <button
               type="button"
               onClick={() => handleSaveKey(ragService)}
-              className="px-4 py-2 rounded-[4px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-xs font-medium"
+              className="px-4 py-2 rounded-[2px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-xs font-medium"
             >
               Save Connection
             </button>
             <button
               type="button"
               onClick={() => handleTestKey("rag")}
-              className="px-4 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-medium text-[var(--text)]"
+              className="px-4 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs font-medium text-[var(--text)]"
             >
               Test Connection
             </button>

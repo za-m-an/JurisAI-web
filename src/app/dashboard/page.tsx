@@ -130,7 +130,7 @@ export default function HomeWorkspacePage() {
   return (
     <div className="space-y-10 pb-8">
       {/* SECTION 1: Monthly Usage & Subscription Tier */}
-      <section className="glass-vellum rounded-[4px] p-6 sm:p-8">
+      <section className="glass-vellum rounded-[2px] p-6 sm:p-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[var(--line)]">
           <div className="space-y-1">
             <span className="text-xs font-medium text-[var(--olive)]">
@@ -148,13 +148,13 @@ export default function HomeWorkspacePage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/analyze"
-              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-xs font-semibold editorial-transition"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-xs font-semibold editorial-transition"
             >
               Analyze New Document
             </Link>
             <Link
               href="/settings/subscription"
-              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--text)] editorial-transition"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--text)] editorial-transition"
             >
               Manage Tier
             </Link>
@@ -222,7 +222,7 @@ export default function HomeWorkspacePage() {
               type="button"
               onClick={() => scrollSlides("left")}
               aria-label="Slide left"
-              className="p-2 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-[var(--text)] editorial-transition"
+              className="p-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-[var(--text)] editorial-transition"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M15 19l-7-7 7-7" />
@@ -232,7 +232,7 @@ export default function HomeWorkspacePage() {
               type="button"
               onClick={() => scrollSlides("right")}
               aria-label="Slide right"
-              className="p-2 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-[var(--text)] editorial-transition"
+              className="p-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-[var(--text)] editorial-transition"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 5l7 7-7 7" />
@@ -242,7 +242,7 @@ export default function HomeWorkspacePage() {
         </div>
 
         {recentItems.length === 0 ? (
-          <div className="vellum-card rounded p-8 text-center space-y-2">
+          <div className="vellum-card p-8 text-center space-y-2">
             <p className="text-sm text-[var(--text-secondary)]">
               No recent analyses or Copilot queries yet.
             </p>
@@ -263,7 +263,7 @@ export default function HomeWorkspacePage() {
               <Link
                 key={`${item.type}-${item.id}`}
                 href={item.href}
-                className="min-w-[290px] max-w-[310px] snap-start vellum-card rounded p-5 flex flex-col justify-between hover:border-[var(--line)] editorial-transition shrink-0"
+                className="min-w-[290px] max-w-[310px] snap-start vellum-card p-5 flex flex-col justify-between hover:border-[var(--line)] editorial-transition shrink-0"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
@@ -291,7 +291,7 @@ export default function HomeWorkspacePage() {
       </section>
 
       {/* SECTION 3: Ongoing Case Legal Suggestions (Bottom) */}
-      <section className="vellum-card rounded p-6 sm:p-8 border-l-4 border-l-[var(--olive)]">
+      <section className="vellum-card p-6 sm:p-8 border-l-4 border-l-[var(--olive)]">
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
@@ -359,19 +359,19 @@ export default function HomeWorkspacePage() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href={`/chat?analysisId=${ongoingCase.id}`}
-                  className="px-4 py-2 rounded-[4px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium editorial-transition"
+                  className="px-4 py-2 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium editorial-transition"
                 >
                   Expand Case in Copilot
                 </Link>
                 <Link
                   href={`/analyses/${ongoingCase.id}`}
-                  className="px-4 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--text)] editorial-transition"
+                  className="px-4 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--text)] editorial-transition"
                 >
                   View Full Report
                 </Link>
                 <Link
                   href="/lawyers"
-                  className="px-4 py-2 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--olive)] editorial-transition"
+                  className="px-4 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--olive)] editorial-transition"
                 >
                   Find Matched Law Firm &rarr;
                 </Link>
@@ -384,7 +384,7 @@ export default function HomeWorkspacePage() {
               </p>
               <Link
                 href="/analyze"
-                className="shrink-0 px-4 py-2 rounded-[4px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-xs font-medium"
+                className="shrink-0 px-4 py-2 rounded-[2px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-xs font-medium"
               >
                 Open Document Analyzer
               </Link>

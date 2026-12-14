@@ -143,7 +143,7 @@ export function ProofMarqueeBand() {
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
-          className="shrink-0 min-h-[44px] px-3.5 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--text)] editorial-transition"
+          className="shrink-0 min-h-[44px] px-3.5 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--text)] editorial-transition"
         >
           {paused ? "Resume" : "Pause"}
         </button>
@@ -192,7 +192,7 @@ export function FeaturedMemorandaCarousel() {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
-            className="min-h-[44px] px-3.5 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--text)] editorial-transition"
+            className="min-h-[44px] px-3.5 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--text)] editorial-transition"
           >
             {paused ? "Resume rotation" : "Pause rotation"}
           </button>
@@ -200,7 +200,7 @@ export function FeaturedMemorandaCarousel() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface-raised)] font-mono text-xs uppercase tracking-[0.12em] text-[var(--text-secondary)]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface-raised)] font-mono text-xs uppercase tracking-[0.12em] text-[var(--text-secondary)]">
               Sample analysis · {current.jurisdiction}
             </div>
 
@@ -231,7 +231,7 @@ export function FeaturedMemorandaCarousel() {
                   type="button"
                   onClick={prevSlide}
                   aria-label="Previous sample memorandum"
-                  className="w-12 h-12 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--text)] flex items-center justify-center editorial-transition"
+                  className="w-12 h-12 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--text)] flex items-center justify-center editorial-transition"
                 >
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
@@ -241,7 +241,7 @@ export function FeaturedMemorandaCarousel() {
                   type="button"
                   onClick={nextSlide}
                   aria-label="Next sample memorandum"
-                  className="w-12 h-12 rounded-[4px] border border-[var(--olive)] bg-[var(--surface-selected)] hover:bg-[var(--surface-hover)] text-[var(--text)] flex items-center justify-center editorial-transition"
+                  className="w-12 h-12 rounded-[2px] border border-[var(--olive)] bg-[var(--surface-selected)] hover:bg-[var(--surface-hover)] text-[var(--text)] flex items-center justify-center editorial-transition"
                 >
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -272,8 +272,8 @@ export function FeaturedMemorandaCarousel() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="bg-[var(--bg-deep)] border border-[var(--line)] p-4 sm:p-6 rounded-[4px]">
-              <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[4px] p-5 sm:p-7 space-y-5 shadow-[0_18px_46px_var(--shadow)]">
+            <div className="bg-[var(--bg-deep)] border border-[var(--line)] p-4 sm:p-6 rounded-[2px]">
+              <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[2px] p-5 sm:p-7 space-y-5 shadow-[0_18px_46px_var(--shadow)]">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--line)]">
                   <span className="font-mono text-xs text-[var(--text-secondary)] tabular-nums">
                     SAMPLE REF: {current.id}
@@ -349,7 +349,7 @@ export function JurisdictionCounselDiscovery() {
           </div>
 
           {/* Single unified BD / US / EU region selector */}
-          <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[4px] p-2 flex flex-wrap items-center gap-2">
+          <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[2px] p-2 flex flex-wrap items-center gap-2">
             <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)] px-2">
               Region
             </span>
@@ -361,7 +361,7 @@ export function JurisdictionCounselDiscovery() {
                   role="tab"
                   aria-selected={region === code}
                   onClick={() => setRegion(code)}
-                  className={`min-w-[48px] min-h-[44px] px-4 rounded-[4px] font-mono text-xs editorial-transition border ${
+                  className={`min-w-[48px] min-h-[44px] px-4 rounded-[2px] font-mono text-xs editorial-transition border ${
                     region === code
                       ? "bg-[var(--surface-selected)] text-[var(--text)] border-[var(--olive)] font-medium"
                       : "bg-transparent text-[var(--text-secondary)] border-transparent hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
@@ -378,7 +378,7 @@ export function JurisdictionCounselDiscovery() {
           {filtered.map((firm) => (
             <div
               key={firm.name}
-              className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[4px] p-6 sm:p-7 flex flex-col justify-between gap-5 editorial-transition"
+              className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between gap-5 editorial-transition"
             >
               <div className="space-y-1.5">
                 <span className="inline-block font-mono text-xs uppercase tracking-[0.12em] text-[var(--olive)]">
