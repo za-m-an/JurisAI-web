@@ -3,18 +3,49 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #2563EB;
-  --color-on-primary: #FFFFFF;
-  --color-secondary: #3B82F6;
-  --color-accent: #EA580C;
-  --color-background: #F8FAFC;
-  --color-foreground: #1E293B;
-  --color-card: #FFFFFF;
-  --color-muted: #E9EFF8;
-  --color-muted-foreground: #475569;
-  --color-border: #E2E8F0;
-  --color-destructive: #DC2626;
-  --color-ring: #2563EB;
+  --paper: #F6F1E7;
+  --paper-2: #EFE7D8;
+  --surface: #FFFCF6;
+  --ink: #171713;
+  --navy: #101E33;
+  --navy-2: #1B2F4D;
+  --muted: #5C5A52;
+  --line: #D8D0BF;
+  --olive: #7A7D2E;
+  --olive-dark: #5F6224;
+  --action: #E85D1F;
+  --action-hover: #C94E18;
+  --action-ink: #FFFFFF;
+  --link: #2456C8;
+  --risk-high: #B42318;
+  --risk-high-bg: #FEF3F2;
+  --risk-moderate: #B54708;
+  --risk-moderate-bg: #FFFAEB;
+  --verified: #067647;
+  --verified-bg: #ECFDF3;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-micro: 220ms;
+  --duration-ui: 380ms;
+  --duration-reveal: 800ms;
+  --duration-media: 1100ms;
+  --duration-carousel: 650ms;
+}
+
+[data-theme="dark"] {
+  --paper: #0E0E0C;
+  --paper-2: #141410;
+  --surface: #171713;
+  --ink: #F3EDE0;
+  --navy: #0B1626;
+  --navy-2: #13243D;
+  --muted: #B8B0A0;
+  --line: #333126;
+  --olive: #A6A84F;
+  --olive-dark: #C0C36A;
+  --action: #F06A2A;
+  --action-hover: #FF7A38;
 }
 
 @layer base {
@@ -24,8 +55,8 @@
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
@@ -35,23 +66,21 @@
 
   h1, h2, h3, .font-editorial {
     font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 700;
+    font-weight: 300;
     letter-spacing: -0.025em;
-    color: #0F172A;
+    color: var(--navy);
   }
 
   h1 {
-    line-height: 1.08;
+    line-height: 1.02;
   }
 
   h2 {
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    line-height: 1.06;
   }
 
   h3 {
-    line-height: 1.25;
-    letter-spacing: -0.015em;
+    line-height: 1.18;
   }
 
   code, pre, .font-mono {
@@ -59,67 +88,138 @@
   }
 
   input, select, textarea {
-    color: #0F172A;
-    background-color: #FFFFFF;
-    border-color: #CBD5E1;
+    color: var(--ink);
+    background-color: var(--surface);
+    border-color: var(--line);
   }
 
   input::placeholder, textarea::placeholder {
-    color: #94A3B8;
+    color: #8A8579;
   }
 
   *:focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 2px solid var(--navy);
     outline-offset: 2px;
   }
 }
 
-/* Subtle architectural blueprint grid on slate canvas */
+/* Architectural paper background */
 .editorial-grid-bg {
-  background-color: #FFFFFF;
-  background-image:
-    linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
-  background-size: 36px 36px;
+  background-color: var(--paper);
 }
 
-/* Crisp Frosted Light Surface (Navbars, Floating Action Bars, Modals) */
+/* Slim editorial header & app panel surfaces */
 .glass-vellum {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid #E2E8F0;
-  box-shadow:
-    0 10px 25px -10px rgba(15, 23, 42, 0.08),
-    0 1px 3px rgba(15, 23, 42, 0.04);
+  background: rgba(246, 241, 231, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
 }
 
-/* Elevated White Card */
 .vellum-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 0.75rem;
-  box-shadow:
-    0 4px 12px -4px rgba(15, 23, 42, 0.06),
-    0 1px 2px rgba(15, 23, 42, 0.04);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.app-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 18px 50px rgba(16, 30, 51, 0.08);
 }
 
 .sb-dark-card {
-  background-color: #F1F5F9;
-  border: 1px solid #CBD5E1;
-  border-radius: 0.75rem;
+  background-color: var(--navy);
+  color: var(--paper);
+  border: 1px solid var(--navy-2);
+  border-radius: 4px;
 }
 
 .editorial-transition {
   transition:
-    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    color var(--duration-micro) var(--ease-out),
+    background-color var(--duration-micro) var(--ease-out),
+    border-color var(--duration-micro) var(--ease-out),
+    opacity var(--duration-ui) var(--ease-out),
+    transform var(--duration-ui) var(--ease-out);
+}
+
+/* Giant decorative outline chapter words (always aria-hidden) */
+.chapter-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(16, 30, 51, 0.14);
+  letter-spacing: 0.12em;
+  line-height: 0.88;
+  user-select: none;
+  pointer-events: none;
+}
+
+.chapter-outline-light {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(246, 241, 231, 0.14);
+  letter-spacing: 0.12em;
+  line-height: 0.88;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Editorial proof marquee */
+@keyframes juris-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.juris-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: juris-marquee 34s linear infinite;
+}
+
+.juris-marquee-wrap:hover .juris-marquee-track,
+.juris-marquee-wrap:focus-within .juris-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Architectural reveal animation */
+@keyframes juris-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: juris-rise var(--duration-reveal) var(--ease-out) both;
+}
+
+.animate-rise-delay-1 {
+  animation: juris-rise var(--duration-reveal) var(--ease-out) 90ms both;
+}
+
+.animate-rise-delay-2 {
+  animation: juris-rise var(--duration-reveal) var(--ease-out) 180ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .juris-marquee-track {
+    animation: none !important;
+  }
+  .animate-rise,
+  .animate-rise-delay-1,
+  .animate-rise-delay-2 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -128,7 +228,7 @@
   }
 }
 
-/* Institutional Letterhead Print Stylesheet — White Paper + Preserved Theme Colors */
+/* Institutional Letterhead Print Stylesheet — White Paper + Legal Navy & Olive */
 @media print {
   * {
     -webkit-print-color-adjust: exact !important;
@@ -139,7 +239,7 @@
   }
   body {
     background: #ffffff !important;
-    color: #0F172A !important;
+    color: #171713 !important;
     font-size: 10.5pt !important;
     line-height: 1.55 !important;
   }
@@ -150,7 +250,7 @@
   }
   .print-container {
     background: #ffffff !important;
-    color: #0F172A !important;
+    color: #171713 !important;
     box-shadow: none !important;
     border: none !important;
     padding: 0.25in !important;
@@ -158,58 +258,49 @@
     max-width: 100% !important;
   }
   .print-letterhead-banner {
-    background-color: #1E3A8A !important;
-    color: #FFFFFF !important;
-    border-bottom: 3px solid #EA580C !important;
+    background-color: #101E33 !important;
+    color: #F6F1E7 !important;
+    border-bottom: 3px solid #7A7D2E !important;
     padding: 18px 22px !important;
-    border-radius: 6px !important;
+    border-radius: 2px !important;
   }
   .print-letterhead-banner h2 {
-    color: #FFFFFF !important;
+    color: #F6F1E7 !important;
   }
   .print-letterhead-banner .print-gold {
-    color: #93C5FD !important;
+    color: #A6A84F !important;
   }
   .print-letterhead-banner .print-muted {
-    color: #E2E8F0 !important;
+    color: #D8D0BF !important;
   }
   .print-meta-box {
-    background-color: #F8FAFC !important;
-    border: 1px solid #CBD5E1 !important;
-    color: #0F172A !important;
+    background-color: #F6F1E7 !important;
+    border: 1px solid #D8D0BF !important;
+    color: #171713 !important;
   }
   .print-container h1,
   .print-container h3 {
-    color: #0F172A !important;
+    color: #101E33 !important;
   }
   .print-container h2:not(.print-letterhead-banner h2) {
-    color: #1E3A8A !important;
-    border-color: #E2E8F0 !important;
+    color: #101E33 !important;
+    border-color: #D8D0BF !important;
   }
   .print-container p,
   .print-container li,
   .print-container td {
-    color: #334155 !important;
+    color: #171713 !important;
   }
   .print-container strong {
-    color: #0F172A !important;
+    color: #101E33 !important;
   }
   .print-container table thead {
-    background-color: #1E3A8A !important;
-    color: #FFFFFF !important;
-  }
-  .print-container table tbody {
-    background-color: #FFFFFF !important;
-  }
-  .print-container table th {
-    color: #2563EB !important;
+    background-color: #101E33 !important;
+    color: #F6F1E7 !important;
   }
   .print-container blockquote {
-    background-color: #FAF7F2 !important;
-    border-left: 3px solid #2563EB !important;
-    color: #3F3F46 !important;
-  }
-  .page-break {
-    page-break-before: always;
+    background-color: #F6F1E7 !important;
+    border-left: 3px solid #7A7D2E !important;
+    color: #171713 !important;
   }
 }

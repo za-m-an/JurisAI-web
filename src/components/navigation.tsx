@@ -21,9 +21,11 @@ export default function Navigation() {
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [loading, setLoading] = useState(true);
   const menuRef = useRef<HTMLDivElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
 
   const isConsole = pathname.startsWith("/console");
 
@@ -38,11 +40,7 @@ export default function Navigation() {
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (!active) return;
-        if (data?.user) {
-          setUser(data.user);
-        } else {
-          setUser(null);
-        }
+        setUser(data?.user || null);
       })
       .catch(() => {
         if (active) setUser(null);
@@ -57,20 +55,40 @@ export default function Navigation() {
   }, [pathname, isConsole]);
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setMenuOpen(false);
       }
     }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        if (drawerOpen) {
+          setDrawerOpen(false);
+          menuBtnRef.current?.focus();
+        }
+      }
+    }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [drawerOpen]);
 
   async function handleSignOut() {
     await fetch("/api/auth/logout", { method: "POST" });
     setUser(null);
     setMenuOpen(false);
-    setMobileOpen(false);
+    setDrawerOpen(false);
     router.push("/login");
   }
 
@@ -88,47 +106,55 @@ export default function Navigation() {
         .toUpperCase()
     : "U";
 
-  const navItems = [
-    { href: "/chat", label: "Copilot" },
+  const productLinks = [
     { href: "/analyze", label: "Document Analyzer" },
+    { href: "/chat", label: "Legal Copilot" },
     { href: "/lawyers", label: "Law Firms" },
-    { href: "/settings", label: "Settings" },
   ];
 
   const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`) || (href === "/analyze" && pathname.startsWith("/analyses"));
+    pathname === href ||
+    pathname.startsWith(`${href}/`) ||
+    (href === "/analyze" && pathname.startsWith("/analyses"));
 
   return (
-    <header className="sticky top-0 z-40 no-print pt-3 px-4 sm:px-6 lg:px-10">
-      <div className="max-w-[90rem] mx-auto glass-vellum rounded-xl px-4 sm:px-5 h-14 flex items-center justify-between editorial-transition">
-        <div className="flex items-center gap-8">
-          <Link
-            href={user && !isAdmin ? "/dashboard" : "/"}
-            className="flex items-center gap-3 group"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo.jpg"
-              alt="Juris AI"
-              className="w-8 h-8 rounded-lg object-cover border border-[#E2E8F0] group-hover:border-[#2563EB] editorial-transition"
-            />
-            <span className="text-lg font-bold tracking-tight text-[#0F172A]">
-              Juris AI
-            </span>
-          </Link>
+    <>
+      <header
+        className={`sticky top-0 z-40 no-print w-full editorial-transition ${
+          scrolled
+            ? "bg-[#F6F1E7]/95 backdrop-blur-md border-b border-[#D8D0BF]"
+            : "bg-[#F6F1E7]/80 border-b border-transparent"
+        }`}
+      >
+        <div className="max-w-[1440px] mx-auto px-[clamp(20px,5vw,72px)] h-16 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-10">
+            <Link
+              href={user && !isAdmin ? "/dashboard" : "/"}
+              className="flex items-center gap-3 group"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo.jpg"
+                alt="Juris AI"
+                className="w-8 h-8 rounded-[2px] object-cover border border-[#D8D0BF]"
+              />
+              <span className="text-lg font-medium tracking-tight text-[#101E33]">
+                Juris AI
+              </span>
+            </Link>
 
-          {user && !isAdmin && (
-            <nav className="hidden md:flex items-center gap-1.5">
-              {navItems.map((item) => {
+            {/* Visible product navigation on desktop (>= 1024px) */}
+            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+              {productLinks.map((item) => {
                 const active = isActive(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`px-3.5 py-2 rounded-lg text-[13px] font-semibold editorial-transition ${
+                    className={`relative py-1 text-sm editorial-transition ${
                       active
-                        ? "bg-[#2563EB] text-white"
-                        : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
+                        ? "text-[#101E33] font-medium after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[1.5px] after:bg-[#7A7D2E]"
+                        : "text-[#5C5A52] hover:text-[#101E33]"
                     }`}
                   >
                     {item.label}
@@ -136,122 +162,217 @@ export default function Navigation() {
                 );
               })}
             </nav>
-          )}
-        </div>
+          </div>
 
-        <div className="flex items-center gap-3">
-          {!loading && !user && (
-            <Link
-              href="/login"
-              className="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-[13px] font-semibold tracking-tight editorial-transition"
-            >
-              Get Started
-            </Link>
-          )}
-
-          {!loading && user && (
-            <div className="relative" ref={menuRef}>
-              <button
-                type="button"
-                onClick={() => setMenuOpen((o) => !o)}
-                className="flex items-center gap-2.5 min-h-[40px] pl-1.5 pr-3 py-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#2563EB]/50 editorial-transition"
-                aria-label="Account menu"
+          <div className="flex items-center gap-4">
+            {user && !isAdmin && (
+              <Link
+                href="/settings"
+                className={`hidden lg:inline-block text-sm editorial-transition ${
+                  pathname.startsWith("/settings")
+                    ? "text-[#101E33] font-medium underline underline-offset-4 decoration-[#7A7D2E]"
+                    : "text-[#5C5A52] hover:text-[#101E33]"
+                }`}
               >
-                {user.avatarUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={user.avatarUrl}
-                    alt={user.fullName}
-                    className="w-7 h-7 rounded-md object-cover"
-                  />
-                ) : (
-                  <span className="w-7 h-7 rounded-md bg-[#2563EB] text-white text-xs font-mono font-bold flex items-center justify-center">
-                    {initials}
-                  </span>
-                )}
-                <span className="hidden sm:inline text-xs font-semibold text-[#0F172A] max-w-[120px] truncate">
-                  {user.fullName}
-                </span>
-              </button>
+                Settings
+              </Link>
+            )}
 
-              {menuOpen && (
-                <div className="absolute right-0 mt-2 w-56 glass-vellum rounded-xl py-1.5 z-50">
-                  <div className="px-3.5 py-2.5 border-b border-[#E2E8F0]">
-                    <p className="text-xs font-semibold text-[#0F172A] truncate">{user.fullName}</p>
-                    <p className="text-xs text-[#475569] truncate">{user.email}</p>
-                    <span className="inline-block mt-1.5 text-xs font-mono px-2 py-0.5 rounded-md bg-[#E9EFF8] text-[#1E40AF] font-medium">
-                      {user.region || "BD"} · {user.subscriptionTier || "Standard"}
+            {!loading && !user && (
+              <Link
+                href="/login"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white text-sm font-semibold editorial-transition"
+              >
+                <span>Get Started</span>
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </Link>
+            )}
+
+            {!loading && user && (
+              <div className="relative" ref={menuRef}>
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen((o) => !o)}
+                  className="flex items-center gap-2.5 min-h-[44px] pl-1.5 pr-3 py-1 rounded-[4px] border border-[#D8D0BF] bg-[#FFFCF6] hover:border-[#101E33] editorial-transition"
+                  aria-label="Account menu"
+                  aria-expanded={menuOpen}
+                >
+                  {user.avatarUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={user.avatarUrl}
+                      alt={user.fullName}
+                      className="w-7 h-7 rounded-[2px] object-cover"
+                    />
+                  ) : (
+                    <span className="w-7 h-7 rounded-[2px] bg-[#101E33] text-[#F6F1E7] text-xs font-mono font-medium flex items-center justify-center">
+                      {initials}
                     </span>
-                  </div>
-                  <Link
-                    href="/settings/profile"
-                    onClick={() => setMenuOpen(false)}
-                    className="block px-3.5 py-2 text-xs text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
-                  >
-                    Profile &amp; Avatar
-                  </Link>
-                  <Link
-                    href="/settings/subscription"
-                    onClick={() => setMenuOpen(false)}
-                    className="block px-3.5 py-2 text-xs text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
-                  >
-                    Subscription
-                  </Link>
-                  <Link
-                    href="/settings"
-                    onClick={() => setMenuOpen(false)}
-                    className="block px-3.5 py-2 text-xs text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
-                  >
-                    All Settings
-                  </Link>
-                  <div className="border-t border-[#E2E8F0] mt-1 pt-1">
-                    <button
-                      type="button"
-                      onClick={handleSignOut}
-                      className="w-full text-left px-3.5 py-2 text-xs text-[#DC2626] hover:bg-[#FEF2F2] font-semibold"
-                    >
-                      Sign Out
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
+                  )}
+                  <span className="hidden sm:inline text-xs font-medium text-[#171713] max-w-[120px] truncate">
+                    {user.fullName}
+                  </span>
+                </button>
 
-          {user && !isAdmin && (
+                {menuOpen && (
+                  <div className="absolute right-0 mt-2 w-60 bg-[#FFFCF6] border border-[#D8D0BF] rounded-[4px] shadow-[0_18px_50px_rgba(16,30,51,0.12)] py-1.5 z-50">
+                    <div className="px-4 py-2.5 border-b border-[#D8D0BF]">
+                      <p className="text-xs font-medium text-[#101E33] truncate">{user.fullName}</p>
+                      <p className="text-xs text-[#5C5A52] truncate">{user.email}</p>
+                      <span className="inline-block mt-1.5 text-[11px] font-mono uppercase tracking-[0.12em] px-2 py-0.5 rounded-full border border-[#D8D0BF] bg-[#EFE7D8] text-[#101E33]">
+                        {user.region || "BD"} · {user.subscriptionTier || "Standard"}
+                      </span>
+                    </div>
+                    <Link
+                      href="/dashboard"
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-4 py-2 text-xs text-[#171713] hover:bg-[#EFE7D8]"
+                    >
+                      Chambers Overview
+                    </Link>
+                    <Link
+                      href="/settings/profile"
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-4 py-2 text-xs text-[#171713] hover:bg-[#EFE7D8]"
+                    >
+                      Profile &amp; Preferences
+                    </Link>
+                    <Link
+                      href="/settings/subscription"
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-4 py-2 text-xs text-[#171713] hover:bg-[#EFE7D8]"
+                    >
+                      Billing &amp; Usage
+                    </Link>
+                    <Link
+                      href="/settings"
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-4 py-2 text-xs text-[#171713] hover:bg-[#EFE7D8]"
+                    >
+                      All Settings
+                    </Link>
+                    <div className="border-t border-[#D8D0BF] mt-1 pt-1">
+                      <button
+                        type="button"
+                        onClick={handleSignOut}
+                        className="w-full text-left px-4 py-2 text-xs text-[#B42318] hover:bg-[#FEF3F2] font-medium"
+                      >
+                        Sign Out
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Mobile / Tablet Menu Button (< 1024px) */}
             <button
+              ref={menuBtnRef}
               type="button"
-              onClick={() => setMobileOpen((o) => !o)}
-              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] editorial-transition"
-              aria-label="Toggle navigation"
-              aria-expanded={mobileOpen}
+              onClick={() => setDrawerOpen(true)}
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[4px] border border-[#D8D0BF] text-[#101E33] hover:bg-[#EFE7D8] editorial-transition"
+              aria-label="Open navigation menu"
+              aria-expanded={drawerOpen}
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d={mobileOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             </button>
-          )}
+          </div>
         </div>
-      </div>
+      </header>
 
-      {mobileOpen && user && !isAdmin && (
-        <div className="md:hidden max-w-[90rem] mx-auto mt-2 glass-vellum rounded-xl p-2 space-y-1.5">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className={`flex items-center min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm font-semibold editorial-transition ${
-                isActive(item.href)
-                  ? "bg-[#2563EB] text-white"
-                  : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+      {/* Full-Height Navy Editorial Drawer */}
+      {drawerOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Site navigation">
+          <div
+            className="fixed inset-0 bg-[#101E33]/60 backdrop-blur-sm"
+            onClick={() => {
+              setDrawerOpen(false);
+              menuBtnRef.current?.focus();
+            }}
+          />
+          <div className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[#101E33] text-[#F6F1E7] border-l border-[#1B2F4D] flex flex-col justify-between p-6 overflow-y-auto">
+            <div className="space-y-8">
+              <div className="flex items-center justify-between pb-4 border-b border-[#F6F1E7]/15">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A6A84F]">
+                  Juris AI Navigation
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerOpen(false);
+                    menuBtnRef.current?.focus();
+                  }}
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[4px] border border-[#F6F1E7]/20 text-[#F6F1E7] hover:bg-[#1B2F4D]"
+                  aria-label="Close navigation menu"
+                >
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <nav className="divide-y divide-[#F6F1E7]/15">
+                {productLinks.map((item, idx) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setDrawerOpen(false)}
+                    className="flex items-center justify-between py-4 text-2xl font-light text-[#F6F1E7] hover:text-[#A6A84F] editorial-transition"
+                  >
+                    <span>{item.label}</span>
+                    <span className="font-mono text-xs text-[#A6A84F]">0{idx + 1}</span>
+                  </Link>
+                ))}
+                {user && !isAdmin && (
+                  <>
+                    <Link
+                      href="/dashboard"
+                      onClick={() => setDrawerOpen(false)}
+                      className="flex items-center justify-between py-4 text-xl font-light text-[#F6F1E7]/85 hover:text-[#F6F1E7]"
+                    >
+                      <span>Chambers Overview</span>
+                    </Link>
+                    <Link
+                      href="/settings"
+                      onClick={() => setDrawerOpen(false)}
+                      className="flex items-center justify-between py-4 text-xl font-light text-[#F6F1E7]/85 hover:text-[#F6F1E7]"
+                    >
+                      <span>Settings</span>
+                    </Link>
+                  </>
+                )}
+              </nav>
+            </div>
+
+            <div className="pt-6 border-t border-[#F6F1E7]/15 space-y-4">
+              {!user ? (
+                <Link
+                  href="/login"
+                  onClick={() => setDrawerOpen(false)}
+                  className="flex items-center justify-center gap-2 min-h-[48px] w-full rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white text-sm font-semibold"
+                >
+                  Get Started
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="flex items-center justify-center min-h-[48px] w-full rounded-[4px] border border-[#F6F1E7]/25 text-[#F6F1E7] text-sm font-medium hover:bg-[#1B2F4D]"
+                >
+                  Sign Out
+                </button>
+              )}
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F6F1E7]/50">
+                Bangladesh · United States · European Union
+              </p>
+            </div>
+          </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

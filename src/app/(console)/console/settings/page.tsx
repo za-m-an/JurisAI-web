@@ -35,7 +35,7 @@ export default function ConsoleSettingsPage() {
 
   if (loading) {
     return (
-      <div className="py-16 text-center text-xs font-mono uppercase text-[#475569]">
+      <div className="py-16 text-center text-xs font-mono uppercase text-[#5C5A52]">
         Loading Allowances...
       </div>
     );
@@ -43,17 +43,17 @@ export default function ConsoleSettingsPage() {
 
   return (
     <div className="max-w-3xl space-y-6 pb-10">
-      <div className="border-b border-[#E2E8F0] pb-5">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[#2563EB]">
+      <div className="border-b border-[#D8D0BF] pb-5">
+        <span className="text-[11px] font-mono uppercase tracking-widest text-[#5F6224]">
           Quotas &amp; Tiers
         </span>
-        <h1 className="text-3xl font-bold text-[#0F172A]">
+        <h1 className="text-3xl font-light text-[#101E33]">
           Subscription Limits
         </h1>
       </div>
 
       {message && (
-        <div className="p-3 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] text-[#047857] text-xs font-medium">
+        <div className="p-3 rounded-[4px] bg-[#F0FDF4] border border-[#BBF7D0] text-[#067647] text-xs font-medium">
           {message}
         </div>
       )}
@@ -61,7 +61,7 @@ export default function ConsoleSettingsPage() {
       <form onSubmit={handleSave} className="vellum-card rounded p-6 space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#0F172A]">
+            <label className="block text-xs font-medium text-[#101E33]">
               Individual Monthly Analyses
             </label>
             <input
@@ -70,11 +70,11 @@ export default function ConsoleSettingsPage() {
               onChange={(e) =>
                 setSettings({ ...settings, "quota.common.analyses_per_month": e.target.value })
               }
-              className="w-full px-3.5 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
+              className="w-full px-3.5 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm"
             />
           </div>
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#0F172A]">
+            <label className="block text-xs font-medium text-[#101E33]">
               Business Monthly Analyses
             </label>
             <input
@@ -83,11 +83,11 @@ export default function ConsoleSettingsPage() {
               onChange={(e) =>
                 setSettings({ ...settings, "quota.business.analyses_per_month": e.target.value })
               }
-              className="w-full px-3.5 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
+              className="w-full px-3.5 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm"
             />
           </div>
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#0F172A]">
+            <label className="block text-xs font-medium text-[#101E33]">
               Individual Daily Copilot Chats
             </label>
             <input
@@ -96,11 +96,11 @@ export default function ConsoleSettingsPage() {
               onChange={(e) =>
                 setSettings({ ...settings, "quota.common.chat_per_day": e.target.value })
               }
-              className="w-full px-3.5 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
+              className="w-full px-3.5 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm"
             />
           </div>
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#0F172A]">
+            <label className="block text-xs font-medium text-[#101E33]">
               Business Daily Copilot Chats
             </label>
             <input
@@ -109,7 +109,7 @@ export default function ConsoleSettingsPage() {
               onChange={(e) =>
                 setSettings({ ...settings, "quota.business.chat_per_day": e.target.value })
               }
-              className="w-full px-3.5 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
+              className="w-full px-3.5 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-sm"
             />
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function ConsoleSettingsPage() {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs font-medium"
+            className="px-5 py-2.5 rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white font-semibold text-xs font-medium"
           >
             Save Allowances
           </button>

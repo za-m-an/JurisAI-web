@@ -35,21 +35,21 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
 
   if (isLoginPage) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] text-[#1E293B] flex flex-col font-sans editorial-grid-bg">
-        <header className="pt-3 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto glass-vellum rounded-xl px-5 h-14 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
+      <div className="min-h-screen bg-[#F6F1E7] text-[#171713] flex flex-col font-sans">
+        <header className="bg-[#101E33] text-[#F6F1E7] border-b border-[#1B2F4D]">
+          <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)] h-16 flex items-center justify-between">
+            <div className="flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logo.jpg"
                 alt="Juris AI"
-                className="w-7 h-7 rounded-lg object-cover border border-[#E2E8F0]"
+                className="w-7 h-7 rounded-[2px] object-cover border border-[#F6F1E7]/20"
               />
-              <span className="font-bold text-base text-[#0F172A] tracking-tight">
+              <span className="font-medium text-base text-[#F6F1E7] tracking-tight">
                 Juris AI · Executive Console
               </span>
             </div>
-            <span className="text-xs font-mono text-[#2563EB] font-medium">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A6A84F]">
               Authorized Personnel Only
             </span>
           </div>
@@ -61,7 +61,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] text-[#475569] font-mono text-xs flex items-center justify-center">
+      <div className="min-h-screen bg-[#F6F1E7] text-[#5C5A52] font-mono text-xs flex items-center justify-center">
         Verifying administrative session...
       </div>
     );
@@ -78,33 +78,33 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#1E293B] font-sans flex flex-col overflow-x-hidden">
-      <header className="sticky top-0 z-40 pt-3 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto glass-vellum rounded-xl px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-5">
+    <div className="min-h-screen bg-[#F6F1E7] text-[#171713] font-sans flex flex-col overflow-x-hidden">
+      <header className="sticky top-0 z-40 bg-[#101E33] text-[#F6F1E7] border-b border-[#1B2F4D]">
+        <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)] py-3 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-8">
             <Link href="/console" className="flex items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logo.jpg"
                 alt="Juris AI"
-                className="w-7 h-7 rounded-lg object-cover border border-[#E2E8F0]"
+                className="w-7 h-7 rounded-[2px] object-cover border border-[#F6F1E7]/20"
               />
-              <span className="font-bold text-base text-[#0F172A] tracking-tight">
+              <span className="font-medium text-base text-[#F6F1E7] tracking-tight">
                 Juris AI Console
               </span>
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-5">
               {navItems.map((item) => {
                 const active = pathname === item.href;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold editorial-transition ${
+                    className={`relative py-1.5 text-xs editorial-transition ${
                       active
-                        ? "bg-[#2563EB] text-white"
-                        : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
+                        ? "text-[#F6F1E7] font-medium after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[1.5px] after:bg-[#A6A84F]"
+                        : "text-[#F6F1E7]/70 hover:text-[#F6F1E7]"
                     }`}
                   >
                     {item.label}
@@ -117,22 +117,22 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
           <button
             type="button"
             onClick={handleSignOut}
-            className="min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#DC2626] text-xs font-semibold editorial-transition"
+            className="min-h-[38px] px-4 py-1.5 rounded-[4px] border border-[#F6F1E7]/25 hover:border-[#F6F1E7] text-[#F6F1E7] text-xs font-medium editorial-transition"
           >
             Sign Out
           </button>
 
-          <nav className="lg:hidden w-full flex items-center gap-1.5 overflow-x-auto pt-1 pb-0.5">
+          <nav className="lg:hidden w-full flex items-center gap-2 overflow-x-auto pt-1 pb-0.5">
             {navItems.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`shrink-0 min-h-[38px] flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold editorial-transition ${
+                  className={`shrink-0 min-h-[38px] flex items-center px-3 py-1.5 rounded-[4px] text-xs font-medium editorial-transition ${
                     active
-                      ? "bg-[#2563EB] text-white"
-                      : "text-[#475569] bg-[#F1F5F9] hover:text-[#0F172A]"
+                      ? "bg-[#7A7D2E] text-[#F6F1E7]"
+                      : "text-[#F6F1E7]/75 border border-[#F6F1E7]/15 hover:text-[#F6F1E7]"
                   }`}
                 >
                   {item.label}
@@ -143,7 +143,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      <main className="flex-1 max-w-[1280px] w-full mx-auto px-[clamp(20px,5vw,48px)] py-8 space-y-6">
         {children}
       </main>
     </div>

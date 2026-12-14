@@ -82,7 +82,7 @@ export default function SubscriptionSettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[#475569]">
+      <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[#5C5A52]">
         Loading Subscription...
       </div>
     );
@@ -90,17 +90,17 @@ export default function SubscriptionSettingsPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-10">
-      <div className="border-b border-[#E2E8F0] pb-4">
-        <Link href="/settings" className="text-xs text-[#0F172A] hover:underline">
+      <div className="border-b border-[#D8D0BF] pb-4">
+        <Link href="/settings" className="text-xs text-[#101E33] hover:underline">
           &larr; Back to Settings
         </Link>
-        <h1 className="text-3xl font-bold text-[#0F172A] mt-1">
+        <h1 className="text-3xl font-light text-[#101E33] mt-1">
           Subscription &amp; Tier Management
         </h1>
       </div>
 
       {message && (
-        <div className="p-3.5 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] text-[#047857] text-xs font-medium">
+        <div className="p-3.5 rounded-[4px] bg-[#F0FDF4] border border-[#BBF7D0] text-[#067647] text-xs font-medium">
           {message}
         </div>
       )}
@@ -112,24 +112,24 @@ export default function SubscriptionSettingsPage() {
             <div
               key={t.id}
               className={`vellum-card rounded p-6 flex flex-col justify-between ${
-                active ? "border-[#2563EB] ring-1 ring-[#2563EB]" : ""
+                active ? "border-[#101E33] ring-1 ring-[#7A7D2E]" : ""
               }`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="font-bold text-xl font-medium text-[#0F172A]">{t.name}</h2>
+                  <h2 className="font-light text-xl font-medium text-[#101E33]">{t.name}</h2>
                   {active && (
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#E9EFF8] text-[#0F172A] font-semibold">
+                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#EFE7D8] text-[#101E33] font-semibold">
                       Active
                     </span>
                   )}
                 </div>
-                <div className="text-2xl font-semibold text-[#0F172A]">{t.price}</div>
-                <p className="text-xs text-[#2563EB] font-medium">{t.allowance}</p>
-                <ul className="space-y-2 pt-2 border-t border-[#E2E8F0] text-xs text-[#475569]">
+                <div className="text-2xl font-semibold text-[#101E33]">{t.price}</div>
+                <p className="text-xs text-[#5F6224] font-medium">{t.allowance}</p>
+                <ul className="space-y-2 pt-2 border-t border-[#D8D0BF] text-xs text-[#5C5A52]">
                   {t.features.map((f) => (
                     <li key={f} className="flex items-start gap-2">
-                      <span className="text-[#0F172A]">✓</span>
+                      <span className="text-[#101E33]">✓</span>
                       <span>{f}</span>
                     </li>
                   ))}
@@ -140,10 +140,10 @@ export default function SubscriptionSettingsPage() {
                 type="button"
                 disabled={active || saving}
                 onClick={() => handleSelectTier(t.id)}
-                className={`mt-6 w-full py-2.5 rounded-lg text-xs font-medium editorial-transition ${
+                className={`mt-6 w-full py-2.5 rounded-[4px] text-xs font-medium editorial-transition ${
                   active
-                    ? "bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] cursor-default"
-                    : "bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold"
+                    ? "bg-[#F6F1E7] border border-[#D8D0BF] text-[#5C5A52] cursor-default"
+                    : "bg-[#E85D1F] hover:bg-[#C94E18] text-white font-semibold"
                 }`}
               >
                 {active ? "Current Plan" : `Switch to ${t.name}`}

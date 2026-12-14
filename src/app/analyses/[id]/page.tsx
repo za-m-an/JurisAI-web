@@ -144,7 +144,7 @@ export default function AnalysisReportPage() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-xs font-mono uppercase tracking-wider text-[#475569]">
+        <div className="text-xs font-mono uppercase tracking-wider text-[#5C5A52]">
           Preparing Legal Memorandum...
         </div>
       </div>
@@ -154,12 +154,12 @@ export default function AnalysisReportPage() {
   if (error || !analysis) {
     return (
       <div className="max-w-2xl mx-auto vellum-card rounded p-8 text-center space-y-4">
-        <h1 className="font-bold text-2xl text-[#0F172A]">Report Unavailable</h1>
-        <p className="text-sm text-[#475569]">{error}</p>
+        <h1 className="font-light text-2xl text-[#101E33]">Report Unavailable</h1>
+        <p className="text-sm text-[#5C5A52]">{error}</p>
         <button
           type="button"
           onClick={() => router.push("/analyze")}
-          className="px-4 py-2 rounded-lg bg-[#2563EB] text-white font-semibold text-xs font-medium"
+          className="px-4 py-2 rounded-[4px] bg-[#101E33] text-[#F6F1E7] font-semibold text-xs font-medium"
         >
           Return to Document Analyzer
         </button>
@@ -211,13 +211,13 @@ export default function AnalysisReportPage() {
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-12">
       {/* Top Action Bar (Hidden in Print / PDF) */}
-      <div className="no-print glass-vellum rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="no-print glass-vellum rounded-[4px] p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="text-xs font-mono px-2.5 py-1 rounded-lg bg-[#FFFFFF]/90 border border-[#E2E8F0] text-[#0F172A] font-medium tabular-nums">
+          <span className="text-xs font-mono px-2.5 py-1 rounded-[4px] bg-[#FFFCF6]/90 border border-[#D8D0BF] text-[#101E33] font-medium tabular-nums">
             {analysis.referenceCode}
           </span>
-          <span className="text-xs text-[#475569]">
-            Governing law: <strong className="text-[#0F172A]">{primaryLaw}</strong>
+          <span className="text-xs text-[#5C5A52]">
+            Governing law: <strong className="text-[#101E33]">{primaryLaw}</strong>
           </span>
         </div>
 
@@ -225,7 +225,7 @@ export default function AnalysisReportPage() {
           <button
             type="button"
             onClick={handlePrintLetterheadPdf}
-            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] hover:bg-[#F1F5F9] text-xs font-medium text-[#0F172A] editorial-transition flex items-center gap-1.5"
+            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#FFFCF6] hover:bg-[#EFE7D8] text-xs font-medium text-[#101E33] editorial-transition flex items-center gap-1.5"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -236,7 +236,7 @@ export default function AnalysisReportPage() {
           <button
             type="button"
             onClick={handleExpandInCopilot}
-            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white font-semibold text-xs editorial-transition flex items-center gap-1.5"
+            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-[4px] bg-[#E85D1F] hover:bg-[#C94E18] text-white font-semibold text-xs editorial-transition flex items-center gap-1.5"
           >
             <span>Expand</span>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -247,7 +247,7 @@ export default function AnalysisReportPage() {
       </div>
 
       {/* Formal Institutional Letterhead Document Container */}
-      <article className="print-container vellum-card rounded-xl bg-[#FFFFFF] p-5 sm:p-8 lg:p-12 space-y-8 overflow-x-hidden">
+      <article className="print-container vellum-card rounded-[4px] bg-[#FFFCF6] p-5 sm:p-8 lg:p-12 space-y-8 overflow-x-hidden">
         {/* Institutional Letterhead Header (Visible on Screen & Print with Color) */}
         <header
           className="print-letterhead-banner border-b-2 pb-6 space-y-3"
@@ -260,13 +260,13 @@ export default function AnalysisReportPage() {
                 <img
                   src="/logo.jpg"
                   alt="Juris AI"
-                  className="w-11 h-11 rounded-sm object-cover border border-[#2563EB]/60"
+                  className="w-11 h-11 rounded-sm object-cover border border-[#101E33]/60"
                 />
                 <div>
-                  <h2 className="font-bold text-lg sm:text-xl font-bold tracking-tight text-[#0F172A]">
+                  <h2 className="font-bold text-lg sm:text-xl font-bold tracking-tight text-[#101E33]">
                     {letterhead.chamberTitle}
                   </h2>
-                  <p className="print-gold text-[11px] font-mono uppercase tracking-widest text-[#2563EB]">
+                  <p className="print-gold text-[11px] font-mono uppercase tracking-widest text-[#5F6224]">
                     {letterhead.subtitle}
                   </p>
                 </div>
@@ -275,40 +275,40 @@ export default function AnalysisReportPage() {
 
             <div className="sm:text-right space-y-1">
               <span
-                className="print-gold inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded border text-[#2563EB]"
+                className="print-gold inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded border text-[#5F6224]"
                 style={{ borderColor: "#2563EB" }}
               >
                 {letterhead.sealText}
               </span>
-              <p className="print-muted text-[11px] font-mono text-[#475569]">
+              <p className="print-muted text-[11px] font-mono text-[#5C5A52]">
                 REF: {analysis.referenceCode}
               </p>
-              <p className="print-muted text-[11px] font-mono text-[#475569]">
+              <p className="print-muted text-[11px] font-mono text-[#5C5A52]">
                 DATE: {new Date(analysis.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" })}
               </p>
             </div>
           </div>
 
-          <p className="print-muted text-[11px] text-[#475569] pt-1">
+          <p className="print-muted text-[11px] text-[#5C5A52] pt-1">
             {letterhead.authorityNote}
           </p>
         </header>
 
         {/* Client & Matter Metadata Block */}
-        <section className="print-meta-box grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded bg-[#F8FAFC] border border-[#E2E8F0] text-xs">
+        <section className="print-meta-box grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded bg-[#F6F1E7] border border-[#D8D0BF] text-xs">
           <div className="space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#475569]">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#5C5A52]">
               Prepared For
             </span>
-            <p className="font-semibold text-[#0F172A]">{user?.fullName || "Client"}</p>
-            {user?.organisation && <p className="text-[#475569]">{user.organisation}</p>}
+            <p className="font-semibold text-[#101E33]">{user?.fullName || "Client"}</p>
+            {user?.organisation && <p className="text-[#5C5A52]">{user.organisation}</p>}
           </div>
           <div className="space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#475569]">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#5C5A52]">
               Subject Matter
             </span>
-            <p className="font-semibold text-[#0F172A] break-words">{displayTitle}</p>
-            <p className="text-[#475569]">
+            <p className="font-semibold text-[#101E33] break-words">{displayTitle}</p>
+            <p className="text-[#5C5A52]">
               Governing Jurisdiction: {analysis.jurisdictions.join(", ")} · Risk Findings: {effectiveRiskCount}
             </p>
           </div>
@@ -316,10 +316,10 @@ export default function AnalysisReportPage() {
 
         {/* Executive Legal Summary */}
         <section className="space-y-2.5">
-          <h1 className="font-bold text-2xl font-medium text-[#0F172A]">
+          <h1 className="font-light text-2xl font-medium text-[#101E33]">
             Executive Legal Opinion
           </h1>
-          <p className="text-sm text-[#0F172A] leading-relaxed">
+          <p className="text-sm text-[#101E33] leading-relaxed">
             {execSummary}
           </p>
         </section>
@@ -327,11 +327,11 @@ export default function AnalysisReportPage() {
         {/* Statutory Risk Findings */}
         {risks.length > 0 && (
           <section className="space-y-4">
-            <div className="border-b border-[#E2E8F0] pb-2 flex items-center justify-between">
-              <h2 className="font-bold text-xl font-light text-[#0F172A]">
+            <div className="border-b border-[#D8D0BF] pb-2 flex items-center justify-between">
+              <h2 className="font-light text-xl font-light text-[#101E33]">
                 Statutory Risk &amp; Enforceability Findings
               </h2>
-              <span className="text-xs font-mono text-[#475569]">
+              <span className="text-xs font-mono text-[#5C5A52]">
                 {risks.length} Issues Identified
               </span>
             </div>
@@ -341,23 +341,23 @@ export default function AnalysisReportPage() {
                 const sev = (risk.severity || "medium").toLowerCase();
                 const badgeStyle =
                   sev === "high"
-                    ? "bg-[#FEF2F2] text-[#DC2626] border-[#FECACA]"
+                    ? "bg-[#FEF3F2] text-[#B42318] border-[#FECACA]"
                     : sev === "medium"
-                    ? "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]"
-                    : "bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]";
+                    ? "bg-[#FFFAEB] text-[#B54708] border-[#FDE68A]"
+                    : "bg-[#ECFDF3] text-[#067647] border-[#A7F3D0]";
                 const mitigationText = risk.mitigation_clause || risk.mitigation;
 
                 return (
                   <div
                     key={idx}
-                    className="p-5 rounded border border-[#E2E8F0] bg-[#F8FAFC] space-y-3 break-inside-avoid"
+                    className="p-5 rounded border border-[#D8D0BF] bg-[#F6F1E7] space-y-3 break-inside-avoid"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="space-y-0.5">
-                        <span className="text-[11px] font-mono uppercase tracking-wider text-[#2563EB]">
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-[#5F6224]">
                           Finding 0{idx + 1} {risk.clause_reference ? `· ${risk.clause_reference}` : ""}
                         </span>
-                        <h3 className="font-bold text-lg font-light text-[#0F172A]">
+                        <h3 className="font-bold text-lg font-light text-[#101E33]">
                           {risk.issue || risk.title || `Contractual Risk Vector ${idx + 1}`}
                         </h3>
                       </div>
@@ -367,7 +367,7 @@ export default function AnalysisReportPage() {
                     </div>
 
                     {risk.why_non_obvious && (
-                      <p className="text-sm text-[#475569] leading-relaxed">
+                      <p className="text-sm text-[#5C5A52] leading-relaxed">
                         {risk.why_non_obvious}
                       </p>
                     )}
@@ -377,7 +377,7 @@ export default function AnalysisReportPage() {
                         {risk.citations.map((cit, cIdx) => (
                           <span
                             key={cIdx}
-                            className="text-[11px] font-mono px-2.5 py-1 rounded bg-[#FFFFFF] border border-[#E2E8F0] text-[#0F172A]"
+                            className="text-[11px] font-mono px-2.5 py-1 rounded bg-[#FFFCF6] border border-[#D8D0BF] text-[#101E33]"
                           >
                             {cit.source || cit.citation || "Statutory Authority"}
                           </span>
@@ -386,20 +386,20 @@ export default function AnalysisReportPage() {
                     )}
 
                     {mitigationText && (
-                      <div className="mt-2 p-3.5 rounded bg-[#FFFFFF] border border-[#E2E8F0] space-y-2">
+                      <div className="mt-2 p-3.5 rounded bg-[#FFFCF6] border border-[#D8D0BF] space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-[#047857] font-semibold">
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-[#067647] font-semibold">
                             Recommended Replacement Clause
                           </span>
                           <button
                             type="button"
                             onClick={() => copyClause(mitigationText, idx)}
-                            className="no-print text-[11px] font-medium text-[#0F172A] hover:underline"
+                            className="no-print text-[11px] font-medium text-[#101E33] hover:underline"
                           >
                             {copiedIdx === idx ? "Copied" : "Copy Clause"}
                           </button>
                         </div>
-                        <p className="text-xs text-[#0F172A] font-mono leading-relaxed">
+                        <p className="text-xs text-[#101E33] font-mono leading-relaxed">
                           {mitigationText}
                         </p>
                       </div>
@@ -413,45 +413,45 @@ export default function AnalysisReportPage() {
 
         {/* Full Rendered Markdown Memorandum */}
         {cleanMemo && (
-          <section className="space-y-4 pt-4 border-t border-[#E2E8F0]">
+          <section className="space-y-4 pt-4 border-t border-[#D8D0BF]">
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
                 h1: ({ children }) => (
-                  <h1 className="font-bold text-2xl sm:text-3xl font-light text-[#0F172A] border-b border-[#E2E8F0] pb-2.5 mt-6 mb-4">
+                  <h1 className="font-light text-2xl sm:text-3xl font-light text-[#101E33] border-b border-[#D8D0BF] pb-2.5 mt-6 mb-4">
                     {children}
                   </h1>
                 ),
                 h2: ({ children }) => (
-                  <h2 className="font-bold text-xl sm:text-2xl font-light text-[#2563EB] mt-7 mb-3 pt-2 border-t border-[#E2E8F0]">
+                  <h2 className="font-light text-xl sm:text-2xl font-light text-[#5F6224] mt-7 mb-3 pt-2 border-t border-[#D8D0BF]">
                     {children}
                   </h2>
                 ),
                 h3: ({ children }) => (
-                  <h3 className="font-bold text-lg font-normal text-[#0F172A] mt-5 mb-2">
+                  <h3 className="font-bold text-lg font-normal text-[#101E33] mt-5 mb-2">
                     {children}
                   </h3>
                 ),
                 h4: ({ children }) => (
-                  <h4 className="text-sm font-semibold text-[#2563EB] uppercase tracking-wider mt-4 mb-1.5 font-mono">
+                  <h4 className="text-sm font-semibold text-[#5F6224] uppercase tracking-wider mt-4 mb-1.5 font-mono">
                     {children}
                   </h4>
                 ),
                 p: ({ children }) => (
-                  <p className="text-sm text-[#0F172A]/90 leading-relaxed mb-3.5">
+                  <p className="text-sm text-[#101E33]/90 leading-relaxed mb-3.5">
                     {children}
                   </p>
                 ),
                 strong: ({ children }) => (
-                  <strong className="font-semibold text-[#0F172A]">{children}</strong>
+                  <strong className="font-semibold text-[#101E33]">{children}</strong>
                 ),
                 ul: ({ children }) => (
-                  <ul className="list-disc pl-5 space-y-2 mb-4 text-sm text-[#475569]">
+                  <ul className="list-disc pl-5 space-y-2 mb-4 text-sm text-[#5C5A52]">
                     {children}
                   </ul>
                 ),
                 ol: ({ children }) => (
-                  <ol className="list-decimal pl-5 space-y-2 mb-4 text-sm text-[#475569]">
+                  <ol className="list-decimal pl-5 space-y-2 mb-4 text-sm text-[#5C5A52]">
                     {children}
                   </ol>
                 ),
@@ -459,41 +459,41 @@ export default function AnalysisReportPage() {
                   <li className="leading-relaxed">{children}</li>
                 ),
                 blockquote: ({ children }) => (
-                  <blockquote className="border-l-2 border-[#2563EB] bg-[#F8FAFC] pl-4 pr-3 py-2.5 my-4 rounded-r text-xs sm:text-sm text-[#475569] italic">
+                  <blockquote className="border-l-2 border-[#101E33] bg-[#F6F1E7] pl-4 pr-3 py-2.5 my-4 rounded-r text-xs sm:text-sm text-[#5C5A52] italic">
                     {children}
                   </blockquote>
                 ),
-                hr: () => <hr className="border-[#E2E8F0] my-6" />,
+                hr: () => <hr className="border-[#D8D0BF] my-6" />,
                 code: ({ children }) => (
-                  <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] text-[#2563EB]">
+                  <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F6F1E7] border border-[#D8D0BF] text-[#5F6224]">
                     {children}
                   </code>
                 ),
                 table: ({ children }) => (
-                  <div className="overflow-x-auto my-5 rounded border border-[#E2E8F0]">
+                  <div className="overflow-x-auto my-5 rounded border border-[#D8D0BF]">
                     <table className="w-full text-left border-collapse text-xs sm:text-sm">
                       {children}
                     </table>
                   </div>
                 ),
                 thead: ({ children }) => (
-                  <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[11px] font-mono uppercase tracking-wider text-[#2563EB]">
+                  <thead className="bg-[#F6F1E7] border-b border-[#D8D0BF] text-[11px] font-mono uppercase tracking-wider text-[#5F6224]">
                     {children}
                   </thead>
                 ),
                 tbody: ({ children }) => (
-                  <tbody className="divide-y divide-[#E2E8F0] bg-[#FFFFFF]">
+                  <tbody className="divide-y divide-[#D8D0BF] bg-[#FFFCF6]">
                     {children}
                   </tbody>
                 ),
                 tr: ({ children }) => (
-                  <tr className="hover:bg-[#F1F5F9]/50 editorial-transition">{children}</tr>
+                  <tr className="hover:bg-[#EFE7D8]/50 editorial-transition">{children}</tr>
                 ),
                 th: ({ children }) => (
                   <th className="py-2.5 px-4 font-semibold">{children}</th>
                 ),
                 td: ({ children }) => (
-                  <td className="py-2.5 px-4 text-[#0F172A]/90 align-top">{children}</td>
+                  <td className="py-2.5 px-4 text-[#101E33]/90 align-top">{children}</td>
                 ),
               }}
             >
@@ -503,9 +503,9 @@ export default function AnalysisReportPage() {
         )}
 
         {/* Institutional Attestation Footer */}
-        <footer className="pt-8 mt-8 border-t border-[#E2E8F0] flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 text-xs text-[#475569]">
+        <footer className="pt-8 mt-8 border-t border-[#D8D0BF] flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 text-xs text-[#5C5A52]">
           <div className="space-y-1">
-            <p className="font-semibold text-[#0F172A]">
+            <p className="font-semibold text-[#101E33]">
               Issued by Juris AI Statutory Advisory Chambers
             </p>
             <p>
@@ -513,8 +513,8 @@ export default function AnalysisReportPage() {
             </p>
           </div>
           <div className="sm:text-right">
-            <div className="w-48 border-b border-[#93C5FD] mb-1.5" />
-            <p className="text-[11px] font-mono uppercase tracking-wider text-[#475569]">
+            <div className="w-48 border-b border-[#D8D0BF] mb-1.5" />
+            <p className="text-[11px] font-mono uppercase tracking-wider text-[#5C5A52]">
               Authenticated Legal Memorandum
             </p>
           </div>
@@ -524,19 +524,19 @@ export default function AnalysisReportPage() {
       {/* AI-Suggested Counsel Panel (Screen Only) */}
       {suggestedFirms.length > 0 && (
         <section className="no-print vellum-card rounded p-6 sm:p-8 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8D0BF] pb-4">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#2563EB]">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#5F6224]">
                 AI Counsel Matching
               </span>
-              <h2 className="font-bold text-xl font-medium text-[#0F172A]">
+              <h2 className="font-light text-xl font-medium text-[#101E33]">
                 Recommended Lawyers &amp; Firms for This Matter
               </h2>
             </div>
             <button
               type="button"
               onClick={() => router.push("/lawyers")}
-              className="text-xs font-medium text-[#0F172A] hover:underline"
+              className="text-xs font-medium text-[#101E33] hover:underline"
             >
               View Full Directory &rarr;
             </button>
@@ -544,20 +544,20 @@ export default function AnalysisReportPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {suggestedFirms.map((f) => (
-              <div key={f.id} className="p-4 rounded border border-[#E2E8F0] bg-[#F8FAFC] space-y-2">
+              <div key={f.id} className="p-4 rounded border border-[#D8D0BF] bg-[#F6F1E7] space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="font-bold text-base font-medium text-[#0F172A]">{f.name}</h3>
-                    <p className="text-xs text-[#0F172A]">{f.leadCounsel}</p>
+                    <h3 className="font-bold text-base font-medium text-[#101E33]">{f.name}</h3>
+                    <p className="text-xs text-[#101E33]">{f.leadCounsel}</p>
                   </div>
-                  <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#E2E8F0] text-[#0F172A]">
+                  <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[#FFFCF6] border border-[#D8D0BF] text-[#101E33]">
                     {f.aiRating}/100
                   </span>
                 </div>
-                <p className="text-[11px] text-[#475569]">
+                <p className="text-[11px] text-[#5C5A52]">
                   {f.experienceYears} yrs experience · {(f.specialties || []).join(" · ")}
                 </p>
-                <p className="text-[11px] text-[#475569]">
+                <p className="text-[11px] text-[#5C5A52]">
                   {f.contact?.phone} · {f.contact?.email}
                 </p>
               </div>

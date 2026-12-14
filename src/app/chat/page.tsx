@@ -246,7 +246,7 @@ function CopilotContent() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-xs font-mono uppercase tracking-wider text-[#475569]">
+        <div className="text-xs font-mono uppercase tracking-wider text-[#5C5A52]">
           Preparing Legal Copilot...
         </div>
       </div>
@@ -258,14 +258,14 @@ function CopilotContent() {
       {/* Sidebar: Past Consultations */}
       <aside className="lg:col-span-3 vellum-card rounded p-4 flex flex-col justify-between overflow-hidden">
         <div className="space-y-4 overflow-hidden flex flex-col">
-          <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
-            <h2 className="font-bold text-lg font-medium text-[#0F172A]">
+          <div className="flex items-center justify-between pb-3 border-b border-[#D8D0BF]">
+            <h2 className="font-bold text-lg font-medium text-[#101E33]">
               Consultations
             </h2>
             <button
               type="button"
               onClick={handleNewConsultation}
-              className="px-2.5 py-1 rounded-md bg-[#2563EB] text-white font-semibold text-[11px] font-medium hover:bg-[#222729] editorial-transition"
+              className="px-2.5 py-1 rounded-md bg-[#101E33] text-[#F6F1E7] font-semibold text-[11px] font-medium hover:bg-[#222729] editorial-transition"
             >
               + New
             </button>
@@ -273,7 +273,7 @@ function CopilotContent() {
 
           <div className="flex-1 overflow-y-auto space-y-1.5 pr-1">
             {conversations.length === 0 ? (
-              <p className="text-xs text-[#475569] py-4 text-center">
+              <p className="text-xs text-[#5C5A52] py-4 text-center">
                 No prior consultations yet.
               </p>
             ) : (
@@ -282,14 +282,14 @@ function CopilotContent() {
                   key={c.id}
                   type="button"
                   onClick={() => handleSelectConversation(c.id)}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg text-xs editorial-transition border ${
+                  className={`w-full text-left px-3 py-2.5 rounded-[4px] text-xs editorial-transition border ${
                     activeConvId === c.id
-                      ? "bg-[#E9EFF8] border-[#BFDBFE] text-[#0F172A] font-semibold"
-                      : "bg-transparent border-transparent text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                      ? "bg-[#EFE7D8] border-[#D8D0BF] text-[#101E33] font-semibold"
+                      : "bg-transparent border-transparent text-[#5C5A52] hover:bg-[#EFE7D8] hover:text-[#101E33]"
                   }`}
                 >
                   <div className="truncate">{c.title}</div>
-                  <div className="text-[10px] text-[#475569] mt-0.5">
+                  <div className="text-[10px] text-[#5C5A52] mt-0.5">
                     {new Date(c.updatedAt).toLocaleDateString()}
                   </div>
                 </button>
@@ -298,14 +298,14 @@ function CopilotContent() {
           </div>
         </div>
 
-        <div className="pt-3 border-t border-[#E2E8F0] space-y-1.5">
-          <label className="block text-[10px] font-mono uppercase tracking-wider text-[#475569]">
+        <div className="pt-3 border-t border-[#D8D0BF] space-y-1.5">
+          <label className="block text-[10px] font-mono uppercase tracking-wider text-[#5C5A52]">
             Governing Law Scope
           </label>
           <select
             value={jurisdiction}
             onChange={(e) => setJurisdiction(e.target.value as "BD" | "US" | "EU")}
-            className="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-medium text-[#0F172A]"
+            className="w-full px-3 py-2 rounded-[4px] border border-[#D8D0BF] bg-[#F6F1E7] text-xs font-medium text-[#101E33]"
           >
             <option value="BD">Bangladesh (BD)</option>
             <option value="US">United States (US)</option>
@@ -317,18 +317,18 @@ function CopilotContent() {
       {/* Main Copilot Chat Area — Strictly Chat Only, Zero File Uploads */}
       <section className="lg:col-span-9 vellum-card rounded flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#E2E8F0] bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-6 py-4 border-b border-[#D8D0BF] bg-[#F6F1E7] flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#2563EB]">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#5F6224]">
               Legal Advisory Assistant
             </span>
-            <h1 className="font-bold text-xl font-medium text-[#0F172A]">
+            <h1 className="font-light text-xl font-medium text-[#101E33]">
               Juris AI Copilot
             </h1>
           </div>
 
           {linkedAnalysis && (
-            <div className="px-3 py-1.5 rounded-lg bg-[#E9EFF8] border border-[#DBEAFE] text-xs text-[#0F172A] flex items-center gap-2">
+            <div className="px-3 py-1.5 rounded-[4px] bg-[#EFE7D8] border border-[#D8D0BF] text-xs text-[#101E33] flex items-center gap-2">
               <span className="font-mono text-[10px] font-semibold">
                 {linkedAnalysis.referenceCode}
               </span>
@@ -343,13 +343,13 @@ function CopilotContent() {
         <div className="flex-1 overflow-y-auto p-6 space-y-5">
           {messages.length === 0 && (
             <div className="h-full flex flex-col items-center justify-center text-center max-w-md mx-auto space-y-3">
-              <div className="w-10 h-10 rounded bg-[#E9EFF8] text-[#0F172A] flex items-center justify-center font-bold font-bold text-lg">
+              <div className="w-10 h-10 rounded bg-[#EFE7D8] text-[#101E33] flex items-center justify-center font-bold font-bold text-lg">
                 J
               </div>
-              <h2 className="font-bold text-xl font-medium text-[#0F172A]">
+              <h2 className="font-light text-xl font-medium text-[#101E33]">
                 Ask for Legal Counsel
               </h2>
-              <p className="text-xs text-[#475569] leading-relaxed">
+              <p className="text-xs text-[#5C5A52] leading-relaxed">
                 Discuss statutory rights, dispute strategies, enforceability questions,
                 or expand an analyzed contract report to determine your best next decision.
               </p>
@@ -364,8 +364,8 @@ function CopilotContent() {
               <div
                 className={`max-w-[85%] rounded px-5 py-4 text-sm leading-relaxed ${
                   m.role === "user"
-                    ? "bg-[#2563EB] text-white font-semibold whitespace-pre-wrap"
-                    : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A]"
+                    ? "bg-[#101E33] text-[#F6F1E7] font-semibold whitespace-pre-wrap"
+                    : "bg-[#F6F1E7] border border-[#D8D0BF] text-[#101E33]"
                 }`}
               >
                 {m.role === "user" ? (
@@ -375,69 +375,69 @@ function CopilotContent() {
                     remarkPlugins={[remarkGfm]}
                     components={{
                       h1: ({ children }) => (
-                        <h1 className="font-bold text-xl sm:text-2xl font-light text-[#0F172A] border-b border-[#E2E8F0] pb-2 mt-4 mb-3 first:mt-0">
+                        <h1 className="font-light text-xl sm:text-2xl font-light text-[#101E33] border-b border-[#D8D0BF] pb-2 mt-4 mb-3 first:mt-0">
                           {children}
                         </h1>
                       ),
                       h2: ({ children }) => (
-                        <h2 className="font-bold text-lg sm:text-xl font-light text-[#2563EB] mt-5 mb-2.5 pt-2 border-t border-[#E2E8F0] first:mt-0 first:border-t-0 first:pt-0">
+                        <h2 className="font-bold text-lg sm:text-xl font-light text-[#5F6224] mt-5 mb-2.5 pt-2 border-t border-[#D8D0BF] first:mt-0 first:border-t-0 first:pt-0">
                           {children}
                         </h2>
                       ),
                       h3: ({ children }) => (
-                        <h3 className="font-bold text-base font-normal text-[#0F172A] mt-4 mb-1.5">
+                        <h3 className="font-bold text-base font-normal text-[#101E33] mt-4 mb-1.5">
                           {children}
                         </h3>
                       ),
                       p: ({ children }) => (
-                        <p className="text-sm text-[#0F172A]/90 leading-relaxed mb-3 last:mb-0">
+                        <p className="text-sm text-[#101E33]/90 leading-relaxed mb-3 last:mb-0">
                           {children}
                         </p>
                       ),
                       strong: ({ children }) => (
-                        <strong className="font-semibold text-[#0F172A]">{children}</strong>
+                        <strong className="font-semibold text-[#101E33]">{children}</strong>
                       ),
                       ul: ({ children }) => (
-                        <ul className="list-disc pl-5 space-y-1.5 mb-3 text-sm text-[#475569]">
+                        <ul className="list-disc pl-5 space-y-1.5 mb-3 text-sm text-[#5C5A52]">
                           {children}
                         </ul>
                       ),
                       ol: ({ children }) => (
-                        <ol className="list-decimal pl-5 space-y-1.5 mb-3 text-sm text-[#475569]">
+                        <ol className="list-decimal pl-5 space-y-1.5 mb-3 text-sm text-[#5C5A52]">
                           {children}
                         </ol>
                       ),
                       li: ({ children }) => <li className="leading-relaxed">{children}</li>,
                       blockquote: ({ children }) => (
-                        <blockquote className="border-l-2 border-[#2563EB] bg-[#FFFFFF] pl-3.5 pr-3 py-2 my-3 rounded-r text-xs sm:text-sm text-[#475569] italic">
+                        <blockquote className="border-l-2 border-[#101E33] bg-[#FFFCF6] pl-3.5 pr-3 py-2 my-3 rounded-r text-xs sm:text-sm text-[#5C5A52] italic">
                           {children}
                         </blockquote>
                       ),
-                      hr: () => <hr className="border-[#E2E8F0] my-4" />,
+                      hr: () => <hr className="border-[#D8D0BF] my-4" />,
                       code: ({ children }) => (
-                        <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-[#FFFFFF] border border-[#E2E8F0] text-[#2563EB]">
+                        <code className="font-mono text-xs px-1.5 py-0.5 rounded bg-[#FFFCF6] border border-[#D8D0BF] text-[#5F6224]">
                           {children}
                         </code>
                       ),
                       table: ({ children }) => (
-                        <div className="overflow-x-auto my-4 rounded border border-[#E2E8F0]">
+                        <div className="overflow-x-auto my-4 rounded border border-[#D8D0BF]">
                           <table className="w-full text-left border-collapse text-xs">
                             {children}
                           </table>
                         </div>
                       ),
                       thead: ({ children }) => (
-                        <thead className="bg-[#FFFFFF] border-b border-[#E2E8F0] text-[10px] font-mono uppercase tracking-wider text-[#2563EB]">
+                        <thead className="bg-[#FFFCF6] border-b border-[#D8D0BF] text-[10px] font-mono uppercase tracking-wider text-[#5F6224]">
                           {children}
                         </thead>
                       ),
                       tbody: ({ children }) => (
-                        <tbody className="divide-y divide-[#E2E8F0] bg-[#F8FAFC]">
+                        <tbody className="divide-y divide-[#D8D0BF] bg-[#F6F1E7]">
                           {children}
                         </tbody>
                       ),
                       th: ({ children }) => <th className="py-2 px-3 font-semibold">{children}</th>,
-                      td: ({ children }) => <td className="py-2 px-3 text-[#0F172A]/90 align-top">{children}</td>,
+                      td: ({ children }) => <td className="py-2 px-3 text-[#101E33]/90 align-top">{children}</td>,
                     }}
                   >
                     {m.content}
@@ -449,7 +449,7 @@ function CopilotContent() {
 
           {sending && (
             <div className="flex justify-start">
-              <div className="rounded px-5 py-3.5 bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-mono text-[#475569]">
+              <div className="rounded px-5 py-3.5 bg-[#F6F1E7] border border-[#D8D0BF] text-xs font-mono text-[#5C5A52]">
                 Formulating legal counsel...
               </div>
             </div>
@@ -460,7 +460,7 @@ function CopilotContent() {
         {/* Pure Text Input Bar (No File Upload) */}
         <form
           onSubmit={handleSend}
-          className="p-4 border-t border-[#E2E8F0] bg-[#FFFFFF] flex items-end gap-3"
+          className="p-4 border-t border-[#D8D0BF] bg-[#FFFCF6] flex items-end gap-3"
         >
           <textarea
             rows={2}
@@ -473,12 +473,12 @@ function CopilotContent() {
               }
             }}
             placeholder="Ask about statutory remedies, contract enforceability, or strategic next steps..."
-            className="flex-1 resize-none px-4 py-2.5 rounded border border-[#E2E8F0] bg-[#F8FAFC] text-sm text-[#0F172A] placeholder:text-[#475569] focus:outline-none focus:border-[#2563EB] focus:bg-[#FFFFFF] editorial-transition"
+            className="flex-1 resize-none px-4 py-2.5 rounded border border-[#D8D0BF] bg-[#F6F1E7] text-sm text-[#101E33] placeholder:text-[#5C5A52] focus:outline-none focus:border-[#101E33] focus:bg-[#FFFCF6] editorial-transition"
           />
           <button
             type="submit"
             disabled={!input.trim() || sending}
-            className="px-5 py-3 rounded bg-[#121719] hover:bg-[#222729] disabled:opacity-50 text-[#0F172A] text-xs font-medium editorial-transition shrink-0"
+            className="px-5 py-3 rounded bg-[#121719] hover:bg-[#222729] disabled:opacity-50 text-[#101E33] text-xs font-medium editorial-transition shrink-0"
           >
             Send
           </button>
@@ -493,7 +493,7 @@ export default function CopilotPage() {
     <Suspense
       fallback={
         <div className="min-h-[60vh] flex items-center justify-center">
-          <div className="text-xs font-mono uppercase tracking-wider text-[#475569]">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#5C5A52]">
             Preparing Legal Copilot...
           </div>
         </div>
