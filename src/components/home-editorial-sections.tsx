@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { IMAGES } from "@/lib/images";
 
 interface SampleMemo {
   id: string;
@@ -271,50 +272,16 @@ export function FeaturedMemorandaCarousel() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="bg-[var(--bg-deep)] border border-[var(--line)] p-4 sm:p-6 rounded-[2px]">
-              <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[2px] p-5 sm:p-7 space-y-5 shadow-[0_18px_46px_var(--shadow)]">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--line)]">
-                  <span className="font-mono text-xs text-[var(--text-secondary)] tabular-nums">
-                    SAMPLE REF: {current.id}
-                  </span>
-                  <span className="text-xs font-medium uppercase tracking-[0.24em] px-2.5 py-0.5 rounded-[2px] bg-[var(--verified-bg)] text-[var(--verified-text)] border border-[var(--verified-text)]/25">
-                    Citation-linked
-                  </span>
-                </div>
-
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-medium text-[var(--text)]">
-                      {current.clauseRef} — {current.clauseTitle}
-                    </span>
-                    <span
-                      className={`text-xs font-medium uppercase tracking-[0.24em] px-2.5 py-0.5 rounded-[2px] font-semibold ${
-                        current.severity === "High risk"
-                          ? "bg-[var(--risk-high-bg)] text-[var(--risk-high-text)] border border-[var(--risk-high-text)]/25"
-                          : "bg-[var(--risk-moderate-bg)] text-[var(--risk-moderate-text)] border border-[var(--risk-moderate-text)]/25"
-                      }`}
-                    >
-                      {current.severity}
-                    </span>
-                  </div>
-
-                  <p className="font-mono text-xs text-[var(--olive)]">
-                    Statutory reference: {current.citation}
-                  </p>
-
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                    {current.summary}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
-                  <span>Formal memorandum format</span>
-                  <span className="font-mono text-[var(--text-secondary)]">Illustrative sample</span>
-                </div>
-              </div>
+          <figure className="lg:col-span-6">
+            <div className="border border-[var(--line-strong)] rounded-[2px] overflow-hidden shadow-[0_18px_46px_var(--shadow)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={IMAGES.memorandum} alt={`Screenshot of the Juris AI memorandum for the sample ${current.title}`} loading="lazy" className="w-full h-auto block" />
             </div>
-          </div>
+            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+              <span>{current.clauseRef} — {current.clauseTitle}</span>
+              <span className="text-[var(--olive)]">{current.citation}</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   FeaturedMemorandaCarousel,
   JurisdictionCounselDiscovery,
-  ProofMarqueeBand,
 } from "@/components/home-editorial-sections";
 
 export default function LandingPage() {
@@ -38,6 +37,8 @@ export default function LandingPage() {
       title: "Statutory Clause Audit",
       desc: "Upload or paste contracts, select governing jurisdiction, and review clause-level risk findings and formal letterhead memoranda.",
       href: "/analyze",
+      shot: "analyzer",
+      shotAlt: "Screenshot of the Juris AI Document Analyzer",
     },
     {
       num: "02",
@@ -45,6 +46,8 @@ export default function LandingPage() {
       title: "Strategic Case Counsel",
       desc: "Expand analysis reports into a private consultation workspace for negotiation strategy, statutory remedies, and drafting options.",
       href: "/chat",
+      shot: "copilot",
+      shotAlt: "Screenshot of the Juris AI Legal Copilot consultation",
     },
     {
       num: "03",
@@ -52,6 +55,8 @@ export default function LandingPage() {
       title: "Regional Counsel Directory",
       desc: "Browse law firms and chambers by jurisdiction and practice area to prepare for qualified human counsel review.",
       href: "/lawyers",
+      shot: "lawyers",
+      shotAlt: "Screenshot of the Juris AI Law Firms and Chambers directory",
     },
   ];
 
@@ -59,13 +64,6 @@ export default function LandingPage() {
     <div className="bg-[var(--bg)] text-[var(--text)]">
       {/* HERO WITH INSET STATUTORY REPORT PROOF ARTIFACT */}
       <section className="relative overflow-hidden border-b border-[var(--line)] py-12 sm:py-16 lg:py-20">
-        <div
-          aria-hidden="true"
-          className="chapter-outline text-[clamp(72px,15vw,200px)] font-light uppercase absolute -top-2 right-[4vw] opacity-60"
-        >
-          JURIS
-        </div>
-
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] relative z-10">
           <div className="flex items-center gap-3 mb-5 animate-rise">
             <span className="w-6 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
@@ -118,92 +116,32 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Inset Sharp Statutory Report Card */}
-            <div className="lg:col-span-7">
-              <div className="bg-[var(--bg-deep)] border border-[var(--line)] p-4 sm:p-6 rounded-[2px]">
-                <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[2px] overflow-hidden shadow-[0_18px_46px_var(--shadow)]">
-                  <div className="px-5 py-3.5 border-b border-[var(--line)] bg-[var(--surface-raised)] flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs text-[var(--text-secondary)] tabular-nums">
-                      SAMPLE REF: JRS-2026-8F4A2C
-                    </span>
-                    <span className="text-xs font-medium uppercase tracking-[0.24em] px-2.5 py-0.5 rounded-[2px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--line-strong)]">
-                      BD Governing Law
-                    </span>
-                  </div>
-
-                  <div className="p-5 sm:p-6 space-y-4">
-                    <div>
-                      <h2 className="text-lg sm:text-xl font-normal text-[var(--text)] tracking-tight">
-                        Commercial Supply &amp; Distribution Agreement
-                      </h2>
-                      <p className="text-xs text-[var(--text-muted)] mt-1 font-mono tabular-nums">
-                        Sample analysis · 3 statutory risk vectors · Formal letterhead ready
-                      </p>
-                    </div>
-
-                    <div className="space-y-3">
-                      <div className="p-4 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)]">
-                        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                          <span className="text-xs font-medium text-[var(--text)] font-mono">
-                            Clause 3.1 — Post-Termination Restraint
-                          </span>
-                          <span className="text-xs font-medium uppercase tracking-[0.24em] px-2.5 py-0.5 rounded-[2px] bg-[var(--risk-high-bg)] text-[var(--risk-high-text)] border border-[var(--risk-high-text)]/25 font-semibold">
-                            High risk
-                          </span>
-                        </div>
-                        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                          Potentially void under Section 27 of the Contract Act 1872; post-termination
-                          territorial trade bans are generally unenforceable unless tied to goodwill sale.
-                        </p>
-                      </div>
-
-                      <div className="p-4 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)]">
-                        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                          <span className="text-xs font-medium text-[var(--text)] font-mono">
-                            Clause 2.3 — Stipulated Penalty Interest
-                          </span>
-                          <span className="text-xs font-medium uppercase tracking-[0.24em] px-2.5 py-0.5 rounded-[2px] bg-[var(--risk-moderate-bg)] text-[var(--risk-moderate-text)] border border-[var(--risk-moderate-text)]/25 font-semibold">
-                            Moderate
-                          </span>
-                        </div>
-                        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                          Subject to reasonable compensation limits under Section 74;
-                          punitive forfeiture clauses are subject to judicial reduction.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="inline-flex items-center gap-1.5 text-[var(--verified-text)] font-medium">
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                        Citation-linked statutory analysis
-                      </span>
-                      <span className="font-mono text-[var(--text-secondary)]">Institutional PDF export</span>
-                    </div>
-                  </div>
-                </div>
+            {/* Real memorandum screenshot */}
+            <figure className="lg:col-span-7">
+              <div className="border border-[var(--line-strong)] rounded-[2px] overflow-hidden shadow-[0_18px_46px_var(--shadow)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={IMAGES.memorandum} alt="Screenshot of a Juris AI formal legal memorandum with clause-level statutory findings" className="w-full h-auto block" />
               </div>
-            </div>
+              <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+                <span>Formal memorandum · Sample analysis</span>
+                <span className="text-[var(--olive)]">Actual Juris AI output</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
-
-      {/* PROOF MARQUEE WITH PAUSE CONTROL */}
-      <ProofMarqueeBand />
 
       {/* EDITORIAL IMAGE STRIP */}
       <section aria-label="Juris AI in practice" className="border-b border-[var(--line)]">
         <div className="grid grid-cols-1 sm:grid-cols-3">
           {[
-            { src: IMAGES.analyzer, alt: "Contract document under review on a navy desk", label: "Document Analyzer", href: "/analyze" },
-            { src: IMAGES.chambers, alt: "Quiet law chambers interior at dusk", label: "Legal Copilot", href: "/chat" },
-            { src: IMAGES.counsel, alt: "Courthouse colonnade in golden light", label: "Law Firms & Chambers", href: "/lawyers" },
+            { src: IMAGES.analyzer, alt: "Screenshot of the Juris AI Document Analyzer", label: "Document Analyzer", href: "/analyze" },
+            { src: IMAGES.copilot, alt: "Screenshot of the Juris AI Legal Copilot consultation", label: "Legal Copilot", href: "/chat" },
+            { src: IMAGES.lawyers, alt: "Screenshot of the Juris AI Law Firms and Chambers directory", label: "Law Firms & Chambers", href: "/lawyers" },
           ].map((item) => (
             <Link key={item.href} href={item.href} className="group relative block overflow-hidden border-b sm:border-b-0 sm:border-r last:border-r-0 border-[var(--line)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.src} alt={item.alt} loading="lazy" className="h-56 sm:h-64 lg:h-80 w-full object-cover editorial-transition group-hover:scale-[1.03]" />
+              <img src={item.src} alt={item.alt} loading="lazy" className="h-56 sm:h-64 lg:h-80 w-full object-cover object-top editorial-transition group-hover:scale-[1.03]" />
               <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-[var(--overlay)] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text)]">
                 {item.label}
                 <span aria-hidden="true" className="text-[var(--olive)]">→</span>
@@ -276,23 +214,15 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-4 order-first lg:order-none">
-              <div className="bg-[var(--surface)] border border-[var(--line-strong)] p-6 rounded-[2px] space-y-4">
-                <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
-                  Memorandum structure
-                </span>
-                <h3 className="text-xl font-normal text-[var(--text)]">
-                  Formal Legal Memorandum
-                </h3>
-                <ul className="space-y-2.5 text-xs text-[var(--text-secondary)] font-mono">
-                  <li className="pb-2 border-b border-[var(--line)]">01 · Executive Legal Opinion</li>
-                  <li className="pb-2 border-b border-[var(--line)]">02 · Statutory Risk Summary Table</li>
-                  <li className="pb-2 border-b border-[var(--line)]">03 · Controlling Statutory Authorities</li>
-                  <li className="pb-2 border-b border-[var(--line)]">04 · Cross-Jurisdiction Comparison</li>
-                  <li>05 · Recommended Replacement Drafting</li>
-                </ul>
+            <figure className="lg:col-span-4 order-first lg:order-none">
+              <div className="border border-[var(--line-strong)] rounded-[2px] overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={IMAGES.memorandum} alt="Screenshot of the Juris AI memorandum structure and executive legal opinion" loading="lazy" className="w-full h-80 object-cover object-top block" />
               </div>
-            </div>
+              <figcaption className="mt-3 text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+                Memorandum structure · Actual output
+              </figcaption>
+            </figure>
 
             <div className="lg:col-span-4 divide-y divide-[var(--line)]">
               <div className="py-5 first:pt-0">
@@ -330,8 +260,13 @@ export default function LandingPage() {
               <Link
                 key={card.num}
                 href={card.href}
-                className="group bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between min-h-[250px] editorial-transition"
+                className="group bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[2px] overflow-hidden flex flex-col editorial-transition"
               >
+                <span className="block border-b border-[var(--line)] overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={IMAGES[card.shot]} alt={card.shotAlt} loading="lazy" className="h-44 w-full object-cover object-top editorial-transition group-hover:scale-[1.03]" />
+                </span>
+                <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
                 <div className="space-y-3">
                   <span className="font-mono text-xs text-[var(--olive)] tracking-[0.14em]">
                     {card.num} · {card.label}
@@ -346,6 +281,7 @@ export default function LandingPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
                   </span>
+                </div>
                 </div>
               </Link>
             ))}
@@ -391,17 +327,17 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* DHAKA / SCALES EDITORIAL BAND */}
+      {/* REAL WORKSPACE SCREENSHOTS */}
       <section aria-label="Juris AI across jurisdictions" className="grid grid-cols-1 md:grid-cols-2 border-b border-[var(--line)]">
         <figure className="relative overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={IMAGES.dhaka} alt="Dhaka skyline at dusk through law office windows" loading="lazy" className="h-64 md:h-96 w-full object-cover" />
-          <figcaption className="absolute bottom-0 inset-x-0 bg-[var(--overlay)] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.24em]">Dhaka · Bangladesh</figcaption>
+          <img src={IMAGES.chambers} alt="Screenshot of the Juris AI Chambers overview workspace" loading="lazy" className="h-64 md:h-96 w-full object-cover object-top" />
+          <figcaption className="absolute bottom-0 inset-x-0 bg-[var(--overlay)] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.24em]">Chambers overview · Your workspace</figcaption>
         </figure>
         <figure className="relative overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={IMAGES.scales} alt="Brass scales of justice on a navy surface" loading="lazy" className="h-64 md:h-96 w-full object-cover" />
-          <figcaption className="absolute bottom-0 inset-x-0 bg-[var(--overlay)] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.24em]">Statutory balance · BD / US / EU</figcaption>
+          <img src={IMAGES.copilot} alt="Screenshot of a Juris AI Legal Copilot consultation" loading="lazy" className="h-64 md:h-96 w-full object-cover object-top" />
+          <figcaption className="absolute bottom-0 inset-x-0 bg-[var(--overlay)] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.24em]">Legal Copilot · Strategic counsel</figcaption>
         </figure>
       </section>
 
