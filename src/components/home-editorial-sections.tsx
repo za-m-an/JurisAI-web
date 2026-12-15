@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { IMAGES } from "@/lib/images";
 
@@ -108,65 +108,8 @@ const SAMPLE_DIRECTORY: SampleFirm[] = [
   },
 ];
 
-export function ProofMarqueeBand() {
-  const [paused, setPaused] = useState(false);
-  const [offscreen, setOffscreen] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const obs = new IntersectionObserver(
-      ([entry]) => setOffscreen(!entry.isIntersecting),
-      { threshold: 0.05 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  const marqueeText =
-    "BD · US · EU — CLAUSE-LEVEL FINDINGS — STATUTORY CITATION REFERENCES — INSTITUTIONAL PDF MEMORANDUM — REGIONAL COUNSEL DIRECTORY — ";
-
-  return (
-    <div
-      ref={wrapRef}
-      data-paused={paused || offscreen ? "true" : "false"}
-      className="bg-[var(--surface-raised)] text-[var(--text)] border-y border-[var(--line)] juris-marquee-wrap"
-    >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] py-3 flex items-center gap-4">
-        <div className="flex-1 overflow-hidden">
-          <div className="juris-marquee-track text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
-            <span className="px-4">{marqueeText}{marqueeText}</span>
-            <span className="px-4" aria-hidden="true">{marqueeText}{marqueeText}</span>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          className="shrink-0 min-h-[44px] px-3.5 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--text)] editorial-transition"
-        >
-          {paused ? "Resume" : "Pause"}
-        </button>
-      </div>
-    </div>
-  );
-}
-
 export function FeaturedMemorandaCarousel() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused) return;
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-    const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % SAMPLE_MEMORANDA.length);
-    }, 7000);
-    return () => clearInterval(timer);
-  }, [paused]);
 
   const current = SAMPLE_MEMORANDA[index];
   const prevSlide = () => setIndex((i) => (i - 1 + SAMPLE_MEMORANDA.length) % SAMPLE_MEMORANDA.length);
@@ -176,42 +119,31 @@ export function FeaturedMemorandaCarousel() {
     <section
       aria-label="Featured sample memoranda"
       className="py-16 sm:py-20 lg:py-24 bg-[var(--bg)] border-b border-[var(--line)]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)]">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-3">
             <span className="w-6 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
-            <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)] font-medium">
+            <span className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--olive)] font-medium">
               Featured sample memoranda
             </span>
           </div>
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            aria-pressed={paused}
-            className="min-h-[44px] px-3.5 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--text)] editorial-transition"
-          >
-            {paused ? "Resume rotation" : "Pause rotation"}
-          </button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface-raised)] text-xs font-medium uppercase tracking-[0.24em] text-[var(--text-secondary)]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface-raised)] text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)]">
               Sample analysis · {current.jurisdiction}
             </div>
 
-            <h2 className="text-[clamp(28px,3.8vw,48px)] font-light text-[var(--text)] leading-[1.08] tracking-[-0.025em]">
+            <h2 className="text-[clamp(28px,3.8vw,48px)] font-normal text-[var(--text)] leading-[1.08] tracking-[-0.025em]">
               {current.title}
             </h2>
 
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-xl">
-              {current.meta}
+            <p className="text-base text-[var(--text-secondary)] leading-relaxed max-w-xl">
+              {current.summary}
             </p>
+            <p className="text-sm text-[var(--text-muted)]">{current.clauseRef} · {current.clauseTitle} · {current.severity} · {current.citation}</p>
 
             <div className="pt-1">
               <Link
@@ -275,11 +207,10 @@ export function FeaturedMemorandaCarousel() {
           <figure className="lg:col-span-6">
             <div className="border border-[var(--line-strong)] rounded-[2px] overflow-hidden shadow-[0_18px_46px_var(--shadow)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={IMAGES.memorandum} alt={`Screenshot of the Juris AI memorandum for the sample ${current.title}`} loading="lazy" className="w-full h-auto block" />
+              <img src={IMAGES.memorandum} alt="Screenshot of the Juris AI memorandum for the Bangladesh sample analysis" loading="lazy" className="w-full h-auto block" />
             </div>
-            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
-              <span>{current.clauseRef} — {current.clauseTitle}</span>
-              <span className="text-[var(--olive)]">{current.citation}</span>
+            <figcaption className="mt-3 text-sm text-[var(--text-muted)]">
+              Actual memorandum output for the Bangladesh sample — clause-level findings, statutory citations, and a recommended replacement clause. US and EU samples follow the same structure under their own governing law.
             </figcaption>
           </figure>
         </div>
@@ -339,31 +270,24 @@ export function JurisdictionCounselDiscovery() {
   return (
     <section className="relative py-16 sm:py-20 lg:py-24 bg-[var(--bg)] border-b border-[var(--line)] overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] relative">
-        <div
-          aria-hidden="true"
-          className="chapter-outline text-[clamp(56px,11vw,148px)] font-light uppercase select-none mb-4 opacity-70"
-        >
-          COUNSEL
-        </div>
-
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-6 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
-              <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)] font-medium">
+              <span className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--olive)] font-medium">
                 {totalInRegion
                   ? `Regional counsel directory · ${totalInRegion} chambers in ${region}`
                   : "Regional counsel directory"}
               </span>
             </div>
-            <h2 className="text-[clamp(30px,4vw,52px)] font-light text-[var(--text)] leading-[1.06]">
+            <h2 className="text-[clamp(30px,4vw,52px)] font-normal text-[var(--text)] leading-[1.06]">
               Explore regional chambers by governing law.
             </h2>
           </div>
 
           {/* Single unified BD / US / EU region selector */}
           <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[2px] p-2 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] px-2">
+            <span className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] px-2">
               Region
             </span>
             <div className="flex items-center gap-1.5" role="tablist" aria-label="Filter regional counsel directory by region">
@@ -409,7 +333,7 @@ export function JurisdictionCounselDiscovery() {
                   className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between gap-5 editorial-transition"
                 >
                   <div className="space-y-1.5">
-                    <span className="inline-block text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
+                    <span className="inline-block text-xs font-medium uppercase tracking-[0.14em] text-[var(--olive)]">
                       {firm.region} · {firm.city}
                     </span>
                     <h3 className="text-xl font-normal text-[var(--text)]">{firm.name}</h3>
@@ -418,7 +342,7 @@ export function JurisdictionCounselDiscovery() {
                     </p>
                   </div>
 
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-3">
+                  <p className="text-base text-[var(--text-secondary)] leading-relaxed line-clamp-3">
                     {firm.recentNews || "Commercial & statutory representation."}
                   </p>
 
@@ -468,14 +392,14 @@ export function JurisdictionCounselDiscovery() {
                 className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between gap-5 editorial-transition"
               >
                 <div className="space-y-1.5">
-                  <span className="inline-block text-xs font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
+                  <span className="inline-block text-xs font-medium uppercase tracking-[0.14em] text-[var(--olive)]">
                     Sample directory entry · {firm.region}
                   </span>
                   <h3 className="text-xl font-normal text-[var(--text)]">{firm.name}</h3>
                   <p className="text-xs font-mono text-[var(--text-muted)]">{firm.location}</p>
                 </div>
 
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{firm.positioning}</p>
+                <p className="text-base text-[var(--text-secondary)] leading-relaxed">{firm.positioning}</p>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--line)]">
                   <div className="flex flex-wrap gap-1.5">

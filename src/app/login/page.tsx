@@ -55,7 +55,7 @@ export default function LoginPage() {
         <div className="border-b border-[var(--line)] pb-8">
           <span className="eyebrow">Client Portal</span>
           <h1 className="page-title mt-4 text-[var(--text)]">Welcome back.</h1>
-          <p className="mt-4 text-base sm:text-lg font-light text-[var(--text-secondary)] leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg font-normal text-[var(--text-secondary)] leading-relaxed">
             Your analyses, Copilot workspace, and regional counsel — on record.
           </p>
         </div>
@@ -68,7 +68,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-8">
           <div className="space-y-1.5">
-            <label htmlFor="email" className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+            <label htmlFor="email" className="block text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
               Email Address
             </label>
             <input
@@ -79,12 +79,12 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="counsel@firm.com"
-              className="field-line w-full py-3 text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
+              className="field-line w-full py-3 text-lg font-normal text-[var(--text)] placeholder:text-[var(--text-muted)]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="password" className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+            <label htmlFor="password" className="block text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
               Password
             </label>
             <div className="relative">
@@ -96,7 +96,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••"
-                className="field-line w-full py-3 pr-16 text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
+                className="field-line w-full py-3 pr-16 text-lg font-normal text-[var(--text)] placeholder:text-[var(--text-muted)]"
               />
               <button
                 type="button"
@@ -113,7 +113,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full min-h-[56px] px-4 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] disabled:opacity-60 text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition"
+            className="w-full min-h-[56px] px-4 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] disabled:opacity-60 text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition"
           >
             {submitting ? "Signing in…" : "Sign in →"}
           </button>
@@ -127,7 +127,7 @@ export default function LoginPage() {
           >
             Create an Account
           </Link>
-          <p className="text-[11px] text-[var(--text-muted)] pt-1">
+          <p className="text-[12px] text-[var(--text-muted)] pt-1">
             By signing in you agree to our{" "}
             <Link href="/register" className="underline hover:text-[var(--text)]">
               Terms of Service &amp; Confidentiality Notice

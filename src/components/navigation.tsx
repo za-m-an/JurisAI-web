@@ -185,7 +185,7 @@ export default function Navigation() {
               aria-label={`Switch to ${resolved === "dark" ? "light" : "dark"} theme`}
               aria-pressed={resolved === "dark"}
             >
-              <span className="text-[11px] uppercase tracking-[0.18em] text-[var(--text)]">
+              <span className="text-[12px] uppercase tracking-[0.14em] text-[var(--text)]">
                 {resolved === "dark" ? "Dark" : "Light"}
               </span>
               <span
@@ -201,12 +201,12 @@ export default function Navigation() {
             </button>
 
             {loading && (
-              <span className="hidden md:inline text-[12px] uppercase tracking-[0.18em] text-[var(--text-muted)] opacity-50 animate-pulse select-none py-3" aria-hidden="true">Sign In</span>
+              <span className="hidden md:inline text-[12px] uppercase tracking-[0.14em] text-[var(--text-muted)] opacity-70 select-none py-3" aria-hidden="true">Sign In</span>
             )}
             {!loading && !user && (
               <Link
                 href="/login"
-                className="hidden md:inline text-[12px] uppercase tracking-[0.18em] text-[var(--text)] hover:text-[var(--olive)] editorial-transition py-3"
+                className="hidden md:inline text-[12px] uppercase tracking-[0.14em] text-[var(--text)] hover:text-[var(--olive)] editorial-transition py-3"
               >
                 Sign In
               </Link>
@@ -225,7 +225,7 @@ export default function Navigation() {
               aria-expanded={panelOpen}
               aria-haspopup="dialog"
             >
-              <span className="text-[12px] uppercase tracking-[0.2em] text-[var(--text)]">Menu</span>
+              <span className="text-[12px] uppercase tracking-[0.14em] text-[var(--text)]">Menu</span>
               <span className="flex flex-col gap-[6px]" aria-hidden="true">
                 <span className="block w-6 h-[2px] bg-[var(--olive)]" />
                 <span className="block w-4 h-[2px] bg-[var(--olive)]" />
@@ -249,12 +249,12 @@ export default function Navigation() {
                   <button
                     type="button"
                     onClick={() => setPanelView("main")}
-                    className="min-h-[44px] text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)] hover:text-[var(--olive)] editorial-transition"
+                    className="min-h-[44px] text-[12px] uppercase tracking-[0.14em] text-[var(--text-muted)] hover:text-[var(--olive)] editorial-transition"
                   >
                     ‹ Back
                   </button>
                 ) : (
-                  <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+                  <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
                     BD · US · EU
                   </span>
                 )}
@@ -262,7 +262,7 @@ export default function Navigation() {
                   ref={closeBtnRef}
                   type="button"
                   onClick={closePanel}
-                  className="min-h-[44px] flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)] hover:text-[var(--olive)] editorial-transition"
+                  className="min-h-[44px] flex items-center gap-2.5 text-[12px] uppercase tracking-[0.14em] text-[var(--text-muted)] hover:text-[var(--olive)] editorial-transition"
                   aria-label="Close menu"
                 >
                   Close
@@ -281,19 +281,19 @@ export default function Navigation() {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={user.avatarUrl} alt="" className="w-14 h-14 rounded-[2px] object-cover border border-[var(--line-strong)]" />
                         ) : (
-                          <span className="w-14 h-14 rounded-[2px] bg-[var(--surface-selected)] border border-[var(--olive)] text-lg font-light text-[var(--olive)] flex items-center justify-center">
+                          <span className="w-14 h-14 rounded-[2px] bg-[var(--surface-selected)] border border-[var(--olive)] text-lg font-normal text-[var(--olive)] flex items-center justify-center">
                             {initials}
                           </span>
                         )}
                         <span className="min-w-0">
-                          <span className="block text-xl font-light truncate">{user.fullName}</span>
+                          <span className="block text-xl font-normal truncate">{user.fullName}</span>
                           <span className="block text-sm text-[var(--text-muted)] truncate">{user.email}</span>
-                          <span className="block mt-1 text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
+                          <span className="block mt-1 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)]">
                             {user.region || "BD"} · {user.subscriptionTier || "Standard"} · {user.role}
                           </span>
                         </span>
                       </div>
-                      <Link href="/settings/profile" className="mt-5 inline-flex min-h-[44px] items-center text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--text-secondary)] hover:text-[var(--olive)] editorial-transition">
+                      <Link href="/settings/profile" className="mt-5 inline-flex min-h-[44px] items-center text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)] hover:text-[var(--olive)] editorial-transition">
                         View profile →
                       </Link>
                     </div>
@@ -314,7 +314,7 @@ export default function Navigation() {
                   </nav>
 
                   <div className="mt-10 pt-8 border-t border-[var(--line)]">
-                    <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+                    <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
                       {user ? "Account & Settings" : "Account"}
                     </p>
                     <nav className="mt-2" aria-label="Account and settings">
@@ -366,7 +366,7 @@ export default function Navigation() {
                       <span className="min-w-0">
                         <span className="block text-base truncate">{user.fullName}</span>
                         <span className="block text-xs text-[var(--text-muted)] truncate">{user.email}</span>
-                        <span className="block mt-1 text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
+                        <span className="block mt-1 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)]">
                           {user.region || "BD"} · {user.subscriptionTier || "Standard"} · {user.role}
                         </span>
                       </span>
@@ -404,7 +404,7 @@ export default function Navigation() {
 
               {/* Appearance + counsel note pinned to drawer foot */}
               <div className="mt-auto pt-14">
-                <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] mb-3">
+                <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] mb-3">
                   Appearance
                 </p>
                 <div className="grid grid-cols-3 border border-[var(--line)]" role="radiogroup" aria-label="Theme preference">
@@ -421,7 +421,7 @@ export default function Navigation() {
                       role="radio"
                       aria-checked={preference === opt.id}
                       onClick={() => setPreference(opt.id)}
-                      className={`min-h-[44px] text-[11px] font-mono uppercase tracking-[0.14em] border-r last:border-r-0 border-[var(--line)] editorial-transition ${
+                      className={`min-h-[44px] text-[12px] font-mono uppercase tracking-[0.14em] border-r last:border-r-0 border-[var(--line)] editorial-transition ${
                         preference === opt.id
                           ? "bg-[var(--surface-selected)] text-[var(--olive)]"
                           : "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
@@ -435,7 +435,7 @@ export default function Navigation() {
                   Deep legal navy is the default — never pure black. Statutory analyses are
                   informational aids; qualified counsel should review before execution.
                 </p>
-                <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+                <p className="mt-4 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
                   Bangladesh · United States · European Union
                 </p>
               </div>

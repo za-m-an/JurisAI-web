@@ -1,5 +1,5 @@
 import React from "react";
-import { Poppins } from "next/font/google";
+import { Poppins, IBM_Plex_Mono } from "next/font/google";
 import Navigation from "@/components/navigation";
 import MainWrapper from "@/components/main-wrapper";
 import SiteFooter from "@/components/site-footer";
@@ -12,6 +12,13 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -39,8 +46,8 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={poppins.variable}
-      style={{ ["--font-serif" as string]: "var(--font-sans)", ["--font-mono" as string]: "var(--font-sans)", colorScheme: "dark" }}
+      className={`${poppins.variable} ${plexMono.variable}`}
+      style={{ ["--font-serif" as string]: "var(--font-sans)", colorScheme: "dark" }}
     >
       <head>
         <meta name="theme-color" content="#0B1626" />

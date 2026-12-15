@@ -61,8 +61,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           } rounded-[2px] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] editorial-transition min-h-[44px] ${className}`}
           {...props}
         />
-        {error && <p className="text-[11px] text-[var(--risk-high-text)] font-medium">{error}</p>}
-        {helperText && !error && <p className="text-[11px] text-[var(--text-muted)]">{helperText}</p>}
+        {error && <p className="text-[12px] text-[var(--risk-high-text)] font-medium">{error}</p>}
+        {helperText && !error && <p className="text-[12px] text-[var(--text-muted)]">{helperText}</p>}
       </div>
     );
   }
@@ -95,7 +95,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         >
           {children}
         </select>
-        {error && <p className="text-[11px] text-[var(--risk-high-text)] font-medium">{error}</p>}
+        {error && <p className="text-[12px] text-[var(--risk-high-text)] font-medium">{error}</p>}
       </div>
     );
   }
@@ -108,7 +108,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 export const Badge: React.FC<BadgeProps> = ({ variant = "neutral", className = "", children, ...props }) => {
-  const base = "inline-flex items-center px-2 py-0.5 rounded-[2px] text-[11px] font-medium uppercase tracking-[0.24em] border";
+  const base = "inline-flex items-center px-2 py-0.5 rounded-[2px] text-[12px] font-medium uppercase tracking-[0.14em] border";
   const styles = {
     verified: "bg-[var(--verified-bg)] text-[var(--verified-text)] border-[var(--verified-text)]/30",
     corpus: "bg-[var(--risk-moderate-bg)] text-[var(--risk-moderate-text)] border-[var(--risk-moderate-text)]/30",
@@ -168,7 +168,7 @@ export const Table: React.FC<React.TableHTMLAttributes<HTMLTableElement>> = ({ c
 );
 
 export const TableHeader: React.FC<React.HTMLAttributes<HTMLTableSectionElement>> = ({ className = "", children, ...props }) => (
-  <thead className={`bg-[var(--surface-raised)] border-b border-[var(--line)] text-[var(--text-secondary)] uppercase text-[10px] font-semibold tracking-wider ${className}`} {...props}>
+  <thead className={`bg-[var(--surface-raised)] border-b border-[var(--line)] text-[var(--text-secondary)] uppercase text-[12px] font-semibold tracking-wider ${className}`} {...props}>
     {children}
   </thead>
 );
@@ -194,7 +194,7 @@ export interface EmptyStateProps {
 
 export const EmptyState: React.FC<EmptyStateProps> = ({ title, description, action }) => (
   <div className="p-8 text-center border border-dashed border-[var(--line-strong)] rounded-[2px] bg-[var(--surface)] space-y-2">
-    <h3 className="text-xl font-light text-[var(--text)]">{title}</h3>
+    <h3 className="text-xl font-normal text-[var(--text)]">{title}</h3>
     <p className="text-xs text-[var(--text-secondary)] max-w-sm mx-auto leading-relaxed">{description}</p>
     {action && <div className="pt-3">{action}</div>}
   </div>

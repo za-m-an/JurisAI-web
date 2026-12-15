@@ -260,12 +260,12 @@ function CopilotContent() {
         <div className="flex items-end justify-between gap-4 pb-5 border-b border-[var(--line)]">
           <div>
             <span className="eyebrow">Archive</span>
-            <h2 className="mt-2 text-2xl font-light text-[var(--text)]">Consultations</h2>
+            <h2 className="mt-2 text-2xl font-normal text-[var(--text)]">Consultations</h2>
           </div>
           <button
             type="button"
             onClick={handleNewConsultation}
-            className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--olive)] hover:text-[var(--text)] editorial-transition py-2"
+            className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)] hover:text-[var(--text)] editorial-transition py-2"
           >
             + New
           </button>
@@ -290,7 +290,7 @@ function CopilotContent() {
                 <span className={`block text-[15px] leading-snug truncate group-hover:text-[var(--olive)] editorial-transition ${activeConvId === c.id ? "text-[var(--olive)]" : "text-[var(--text)]"}`}>
                   {c.title}
                 </span>
-                <span className="block mt-1 text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                <span className="block mt-1 text-[12px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
                   {new Date(c.updatedAt).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
                 </span>
               </button>
@@ -299,7 +299,7 @@ function CopilotContent() {
         </div>
 
         <div className="pt-6">
-          <span id="copilot-jurisdiction-label" className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] mb-3">
+          <span id="copilot-jurisdiction-label" className="block text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] mb-3">
             Governing law
           </span>
           <div className="grid grid-cols-3 border border-[var(--line)]" role="radiogroup" aria-labelledby="copilot-jurisdiction-label">
@@ -348,7 +348,7 @@ function CopilotContent() {
               <h2 className="text-center text-[clamp(30px,4.5vw,42px)] font-normal leading-tight text-[var(--text)]">
                 Where should counsel begin?
               </h2>
-              <p className="mt-4 text-center text-[15px] font-light leading-relaxed text-[var(--text-muted)] max-w-xl mx-auto">
+              <p className="mt-4 text-center text-[15px] font-normal leading-relaxed text-[var(--text-muted)] max-w-xl mx-auto">
                 Statutory remedies, enforceability, and negotiation strategy under
                 your governing law. Have qualified counsel review before acting.
               </p>
@@ -361,7 +361,7 @@ function CopilotContent() {
                     className="w-full flex items-center gap-4 text-left px-5 py-3.5 rounded-full hover:bg-[var(--surface-hover)] editorial-transition group"
                   >
                     <span className="text-[12px] tracking-[0.14em] text-[var(--olive)] pt-1">0{i + 1}</span>
-                    <span className="text-[16px] sm:text-[17px] font-light leading-relaxed text-[var(--text)]">{prompt}</span>
+                    <span className="text-[16px] sm:text-[17px] font-normal leading-relaxed text-[var(--text)]">{prompt}</span>
                     <span className="ml-auto text-[var(--text-muted)] group-hover:text-[var(--olive)] editorial-transition" aria-hidden="true">→</span>
                   </button>
                 ))}
@@ -406,7 +406,7 @@ function CopilotContent() {
                           </div>
                         ),
                         thead: ({ children }) => (
-                          <thead className="bg-[var(--surface-raised)] border-b border-[var(--line)] text-[11px] uppercase tracking-[0.14em] text-[var(--olive)]">{children}</thead>
+                          <thead className="bg-[var(--surface-raised)] border-b border-[var(--line)] text-[12px] uppercase tracking-[0.14em] text-[var(--olive)]">{children}</thead>
                         ),
                         tbody: ({ children }) => <tbody className="divide-y divide-[var(--line)]">{children}</tbody>,
                         th: ({ children }) => <th className="py-2.5 px-3.5 font-medium">{children}</th>,
@@ -418,7 +418,7 @@ function CopilotContent() {
                   </div>
                   <div className="mt-5 flex items-center gap-1">
                     <button type="button" onClick={() => navigator.clipboard?.writeText(m.content)} aria-label="Copy response" title="Copy" className="min-h-[40px] min-w-[40px] rounded-full text-[var(--text-muted)] hover:text-[var(--olive)] hover:bg-[var(--surface-hover)] editorial-transition">⧉</button>
-                    <span className="text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)] ml-2">Juris AI · Counsel</span>
+                    <span className="text-[12px] uppercase tracking-[0.14em] text-[var(--text-muted)] ml-2">Juris AI · Counsel</span>
                   </div>
                 </article>
               )
@@ -427,11 +427,11 @@ function CopilotContent() {
 
           {sending && (
             <div className="max-w-[700px] mx-auto mt-12" role="status" aria-label="Formulating counsel">
-              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--olive)] mb-3">Juris AI · Counsel</p>
+              <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)] mb-3">Juris AI · Counsel</p>
               <div className="h-px bg-[var(--line)] overflow-hidden" aria-hidden="true">
                 <div className="pulse-line h-px bg-[var(--olive)]" />
               </div>
-              <p className="mt-3 text-sm font-light text-[var(--text-muted)]">Formulating counsel…</p>
+              <p className="mt-3 text-sm font-normal text-[var(--text-muted)]">Formulating counsel…</p>
             </div>
           )}
           <div ref={bottomRef} />
@@ -452,7 +452,7 @@ function CopilotContent() {
                 }
               }}
               placeholder="Ask Juris AI"
-              className="flex-1 resize-none bg-transparent outline-none px-4 py-3 text-base font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
+              className="flex-1 resize-none bg-transparent outline-none px-4 py-3 text-base font-normal text-[var(--text)] placeholder:text-[var(--text-muted)]"
             />
             <button
               type="submit"

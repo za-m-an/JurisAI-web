@@ -94,7 +94,7 @@ export default function SecuritySettingsPage() {
 
       {/* Password Update */}
       <form onSubmit={handlePasswordChange} className="vellum-card p-6 space-y-4">
-        <h2 className="text-xl font-light text-[var(--text)]">Update Password</h2>
+        <h2 className="text-xl font-normal text-[var(--text)]">Update Password</h2>
         <div className="space-y-1.5">
           <label className="block text-xs font-medium text-[var(--text)]">Current Password</label>
           <input

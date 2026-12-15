@@ -27,7 +27,7 @@ export default function LoadingScreen({
           <div className="loading-line h-px bg-[var(--olive)]" />
         </div>
       </div>
-      <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-[var(--text-muted)] text-center">
+      <p className="text-[12px] font-medium uppercase tracking-[0.32em] text-[var(--text-muted)] text-center">
         {label}
       </p>
     </div>

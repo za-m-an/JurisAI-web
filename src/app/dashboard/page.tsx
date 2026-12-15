@@ -132,12 +132,12 @@ export default function HomeWorkspacePage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-5 pb-2">
-          <Link href="/chat" className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--text)] hover:text-[var(--olive)] editorial-transition py-3">
+          <Link href="/chat" className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text)] hover:text-[var(--olive)] editorial-transition py-3">
             Legal Copilot
           </Link>
           <Link
             href="/analyze"
-            className="inline-flex items-center justify-center min-h-[52px] px-7 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition"
+            className="inline-flex items-center justify-center min-h-[52px] px-7 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition"
           >
             Analyze a document
           </Link>
@@ -147,7 +147,7 @@ export default function HomeWorkspacePage() {
       {/* Allowance as a Shanta-style stats band: olive numerals, hairlines */}
       <section aria-label="Usage allowance" className="grid grid-cols-1 sm:grid-cols-3 border-b border-[var(--line)]">
         <div className="py-9 pr-8 sm:border-r border-[var(--line)]">
-          <p className="text-[clamp(44px,5vw,64px)] font-light leading-none text-[var(--olive)] tabular-nums">
+          <p className="text-[clamp(44px,5vw,64px)] font-normal leading-none text-[var(--olive)] tabular-nums">
             {Math.max(0, analysesLimit - analysesUsed)}
           </p>
           <p className="mt-3 text-sm text-[var(--text-secondary)]">
@@ -159,7 +159,7 @@ export default function HomeWorkspacePage() {
           </div>
         </div>
         <div className="py-9 sm:px-8 sm:border-r border-[var(--line)] border-t sm:border-t-0">
-          <p className="text-[clamp(44px,5vw,64px)] font-light leading-none text-[var(--olive)] tabular-nums">
+          <p className="text-[clamp(44px,5vw,64px)] font-normal leading-none text-[var(--olive)] tabular-nums">
             {Math.max(0, chatsLimit - chatsUsed)}
           </p>
           <p className="mt-3 text-sm text-[var(--text-secondary)]">
@@ -171,7 +171,7 @@ export default function HomeWorkspacePage() {
           </div>
         </div>
         <div className="py-9 sm:pl-8 border-t sm:border-t-0 border-[var(--line)]">
-          <p className="text-[clamp(44px,5vw,64px)] font-light leading-none text-[var(--olive)] tabular-nums">
+          <p className="text-[clamp(44px,5vw,64px)] font-normal leading-none text-[var(--olive)] tabular-nums">
             {recentItems.length}
           </p>
           <p className="mt-3 text-sm text-[var(--text-secondary)]">
@@ -190,18 +190,18 @@ export default function HomeWorkspacePage() {
             <span className="eyebrow">Case Archive</span>
             <h2 className="section-title mt-3 text-[var(--text)]">Recent matters</h2>
           </div>
-          <span className="text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+          <span className="text-[12px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
             {recentItems.length} on record
           </span>
         </div>
 
         {recentItems.length === 0 ? (
           <div className="mt-8 border-t border-[var(--line)] py-10">
-            <p className="text-lg font-light text-[var(--text-secondary)] max-w-xl leading-relaxed">
+            <p className="text-lg font-normal text-[var(--text-secondary)] max-w-xl leading-relaxed">
               Nothing on record yet. Upload a contract or ask Copilot a question,
               and your matters will be indexed here.
             </p>
-            <Link href="/analyze" className="inline-block mt-5 text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--olive)] hover:text-[var(--text)] editorial-transition">
+            <Link href="/analyze" className="inline-block mt-5 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)] hover:text-[var(--text)] editorial-transition">
               Upload your first document →
             </Link>
           </div>
@@ -213,11 +213,11 @@ export default function HomeWorkspacePage() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+                  <span className="block text-[12px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
                     {item.type === "analysis" ? item.ref : "Copilot"} ·{" "}
                     {new Date(item.date).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
                   </span>
-                  <span className="block mt-1.5 text-[20px] sm:text-[24px] font-light leading-snug text-[var(--text)] truncate">
+                  <span className="block mt-1.5 text-[20px] sm:text-[24px] font-normal leading-snug text-[var(--text)] truncate">
                     {item.title}
                   </span>
                   <span className="block mt-1 text-sm text-[var(--text-secondary)]">{item.subtitle}</span>
@@ -237,14 +237,14 @@ export default function HomeWorkspacePage() {
         {ongoingCase ? (
           <div className="mt-8">
             <div className="flex flex-wrap items-baseline justify-between gap-3 pb-6 border-b border-[var(--line)]">
-              <p className="text-xl font-light text-[var(--text)]">{ongoingCase.docName}</p>
+              <p className="text-xl font-normal text-[var(--text)]">{ongoingCase.docName}</p>
               <p className="text-xs text-[var(--text-muted)]">
                 <span className="font-mono text-[var(--olive)]">{ongoingCase.referenceCode}</span>
                 {" · "}
                 <span className="text-[var(--risk-high-text)]">{ongoingCase.risksCount} risk findings</span>
               </p>
             </div>
-            <p className="mt-6 text-base sm:text-lg font-light leading-relaxed text-[var(--text-secondary)] max-w-3xl">
+            <p className="mt-6 text-base sm:text-lg font-normal leading-relaxed text-[var(--text-secondary)] max-w-3xl">
               {ongoingCase.briefSummary ||
                 "Your agreement contains clauses that conflict with mandatory statutory protections. Immediate review and redlining are advised prior to execution."}
             </p>
@@ -256,7 +256,7 @@ export default function HomeWorkspacePage() {
                 { num: "03", title: "Engage regional counsel", desc: `Export your memorandum and engage a ${user?.region || "BD"} law firm for qualified review.` },
               ].map((step) => (
                 <div key={step.num} className="py-7 md:pr-8 md:border-r md:last:border-r-0 md:pl-8 md:first:pl-0 border-b md:border-b-0 border-[var(--line)]">
-                  <p className="text-[12px] tracking-[0.18em] text-[var(--olive)]">{step.num}</p>
+                  <p className="text-[12px] tracking-[0.14em] text-[var(--olive)]">{step.num}</p>
                   <h3 className="mt-3 text-lg font-normal text-[var(--text)]">{step.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{step.desc}</p>
                 </div>
@@ -266,27 +266,27 @@ export default function HomeWorkspacePage() {
             <div className="flex flex-wrap items-center gap-6 mt-8">
               <Link
                 href={`/chat?analysisId=${ongoingCase.id}`}
-                className="inline-flex items-center justify-center min-h-[52px] px-7 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition"
+                className="inline-flex items-center justify-center min-h-[52px] px-7 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition"
               >
                 Expand in Copilot
               </Link>
-              <Link href={`/analyses/${ongoingCase.id}`} className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--text)] hover:text-[var(--olive)] editorial-transition py-3">
+              <Link href={`/analyses/${ongoingCase.id}`} className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text)] hover:text-[var(--olive)] editorial-transition py-3">
                 View full report
               </Link>
-              <Link href="/lawyers" className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--olive)] hover:text-[var(--text)] editorial-transition py-3">
+              <Link href="/lawyers" className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)] hover:text-[var(--text)] editorial-transition py-3">
                 Find a law firm →
               </Link>
             </div>
           </div>
         ) : (
           <div className="mt-8 border-t border-[var(--line)] py-10 flex flex-wrap items-center justify-between gap-6">
-            <p className="text-lg font-light text-[var(--text-secondary)] max-w-xl leading-relaxed">
+            <p className="text-lg font-normal text-[var(--text-secondary)] max-w-xl leading-relaxed">
               No ongoing matter on record. Analyze a contract and tailored case
               guidance will appear here.
             </p>
             <Link
               href="/analyze"
-              className="inline-flex items-center justify-center min-h-[52px] px-7 rounded-[2px] border border-[var(--olive)] text-[var(--olive)] hover:bg-[var(--surface-hover)] text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition"
+              className="inline-flex items-center justify-center min-h-[52px] px-7 rounded-[2px] border border-[var(--olive)] text-[var(--olive)] hover:bg-[var(--surface-hover)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition"
             >
               Open Document Analyzer
             </Link>

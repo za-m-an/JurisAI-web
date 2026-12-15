@@ -65,7 +65,7 @@ export default function ConsoleUsersPage() {
   return (
     <div className="space-y-6 pb-10">
       <div className="border-b border-[var(--line)] pb-5">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
+        <span className="text-[12px] font-mono uppercase tracking-widest text-[var(--olive)]">
           Access Control
         </span>
         <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)]">
@@ -86,7 +86,7 @@ export default function ConsoleUsersPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-[var(--line)] bg-[var(--bg)] text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
+              <tr className="border-b border-[var(--line)] bg-[var(--bg)] text-[12px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
                 <th className="py-3.5 px-5">Name &amp; Email</th>
                 <th className="py-3.5 px-4">Organisation</th>
                 <th className="py-3.5 px-4">Role</th>
@@ -99,7 +99,7 @@ export default function ConsoleUsersPage() {
                 <tr key={u.id} className="hover:bg-[var(--surface-raised)]/60">
                   <td className="py-3.5 px-5">
                     <div className="font-medium text-[var(--text)]">{u.fullName}</div>
-                    <div className="text-[11px] text-[var(--text-secondary)]">{u.email}</div>
+                    <div className="text-[12px] text-[var(--text-secondary)]">{u.email}</div>
                   </td>
                   <td className="py-3.5 px-4 text-[var(--text-secondary)]">
                     {u.organisation || "—"}
@@ -118,7 +118,7 @@ export default function ConsoleUsersPage() {
                   </td>
                   <td className="py-3.5 px-4">
                     <span
-                      className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
+                      className={`text-[12px] font-mono uppercase px-2 py-0.5 rounded border ${
                         u.isActive
                           ? "bg-[var(--verified-bg)] text-[var(--verified-text)] border-[var(--verified-text)]/30"
                           : "bg-[var(--risk-high-bg)] text-[var(--risk-high-text)] border-[var(--risk-high-text)]/30"

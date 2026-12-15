@@ -126,7 +126,7 @@ export default function DocumentAnalyzerPage() {
       <header className="pb-10 border-b border-[var(--line)]">
         <span className="eyebrow">Document Analyzer</span>
         <h1 className="page-title mt-4 text-[var(--text)]">Read the contract<br />before it reads you.</h1>
-        <p className="mt-5 text-base sm:text-lg font-light text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+        <p className="mt-5 text-base sm:text-lg font-normal text-[var(--text-secondary)] max-w-2xl leading-relaxed">
           Upload an agreement, choose its governing law, and add case context.
           You receive clause-level statutory findings and a formal memorandum.
         </p>
@@ -155,7 +155,7 @@ export default function DocumentAnalyzerPage() {
                     {isDone ? "✓" : `0${idx + 1}`}
                   </span>
                   <div>
-                    <h3 className={`text-lg sm:text-xl font-light ${isCurrent ? "text-[var(--olive)]" : "text-[var(--text)]"}`}>{step.title}</h3>
+                    <h3 className={`text-lg sm:text-xl font-normal ${isCurrent ? "text-[var(--olive)]" : "text-[var(--text)]"}`}>{step.title}</h3>
                     <p className="text-sm text-[var(--text-secondary)] mt-1">{step.desc}</p>
                   </div>
                 </div>
@@ -194,7 +194,7 @@ export default function DocumentAnalyzerPage() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-base font-normal text-[var(--text)]">{law.title}</span>
-                    <span className="text-sm tracking-[0.18em] text-[var(--olive)]">
+                    <span className="text-sm tracking-[0.14em] text-[var(--olive)]">
                       {law.code}
                     </span>
                   </div>
@@ -301,7 +301,7 @@ export default function DocumentAnalyzerPage() {
                     </div>
                   ) : (
                     <div className="space-y-0.5">
-                      <p className="text-xl font-light text-[var(--text)] pt-3">Drop your contract here, or click to select</p>
+                      <p className="text-xl font-normal text-[var(--text)] pt-3">Drop your contract here, or click to select</p>
                       <p className="text-xs text-[var(--text-secondary)]">
                         Accepted formats: text-based PDF, DOCX, and TXT (up to 4 MB). AI-generated analysis requires review by qualified counsel.
                       </p>
@@ -323,7 +323,7 @@ export default function DocumentAnalyzerPage() {
                   placeholder="Paste the full agreement or disputed contract clauses here (minimum 200 characters)..."
                   className="w-full px-5 py-4 border border-[var(--line)] bg-[var(--surface)] text-[15px] leading-relaxed text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] editorial-transition"
                 />
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-mono">
                   <span className={text.length > 0 && text.length < 200 ? "text-[var(--risk-moderate-text)]" : "text-[var(--text-muted)]"}>
                     {text.length > 0 && text.length < 200
                       ? `Minimum 200 characters required (${200 - text.length} more needed)`
@@ -346,14 +346,14 @@ export default function DocumentAnalyzerPage() {
               value={extraContext}
               onChange={(e) => setExtraContext(e.target.value)}
               placeholder="Describe your position (e.g., 'We are the distributor negotiating termination penalties and non-compete limits') or highlight specific clauses of concern..."
-              className="field-line w-full py-3 text-base font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
+              className="field-line w-full py-3 text-base font-normal text-[var(--text)] placeholder:text-[var(--text-muted)]"
             />
           </div>
 
           <div className="pt-2 flex items-center justify-end">
             <button
               type="submit"
-              className="min-h-[56px] px-9 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition"
+              className="min-h-[56px] px-9 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition"
             >
               Begin legal analysis →
             </button>

@@ -112,9 +112,9 @@ export default function SubscriptionSettingsPage() {
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xl font-light text-[var(--text)]">{t.name}</h2>
+                  <h2 className="text-xl font-normal text-[var(--text)]">{t.name}</h2>
                   {active && (
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--surface-raised)] text-[var(--text)] font-semibold">
+                    <span className="text-[12px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--surface-raised)] text-[var(--text)] font-semibold">
                       Active
                     </span>
                   )}

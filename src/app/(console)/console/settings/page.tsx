@@ -39,7 +39,7 @@ export default function ConsoleSettingsPage() {
   return (
     <div className="max-w-3xl space-y-6 pb-10">
       <div className="border-b border-[var(--line)] pb-5">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
+        <span className="text-[12px] font-mono uppercase tracking-widest text-[var(--olive)]">
           Quotas &amp; Tiers
         </span>
         <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)]">

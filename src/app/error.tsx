@@ -20,12 +20,12 @@ export default function ErrorPage({
   return (
     <div className="max-w-lg mx-auto my-16 bg-[var(--surface)] border border-rose-200 rounded-[2px] p-8 shadow-subtle text-center space-y-4">
       <div className="font-bold text-5xl font-bold text-rose-800">500</div>
-      <h1 className="font-light text-xl font-bold text-ink">System Error Encountered</h1>
+      <h1 className="font-normal text-xl font-bold text-ink">System Error Encountered</h1>
       <p className="text-xs text-ink-muted leading-relaxed">
         An unexpected application error occurred while processing your request. Uploaded files remain confidential and are never persisted to disk.
       </p>
       {error.digest && (
-        <p className="text-[11px] font-mono text-ink-subtle">Error reference: {error.digest}</p>
+        <p className="text-[12px] font-mono text-ink-subtle">Error reference: {error.digest}</p>
       )}
       <div className="pt-4 flex justify-center gap-3">
         <Button variant="primary" size="sm" onClick={() => reset()}>

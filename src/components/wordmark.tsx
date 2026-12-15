@@ -31,11 +31,11 @@ export default function Wordmark({
       <LogoMark className={mark} />
       <span className="leading-none">
         <span className={`block ${text} tracking-[-0.01em] text-[var(--text)] whitespace-nowrap`}>
-          <span className="font-light">Juris</span>{" "}
+          <span className="font-normal">Juris</span>{" "}
           <span className="font-semibold text-[var(--olive)]">AI</span>
         </span>
         {sub && (
-          <span className="block mt-[6px] text-[10px] font-medium uppercase tracking-[0.34em] text-[var(--text-muted)]">
+          <span className="block mt-[6px] text-[12px] font-medium uppercase tracking-[0.34em] text-[var(--text-muted)]">
             {sub}
           </span>
         )}

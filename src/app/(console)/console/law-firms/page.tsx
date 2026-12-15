@@ -115,7 +115,7 @@ export default function ConsoleLawFirmsPage() {
   return (
     <div className="space-y-8 pb-10">
       <div className="border-b border-[var(--line)] pb-5">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
+        <span className="text-[12px] font-mono uppercase tracking-widest text-[var(--olive)]">
           Regional Representation
         </span>
         <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)]">
@@ -134,7 +134,7 @@ export default function ConsoleLawFirmsPage() {
 
       {/* Add Law Firm Form */}
       <form onSubmit={handleCreate} className="vellum-card p-6 space-y-4">
-        <h2 className="text-xl font-light text-[var(--text)]">Add New Law Firm</h2>
+        <h2 className="text-xl font-normal text-[var(--text)]">Add New Law Firm</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <input
             type="text"
@@ -268,12 +268,12 @@ export default function ConsoleLawFirmsPage() {
                 <h3 className="font-bold text-lg font-medium text-[var(--text)]">{f.name}</h3>
                 <p className="text-xs text-[var(--text)]">{f.leadCounsel}</p>
               </div>
-              <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--bg)] border border-[var(--line)]">
+              <span className="text-[12px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--bg)] border border-[var(--line)]">
                 {f.region} · {f.experienceYears} yrs
               </span>
             </div>
             <p className="text-xs text-[var(--text-secondary)]">{f.specialties.join(" · ")}</p>
-            <p className="text-[11px] text-[var(--text-secondary)]">{f.phone} · {f.email}</p>
+            <p className="text-[12px] text-[var(--text-secondary)]">{f.phone} · {f.email}</p>
             <div className="pt-2 flex justify-end">
               <button
                 type="button"

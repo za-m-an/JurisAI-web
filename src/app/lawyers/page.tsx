@@ -119,7 +119,7 @@ export default function LawFirmsPage() {
         <div>
           <span className="eyebrow">Regional Counsel</span>
           <h1 className="page-title mt-4 text-[var(--text)]">Law firms<br />&amp; chambers.</h1>
-          <p className="mt-5 text-base sm:text-lg font-light text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+          <p className="mt-5 text-base sm:text-lg font-normal text-[var(--text-secondary)] max-w-2xl leading-relaxed">
             Counsel listings by jurisdiction and practice. Verify bar enrollment
             and contact details directly before sending confidential matter files.
           </p>
@@ -137,7 +137,7 @@ export default function LawFirmsPage() {
               role="radio"
               aria-checked={region === r}
               onClick={() => setRegion(r)}
-              className={`min-h-[44px] pb-2 text-[22px] font-light tracking-[0.08em] border-b-2 editorial-transition ${
+              className={`min-h-[44px] pb-2 text-[22px] font-normal tracking-[0.08em] border-b-2 editorial-transition ${
                 region === r
                   ? "text-[var(--olive)] border-[var(--olive)]"
                   : "text-[var(--text-muted)] border-transparent hover:text-[var(--text)]"
@@ -188,7 +188,7 @@ export default function LawFirmsPage() {
       {/* Search and Practice Filter */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end pt-10">
         <div className="md:col-span-5 space-y-1.5">
-          <label htmlFor="firm-search" className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+          <label htmlFor="firm-search" className="block text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
             Search firms, counsel, practice
           </label>
           <input
@@ -197,7 +197,7 @@ export default function LawFirmsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="e.g. Dhaka, Arbitration, Corporate..."
-            className="field-line w-full min-h-[52px] py-2 text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
+            className="field-line w-full min-h-[52px] py-2 text-lg font-normal text-[var(--text)] placeholder:text-[var(--text-muted)]"
           />
         </div>
 
@@ -240,7 +240,7 @@ export default function LawFirmsPage() {
         </div>
       ) : filteredFirms.length === 0 ? (
         <div className="mt-10 border-t border-[var(--line)] py-12 space-y-2">
-          <p className="text-2xl font-light text-[var(--text)]">No matching firms in {region}.</p>
+          <p className="text-2xl font-normal text-[var(--text)]">No matching firms in {region}.</p>
           <p className="text-xs text-[var(--text-secondary)]">
             Try clearing your search query or switching regions.
           </p>
@@ -260,11 +260,11 @@ export default function LawFirmsPage() {
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-7">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h2 className="text-[28px] sm:text-[36px] font-light leading-tight text-[var(--text)]">{firm.name}</h2>
-                    <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[2px] bg-[var(--bg)] border border-[var(--line)] text-[var(--text-secondary)]">
+                    <h2 className="text-[28px] sm:text-[36px] font-normal leading-tight text-[var(--text)]">{firm.name}</h2>
+                    <span className="text-[12px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[2px] bg-[var(--bg)] border border-[var(--line)] text-[var(--text-secondary)]">
                       {firm.city} · {firm.region}
                     </span>
-                    <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[2px] bg-[var(--surface-raised)] border border-[var(--line)] text-[var(--olive)]">
+                    <span className="text-[12px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[2px] bg-[var(--surface-raised)] border border-[var(--line)] text-[var(--olive)]">
                       Directory listing · Verify directly
                     </span>
                   </div>
@@ -297,7 +297,7 @@ export default function LawFirmsPage() {
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 text-sm">
                 <div className="space-y-2">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
+                  <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)]">
                     Practice Overview
                   </span>
                   <p className="text-[var(--text-secondary)] leading-relaxed">
@@ -306,7 +306,7 @@ export default function LawFirmsPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
+                  <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)]">
                     Listed Practice Highlights
                   </span>
                   <ul className="space-y-2 text-[var(--text-secondary)]">
@@ -320,7 +320,7 @@ export default function LawFirmsPage() {
                 </div>
 
                 <div className="space-y-2 lg:border-l lg:border-[var(--line)] lg:pl-8">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text)]">
+                  <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text)]">
                     Listed Chambers Details
                   </span>
                   <div className="space-y-1.5 text-[var(--text)] pt-1">

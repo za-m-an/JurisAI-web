@@ -187,7 +187,7 @@ export default function RegisterPage() {
                 {showPassword ? "Hide" : "Show"}
               </button>
             </div>
-            <p id="password-requirements" className="text-[11px] text-[var(--text-muted)]">
+            <p id="password-requirements" className="text-[12px] text-[var(--text-muted)]">
               Must be at least 10 characters and include at least one letter and one number.
             </p>
           </div>
@@ -208,7 +208,7 @@ export default function RegisterPage() {
                 }`}
               >
                 <div className="text-xs font-semibold">Individual</div>
-                <div className="text-[11px] opacity-80">Personal legal matters</div>
+                <div className="text-[12px] opacity-80">Personal legal matters</div>
               </button>
               <button
                 type="button"
@@ -221,7 +221,7 @@ export default function RegisterPage() {
                 }`}
               >
                 <div className="text-xs font-semibold">Business / Enterprise</div>
-                <div className="text-[11px] opacity-80">Corporate agreements</div>
+                <div className="text-[12px] opacity-80">Corporate agreements</div>
               </button>
             </div>
           </div>
@@ -267,10 +267,10 @@ export default function RegisterPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--bg-deep)]/35 backdrop-blur-sm">
           <div className="w-full max-w-lg glass-vellum rounded p-6 sm:p-8 space-y-5">
             <div className="border-b border-[var(--line)] pb-4">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--olive)]">
+              <span className="text-[12px] font-mono uppercase tracking-widest text-[var(--olive)]">
                 Mandatory Agreement
               </span>
-              <h2 className="text-2xl font-light text-[var(--text)] mt-1">
+              <h2 className="text-2xl font-normal text-[var(--text)] mt-1">
                 Terms of Service &amp; Data Handling
               </h2>
             </div>

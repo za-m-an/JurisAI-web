@@ -148,7 +148,7 @@ export default function AnalysisReportPage() {
   if (error || !analysis) {
     return (
       <div className="max-w-2xl mx-auto vellum-card p-8 text-center space-y-4">
-        <h1 className="font-light text-2xl text-[var(--text)]">Report Unavailable</h1>
+        <h1 className="font-normal text-2xl text-[var(--text)]">Report Unavailable</h1>
         <p className="text-sm text-[var(--text-secondary)]">{error}</p>
         <button
           type="button"
@@ -252,10 +252,10 @@ export default function AnalysisReportPage() {
               <div className="flex items-center gap-3">
                 <LogoMark className="w-11 h-11 shrink-0" />
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-light tracking-tight text-[var(--text)]">
+                  <h2 className="text-xl sm:text-2xl font-normal tracking-tight text-[var(--text)]">
                     {letterhead.chamberTitle}
                   </h2>
-                  <p className="print-gold text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
+                  <p className="print-gold text-[12px] font-mono uppercase tracking-widest text-[var(--olive)]">
                     {letterhead.subtitle}
                   </p>
                 </div>
@@ -264,21 +264,21 @@ export default function AnalysisReportPage() {
 
             <div className="sm:text-right space-y-1">
               <span
-                className="print-gold inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded border text-[var(--olive)]"
+                className="print-gold inline-block text-[12px] font-mono uppercase tracking-widest px-2.5 py-1 rounded border text-[var(--olive)]"
                 style={{ borderColor: "var(--olive)" }}
               >
                 {letterhead.sealText}
               </span>
-              <p className="print-muted text-[11px] font-mono text-[var(--text-secondary)]">
+              <p className="print-muted text-[12px] font-mono text-[var(--text-secondary)]">
                 REF: {analysis.referenceCode}
               </p>
-              <p className="print-muted text-[11px] font-mono text-[var(--text-secondary)]">
+              <p className="print-muted text-[12px] font-mono text-[var(--text-secondary)]">
                 DATE: {new Date(analysis.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" })}
               </p>
             </div>
           </div>
 
-          <p className="print-muted text-[11px] text-[var(--text-secondary)] pt-1">
+          <p className="print-muted text-[12px] text-[var(--text-secondary)] pt-1">
             {letterhead.authorityNote}
           </p>
         </header>
@@ -286,14 +286,14 @@ export default function AnalysisReportPage() {
         {/* Client & Matter Metadata Block */}
         <section className="print-meta-box grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded bg-[var(--bg)] border border-[var(--line)] text-xs">
           <div className="space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
+            <span className="text-[12px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
               Prepared For
             </span>
             <p className="font-semibold text-[var(--text)]">{user?.fullName || "Client"}</p>
             {user?.organisation && <p className="text-[var(--text-secondary)]">{user.organisation}</p>}
           </div>
           <div className="space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
+            <span className="text-[12px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
               Subject Matter
             </span>
             <p className="font-semibold text-[var(--text)] break-words">{displayTitle}</p>
@@ -305,7 +305,7 @@ export default function AnalysisReportPage() {
 
         {/* Executive Legal Summary */}
         <section className="space-y-2.5">
-          <h1 className="font-light text-2xl font-medium text-[var(--text)]">
+          <h1 className="font-normal text-2xl font-medium text-[var(--text)]">
             Executive Legal Opinion
           </h1>
           <p className="text-sm text-[var(--text)] leading-relaxed">
@@ -317,7 +317,7 @@ export default function AnalysisReportPage() {
         {risks.length > 0 && (
           <section className="space-y-4">
             <div className="border-b border-[var(--line)] pb-2 flex items-center justify-between">
-              <h2 className="font-light text-xl font-light text-[var(--text)]">
+              <h2 className="font-normal text-xl font-normal text-[var(--text)]">
                 Statutory Risk &amp; Enforceability Findings
               </h2>
               <span className="text-xs font-mono text-[var(--text-secondary)]">
@@ -343,14 +343,14 @@ export default function AnalysisReportPage() {
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="space-y-0.5">
-                        <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--olive)]">
+                        <span className="text-[12px] font-mono uppercase tracking-wider text-[var(--olive)]">
                           Finding 0{idx + 1} {risk.clause_reference ? `· ${risk.clause_reference}` : ""}
                         </span>
-                        <h3 className="font-bold text-lg font-light text-[var(--text)]">
+                        <h3 className="font-bold text-lg font-normal text-[var(--text)]">
                           {risk.issue || risk.title || `Contractual Risk Vector ${idx + 1}`}
                         </h3>
                       </div>
-                      <span className={`text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded border font-semibold ${badgeStyle}`}>
+                      <span className={`text-[12px] font-mono uppercase tracking-wider px-2.5 py-1 rounded border font-semibold ${badgeStyle}`}>
                         {sev} risk
                       </span>
                     </div>
@@ -366,7 +366,7 @@ export default function AnalysisReportPage() {
                         {risk.citations.map((cit, cIdx) => (
                           <span
                             key={cIdx}
-                            className="text-[11px] font-mono px-2.5 py-1 rounded bg-[var(--surface)] border border-[var(--line)] text-[var(--text)]"
+                            className="text-[12px] font-mono px-2.5 py-1 rounded bg-[var(--surface)] border border-[var(--line)] text-[var(--text)]"
                           >
                             {cit.source || cit.citation || "Statutory Authority"}
                           </span>
@@ -377,13 +377,13 @@ export default function AnalysisReportPage() {
                     {mitigationText && (
                       <div className="mt-2 p-3.5 rounded bg-[var(--surface)] border border-[var(--line)] space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--verified-text)] font-semibold">
+                          <span className="text-[12px] font-mono uppercase tracking-wider text-[var(--verified-text)] font-semibold">
                             Recommended Replacement Clause
                           </span>
                           <button
                             type="button"
                             onClick={() => copyClause(mitigationText, idx)}
-                            className="no-print text-[11px] font-medium text-[var(--text)] hover:underline"
+                            className="no-print text-[12px] font-medium text-[var(--text)] hover:underline"
                           >
                             {copiedIdx === idx ? "Copied" : "Copy Clause"}
                           </button>
@@ -407,12 +407,12 @@ export default function AnalysisReportPage() {
               remarkPlugins={[remarkGfm]}
               components={{
                 h1: ({ children }) => (
-                  <h1 className="font-light text-2xl sm:text-3xl font-light text-[var(--text)] border-b border-[var(--line)] pb-2.5 mt-6 mb-4">
+                  <h1 className="font-normal text-2xl sm:text-3xl font-normal text-[var(--text)] border-b border-[var(--line)] pb-2.5 mt-6 mb-4">
                     {children}
                   </h1>
                 ),
                 h2: ({ children }) => (
-                  <h2 className="font-light text-xl sm:text-2xl font-light text-[var(--olive)] mt-7 mb-3 pt-2 border-t border-[var(--line)]">
+                  <h2 className="font-normal text-xl sm:text-2xl font-normal text-[var(--olive)] mt-7 mb-3 pt-2 border-t border-[var(--line)]">
                     {children}
                   </h2>
                 ),
@@ -466,7 +466,7 @@ export default function AnalysisReportPage() {
                   </div>
                 ),
                 thead: ({ children }) => (
-                  <thead className="bg-[var(--bg)] border-b border-[var(--line)] text-[11px] font-mono uppercase tracking-wider text-[var(--olive)]">
+                  <thead className="bg-[var(--bg)] border-b border-[var(--line)] text-[12px] font-mono uppercase tracking-wider text-[var(--olive)]">
                     {children}
                   </thead>
                 ),
@@ -503,7 +503,7 @@ export default function AnalysisReportPage() {
           </div>
           <div className="sm:text-right">
             <div className="w-48 border-b border-[var(--line)] mb-1.5" />
-            <p className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
+            <p className="text-[12px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
               Authenticated Legal Memorandum
             </p>
           </div>
@@ -515,10 +515,10 @@ export default function AnalysisReportPage() {
         <section className="no-print vellum-card p-6 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-4">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--olive)]">
+              <span className="text-[12px] font-mono uppercase tracking-widest text-[var(--olive)]">
                 AI Counsel Matching
               </span>
-              <h2 className="text-xl font-light text-[var(--text)]">
+              <h2 className="text-xl font-normal text-[var(--text)]">
                 Recommended Lawyers &amp; Firms for This Matter
               </h2>
             </div>
@@ -543,10 +543,10 @@ export default function AnalysisReportPage() {
                     {f.aiRating}/100
                   </span>
                 </div>
-                <p className="text-[11px] text-[var(--text-secondary)]">
+                <p className="text-[12px] text-[var(--text-secondary)]">
                   {f.experienceYears} yrs experience · {(f.specialties || []).join(" · ")}
                 </p>
-                <p className="text-[11px] text-[var(--text-secondary)]">
+                <p className="text-[12px] text-[var(--text-secondary)]">
                   {f.contact?.phone} · {f.contact?.email}
                 </p>
               </div>

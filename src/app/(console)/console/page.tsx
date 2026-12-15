@@ -111,14 +111,14 @@ export default function ConsoleOverviewPage() {
               key={m.num}
               className="py-7 pr-6 border-b border-[var(--line)] sm:[&:nth-child(odd)]:border-r xl:border-r xl:last:border-r-0 xl:pl-6 xl:first:pl-0"
             >
-              <p className="flex items-baseline gap-3 text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+              <p className="flex items-baseline gap-3 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
                 <span className="text-[var(--olive)]">{m.num}</span> {m.label}
               </p>
-              <p className="mt-4 text-[clamp(28px,3vw,40px)] font-light leading-none text-[var(--text)] capitalize truncate tabular-nums">
+              <p className="mt-4 text-[clamp(28px,3vw,40px)] font-normal leading-none text-[var(--text)] capitalize truncate tabular-nums">
                 {m.value}
               </p>
               {m.detail && (
-                <p className="mt-2 font-mono text-[11px] text-[var(--text-muted)] truncate">{m.detail}</p>
+                <p className="mt-2 font-mono text-[12px] text-[var(--text-muted)] truncate">{m.detail}</p>
               )}
               <Link
                 href={m.href}
@@ -135,21 +135,21 @@ export default function ConsoleOverviewPage() {
       <section aria-label="Console directory">
         <div className="flex items-baseline justify-between gap-4 pb-2">
           <span className="eyebrow">Directory</span>
-          <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+          <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
             04 Sections
           </span>
         </div>
         <div className="border-t border-[var(--line)]">
           {directory.map((item) => (
             <Link key={item.num} href={item.href} className="index-row group px-2 sm:px-4">
-              <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--olive)] pt-1.5">
+              <span className="font-mono text-[12px] tracking-[0.14em] text-[var(--olive)] pt-1.5">
                 {item.num}
               </span>
               <span>
-                <span className="block text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+                <span className="block text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
                   {item.tag}
                 </span>
-                <span className="block mt-1.5 text-[clamp(22px,3vw,34px)] font-light leading-tight text-[var(--text)]">
+                <span className="block mt-1.5 text-[clamp(22px,3vw,34px)] font-normal leading-tight text-[var(--text)]">
                   {item.title}
                 </span>
                 <span className="block mt-2 text-sm text-[var(--text-secondary)] leading-relaxed max-w-2xl">

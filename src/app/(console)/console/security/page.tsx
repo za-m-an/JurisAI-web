@@ -38,7 +38,7 @@ export default function ConsoleSecurityPage() {
   return (
     <div className="max-w-2xl space-y-6 pb-10">
       <div className="border-b border-[var(--line)] pb-5">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
+        <span className="text-[12px] font-mono uppercase tracking-widest text-[var(--olive)]">
           Account Protection
         </span>
         <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)]">
@@ -66,7 +66,7 @@ export default function ConsoleSecurityPage() {
             {info?.totpEnabled ? "Active and protecting this console account." : "Not enrolled yet."}
           </p>
         </div>
-        <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded bg-[var(--verified-bg)] text-[var(--verified-text)] border border-[var(--verified-text)]/30">
+        <span className="text-[12px] font-mono uppercase px-2.5 py-1 rounded bg-[var(--verified-bg)] text-[var(--verified-text)] border border-[var(--verified-text)]/30">
           {info?.totpEnabled ? "Enabled" : "Optional"}
         </span>
       </div>

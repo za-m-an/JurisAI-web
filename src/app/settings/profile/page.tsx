@@ -94,7 +94,7 @@ export default function ProfileSettingsPage() {
     <div className="max-w-3xl mx-auto pb-12">
       <div className="border-b border-[var(--line)] pb-8">
         <div>
-          <Link href="/settings" className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] hover:text-[var(--olive)] editorial-transition">
+          <Link href="/settings" className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] hover:text-[var(--olive)] editorial-transition">
             ← Settings
           </Link>
           <h1 className="page-title text-[var(--text)] mt-4">
@@ -124,7 +124,7 @@ export default function ProfileSettingsPage() {
               className="w-20 h-20 rounded-[2px] object-cover border border-[var(--line-strong)]"
             />
           ) : (
-            <div className="w-20 h-20 rounded-[2px] bg-[var(--surface-selected)] text-[var(--olive)] border border-[var(--olive)] text-2xl font-light flex items-center justify-center">
+            <div className="w-20 h-20 rounded-[2px] bg-[var(--surface-selected)] text-[var(--olive)] border border-[var(--olive)] text-2xl font-normal flex items-center justify-center">
               {initials}
             </div>
           )}
@@ -149,39 +149,39 @@ export default function ProfileSettingsPage() {
                 </button>
               )}
             </div>
-            <p className="text-[11px] text-[var(--text-secondary)]">PNG, JPG, or WebP up to 1 MB.</p>
+            <p className="text-[12px] text-[var(--text-secondary)]">PNG, JPG, or WebP up to 1 MB.</p>
           </div>
         </div>
 
         <div className="space-y-4">
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">Full Name</label>
+            <label className="block text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">Full Name</label>
             <input
               type="text"
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="field-line w-full py-3 text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
+              className="field-line w-full py-3 text-lg font-normal text-[var(--text)] placeholder:text-[var(--text-muted)]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">Organisation</label>
+            <label className="block text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">Organisation</label>
             <input
               type="text"
               value={organisation}
               onChange={(e) => setOrganisation(e.target.value)}
               placeholder="Optional company or chambers name"
-              className="field-line w-full py-3 text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
+              className="field-line w-full py-3 text-lg font-normal text-[var(--text)] placeholder:text-[var(--text-muted)]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">Primary Region / Jurisdiction</label>
+            <label className="block text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">Primary Region / Jurisdiction</label>
             <select
               value={region}
               onChange={(e) => setRegion(e.target.value as "BD" | "US" | "EU")}
-              className="field-line w-full py-3 text-lg font-light text-[var(--text)] placeholder:text-[var(--text-muted)]"
+              className="field-line w-full py-3 text-lg font-normal text-[var(--text)] placeholder:text-[var(--text-muted)]"
             >
               <option value="BD">Bangladesh (BD)</option>
               <option value="US">United States (US)</option>
@@ -194,7 +194,7 @@ export default function ProfileSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="min-h-[52px] px-8 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.18em] editorial-transition disabled:opacity-60"
+            className="min-h-[52px] px-8 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition disabled:opacity-60"
           >
             {saving ? "Saving…" : "Save profile"}
           </button>

@@ -171,7 +171,7 @@ export default function ConsoleLoginPage() {
   return (
     <div className="w-full max-w-md vellum-card p-8 sm:p-10 space-y-6">
       <div className="space-y-2 border-b border-[var(--line)] pb-5">
-        <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
+        <span className="text-[12px] font-mono uppercase tracking-widest text-[var(--olive)]">
           Executive Gate
         </span>
         <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)]">
@@ -244,7 +244,7 @@ export default function ConsoleLoginPage() {
                 placeholder="000000"
                 autoFocus
               />
-              <p className="text-[11px] text-[var(--text-secondary)]">
+              <p className="text-[12px] text-[var(--text-secondary)]">
                 Enter the active 6-digit code from your authenticator app.
               </p>
             </div>
@@ -308,7 +308,7 @@ export default function ConsoleLoginPage() {
               <img src={enrollData.qrCodeDataUrl} alt="TOTP QR Code" className="w-40 h-40" />
             </div>
             <div>
-              <div className="text-[10px] text-[var(--text-secondary)] font-mono uppercase">Manual Secret Key:</div>
+              <div className="text-[12px] text-[var(--text-secondary)] font-mono uppercase">Manual Secret Key:</div>
               <div className="font-mono text-xs font-semibold text-[var(--text)] select-all break-all">
                 {enrollData.secret}
               </div>
@@ -347,7 +347,7 @@ export default function ConsoleLoginPage() {
             <h2 className="text-xs font-mono font-bold uppercase text-[var(--verified-text)]">
               Save Emergency Recovery Codes
             </h2>
-            <p className="text-[11px] text-[var(--verified-text)]/80">
+            <p className="text-[12px] text-[var(--verified-text)]/80">
               Each code can be used once if your authenticator device is lost.
             </p>
           </div>

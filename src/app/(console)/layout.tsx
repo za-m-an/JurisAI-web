@@ -72,7 +72,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
         <header className="border-b border-[var(--line)]">
           <div className="max-w-[1440px] mx-auto px-[clamp(20px,4vw,64px)] h-[68px] flex items-center justify-between gap-4">
             <Link href="/" aria-label="Juris AI home"><Wordmark sub="Executive Console" /></Link>
-            <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
+            <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)]">
               Authorized Personnel Only
             </span>
           </div>
@@ -92,13 +92,13 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
     <div className="flex h-full flex-col">
       <div className="px-6 pt-7 pb-6 border-b border-[var(--line)]">
         <Link href="/console" aria-label="Juris AI console"><Wordmark sub="Executive Console" /></Link>
-        <p className="mt-5 text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+        <p className="mt-5 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
           Administration · BD / US / EU
         </p>
       </div>
 
       <nav className="flex-1 overflow-y-auto py-4" aria-label="Admin console navigation">
-        <p className="px-6 pb-2 text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+        <p className="px-6 pb-2 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
           Index
         </p>
         {NAV_ITEMS.map((item) => {
@@ -113,7 +113,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
             >
               <span>
                 <span className="block leading-tight">{item.label}</span>
-                <span className="block mt-0.5 text-[11px] text-[var(--text-muted)]">{item.note}</span>
+                <span className="block mt-0.5 text-[12px] text-[var(--text-muted)]">{item.note}</span>
               </span>
               {active && <span aria-hidden="true" className="ml-auto text-[var(--olive)]">→</span>}
             </Link>
@@ -123,7 +123,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
 
       <div className="border-t border-[var(--line)] px-6 py-5 space-y-5">
         <div>
-          <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] mb-2.5">
+          <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] mb-2.5">
             Appearance
           </p>
           <div className="grid grid-cols-3 border border-[var(--line)]" role="radiogroup" aria-label="Theme preference">
@@ -134,7 +134,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
                 role="radio"
                 aria-checked={preference === opt}
                 onClick={() => setPreference(opt)}
-                className={`min-h-[40px] text-[11px] font-mono uppercase tracking-[0.12em] border-r last:border-r-0 border-[var(--line)] editorial-transition ${
+                className={`min-h-[40px] text-[12px] font-mono uppercase tracking-[0.12em] border-r last:border-r-0 border-[var(--line)] editorial-transition ${
                   preference === opt
                     ? "bg-[var(--surface-selected)] text-[var(--olive)]"
                     : "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
@@ -204,12 +204,12 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
                 <span className="block w-5 h-px bg-[var(--olive)]" aria-hidden="true" />
                 <span className="block w-3.5 h-px bg-current" aria-hidden="true" />
               </button>
-              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)] truncate">
+              <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] truncate">
                 Console <span className="text-[var(--olive)]">/</span>{" "}
                 <span className="text-[var(--text)]">{activeItem?.label || "Overview"}</span>
               </p>
             </div>
-            <span className="hidden sm:inline text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--olive)]">
+            <span className="hidden sm:inline text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)]">
               Authorized Personnel Only
             </span>
           </div>
@@ -219,7 +219,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
           {children}
         </main>
 
-        <footer className="border-t border-[var(--line)] px-4 sm:px-6 lg:px-[clamp(28px,4vw,56px)] py-5 flex flex-wrap gap-3 items-center justify-between text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+        <footer className="border-t border-[var(--line)] px-4 sm:px-6 lg:px-[clamp(28px,4vw,56px)] py-5 flex flex-wrap gap-3 items-center justify-between text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
           <span>Juris AI · Executive Console</span>
           <span>Bangladesh · United States · European Union</span>
         </footer>

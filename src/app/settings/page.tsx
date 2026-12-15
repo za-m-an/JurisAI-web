@@ -77,11 +77,11 @@ export default function SettingsHubPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={IMAGES.chambers} alt="" className="h-44 sm:h-56 w-full object-cover rounded-b-[8px]" />
         <div className="flex flex-wrap items-end gap-5 px-2 sm:px-6 -mt-12">
-          <span className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[var(--surface-selected)] border-4 border-[var(--bg)] text-3xl font-light text-[var(--olive)] flex items-center justify-center shrink-0">
+          <span className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[var(--surface-selected)] border-4 border-[var(--bg)] text-3xl font-normal text-[var(--olive)] flex items-center justify-center shrink-0">
             {(user?.fullName || "U").split(" ").map((x) => x[0]).slice(0, 2).join("").toUpperCase()}
           </span>
           <span className="min-w-0 pb-1">
-            <span className="block text-3xl sm:text-4xl font-light text-[var(--text)] truncate">{user?.fullName}</span>
+            <span className="block text-3xl sm:text-4xl font-normal text-[var(--text)] truncate">{user?.fullName}</span>
             <span className="block mt-1 text-sm text-[var(--text-muted)] truncate">{user?.email} · {user?.region} · {(user?.subscriptionTier || "Standard")} plan</span>
           </span>
           <Link href="/settings/profile" className="ml-auto mb-1 inline-flex min-h-[44px] items-center px-6 rounded-[6px] bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-sm font-medium editorial-transition">
@@ -97,7 +97,7 @@ export default function SettingsHubPage() {
           arranged as one quiet index.
         </p>
         {user && (
-          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+          <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
             {user.fullName} · {user.email} · {user.region || "BD"}
           </p>
         )}
@@ -108,13 +108,13 @@ export default function SettingsHubPage() {
         <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
           <div>
             <span className="eyebrow">Appearance</span>
-            <h2 className="mt-3 text-2xl font-light text-[var(--text)]">Interface theme</h2>
+            <h2 className="mt-3 text-2xl font-normal text-[var(--text)]">Interface theme</h2>
             <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
               Deep legal navy dark mode is the default — never pure black. Changes persist
               across sessions and open tabs.
             </p>
           </div>
-          <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+          <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
             Active: <span className="text-[var(--olive)] capitalize">{resolved}</span>
           </span>
         </div>
@@ -144,7 +144,7 @@ export default function SettingsHubPage() {
                   className="flex h-14 items-end p-2 border border-[var(--line-strong)] mb-4"
                   style={{ background: opt.swatch }}
                 >
-                  <span className="text-[9px] font-medium uppercase tracking-[0.24em]" style={{ color: opt.ink }}>
+                  <span className="text-[12px] font-medium uppercase tracking-[0.14em]" style={{ color: opt.ink }}>
                     Juris AI
                   </span>
                 </span>
@@ -163,12 +163,12 @@ export default function SettingsHubPage() {
       <section aria-label="Settings sections" className="border-t border-[var(--line)]">
         {sections.map((sec) => (
           <Link key={sec.href} href={sec.href} className="index-row px-2 sm:px-4">
-            <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--olive)] pt-1.5">{sec.num}</span>
+            <span className="font-mono text-[12px] tracking-[0.14em] text-[var(--olive)] pt-1.5">{sec.num}</span>
             <span>
-              <span className="block text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--text-muted)]">
+              <span className="block text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
                 {sec.tag} · {sec.current}
               </span>
-              <span className="block mt-1.5 text-[clamp(22px,3vw,32px)] font-light leading-tight text-[var(--text)]">
+              <span className="block mt-1.5 text-[clamp(22px,3vw,32px)] font-normal leading-tight text-[var(--text)]">
                 {sec.title}
               </span>
               <span className="block mt-2 text-sm text-[var(--text-secondary)] leading-relaxed max-w-2xl">

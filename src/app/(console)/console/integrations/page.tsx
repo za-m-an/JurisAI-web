@@ -210,7 +210,7 @@ export default function ConsoleIntegrationsPage() {
     <div className="space-y-8 pb-10">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--line)] pb-5">
         <div className="space-y-1">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--olive)]">
+          <span className="text-[12px] font-mono uppercase tracking-widest text-[var(--olive)]">
             AI Routing &amp; Cost Control
           </span>
           <h1 className="display text-[clamp(32px,4vw,52px)] text-[var(--text)]">
@@ -222,7 +222,7 @@ export default function ConsoleIntegrationsPage() {
         </div>
 
         <div className="px-4 py-2.5 rounded bg-[var(--surface)] border border-[var(--line)] text-xs space-y-0.5">
-          <div className="text-[10px] font-mono uppercase text-[var(--text-secondary)]">Currently Active</div>
+          <div className="text-[12px] font-mono uppercase text-[var(--text-secondary)]">Currently Active</div>
           <div className="font-semibold text-[var(--text)] capitalize">
             {activeProvider} · <span className="font-mono">{activeModel}</span>
           </div>
@@ -239,9 +239,9 @@ export default function ConsoleIntegrationsPage() {
       <section className="vellum-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <h2 className="text-xl font-light text-[var(--text)]">Token Optimizer</h2>
+            <h2 className="text-xl font-normal text-[var(--text)]">Token Optimizer</h2>
             <span
-              className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
+              className={`text-[12px] font-mono uppercase px-2 py-0.5 rounded border ${
                 tokenOpt
                   ? "bg-[var(--verified-bg)] text-[var(--verified-text)] border-[var(--verified-text)]/30"
                   : "bg-[var(--bg)] text-[var(--text-secondary)] border-[var(--line)]"
@@ -269,7 +269,7 @@ export default function ConsoleIntegrationsPage() {
 
       {/* Main Inference Providers */}
       <section className="space-y-4">
-        <h2 className="font-light text-2xl font-medium text-[var(--text)]">
+        <h2 className="font-normal text-2xl font-medium text-[var(--text)]">
           Inference Providers
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -291,23 +291,23 @@ export default function ConsoleIntegrationsPage() {
                 <div className="flex items-start justify-between gap-3 border-b border-[var(--line)] pb-4">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-xl font-light text-[var(--text)]">
+                      <h3 className="text-xl font-normal text-[var(--text)]">
                         {item.name}
                       </h3>
                       {isActive && (
-                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold">
+                        <span className="text-[12px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold">
                           Active
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] font-mono text-[var(--text-secondary)]">
+                    <p className="text-[12px] font-mono text-[var(--text-secondary)]">
                       {item.hasApiKey ? `Saved Key: ${item.maskedKey}` : "No key saved"}
                     </p>
                   </div>
 
                   {/* Separate Live Key Indicator */}
                   <span
-                    className={`text-[10px] font-mono uppercase px-2.5 py-1 rounded border flex items-center gap-1.5 ${
+                    className={`text-[12px] font-mono uppercase px-2.5 py-1 rounded border flex items-center gap-1.5 ${
                       live?.ok
                         ? "bg-[var(--verified-bg)] text-[var(--verified-text)] border-[var(--verified-text)]/30"
                         : live
@@ -326,7 +326,7 @@ export default function ConsoleIntegrationsPage() {
 
                 {/* Hot-Swap Key Input */}
                 <div className="space-y-2">
-                  <label className="block text-[11px] font-medium text-[var(--text-secondary)]">
+                  <label className="block text-[12px] font-medium text-[var(--text-secondary)]">
                     Hot-Swap API Key
                   </label>
                   <div className="flex gap-2">
@@ -416,7 +416,7 @@ export default function ConsoleIntegrationsPage() {
         <section className="vellum-card p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
             <div>
-              <h2 className="text-xl font-light text-[var(--text)]">
+              <h2 className="text-xl font-normal text-[var(--text)]">
                 Legal Advisory Service Connection
               </h2>
               <p className="text-xs text-[var(--text-secondary)]">
@@ -424,7 +424,7 @@ export default function ConsoleIntegrationsPage() {
               </p>
             </div>
             <span
-              className={`text-[10px] font-mono uppercase px-2.5 py-1 rounded border ${
+              className={`text-[12px] font-mono uppercase px-2.5 py-1 rounded border ${
                 liveStatus["rag"]?.ok
                   ? "bg-[var(--verified-bg)] text-[var(--verified-text)] border-[var(--verified-text)]/30"
                   : "bg-[var(--bg)] text-[var(--text-secondary)] border-[var(--line)]"
