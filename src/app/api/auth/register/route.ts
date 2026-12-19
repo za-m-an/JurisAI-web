@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   buildSessionCookieHeader,
+  createUserSession,
   getClientIp,
   hashPassword,
   signSessionToken,
@@ -73,10 +74,16 @@ export async function POST(req: NextRequest) {
     );
 
     const user = inserted.rows[0];
+    const sid = await createUserSession({
+      userId: user.id,
+      ip,
+      userAgent: req.headers.get("user-agent"),
+    });
     const token = await signSessionToken({
       sub: user.id,
       role: user.role,
       tv: user.token_version,
+      sid,
     });
 
     await logAudit({

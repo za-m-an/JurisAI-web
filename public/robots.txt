@@ -3,3 +3,5 @@ Disallow: /console
 Disallow: /api/console
 Disallow: /admin
 Disallow: /api/admin
+
+Sitemap: https://www.jurisai.consulting/sitemap.xml

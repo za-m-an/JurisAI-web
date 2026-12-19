@@ -18,6 +18,10 @@ export async function POST(req: NextRequest) {
     const user = await requireUser(req);
 
     await query("UPDATE users SET token_version = token_version + 1 WHERE id = $1", [user.id]);
+    await query(
+      "UPDATE user_sessions SET revoked_at = NOW() WHERE user_id = $1 AND revoked_at IS NULL",
+      [user.id]
+    );
     await logAudit({
       userId: user.id,
       action: "logout",

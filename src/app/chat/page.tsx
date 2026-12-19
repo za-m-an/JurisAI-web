@@ -42,6 +42,7 @@ function CopilotContent() {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [convError, setConvError] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
   const autoExpandedRef = useRef(false);
 
@@ -75,6 +76,11 @@ function CopilotContent() {
             const msgData = await msgRes.json();
             setMessages(msgData.messages || []);
             setActiveConvId(routeConvId);
+            setConvError("");
+          } else if (active) {
+            setActiveConvId(null);
+            setMessages([]);
+            setConvError("This consultation is unavailable or you do not have permission to view it.");
           }
         } else if (expandAnalysisId && !autoExpandedRef.current) {
           autoExpandedRef.current = true;
@@ -331,7 +337,7 @@ function CopilotContent() {
         <header className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[var(--line)]">
           <div>
             <span className="eyebrow">Legal Copilot</span>
-            <h1 className="page-title mt-3 text-[var(--text)]">Counsel, on record.</h1>
+            <h1 className="page-title mt-3 text-[var(--text)]">Research, on record.</h1>
           </div>
           {linkedAnalysis && (
             <p className="text-xs text-[var(--text-secondary)] pb-2">
@@ -343,14 +349,29 @@ function CopilotContent() {
         </header>
 
         <div className="flex-1 overflow-y-auto min-h-[320px] py-8">
-          {messages.length === 0 && (
+          {convError && (
+            <div className="max-w-[700px] mx-auto mb-6 p-4 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium flex items-center justify-between gap-3">
+              <span>{convError}</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setConvError("");
+                  handleNewConsultation();
+                }}
+                className="underline shrink-0"
+              >
+                Start new consultation
+              </button>
+            </div>
+          )}
+          {messages.length === 0 && !convError && (
             <div className="max-w-[700px] mx-auto pt-[6vh]">
               <h2 className="text-center text-[clamp(30px,4.5vw,42px)] font-normal leading-tight text-[var(--text)]">
-                Where should counsel begin?
+                Where should your review begin?
               </h2>
               <p className="mt-4 text-center text-[15px] font-normal leading-relaxed text-[var(--text-muted)] max-w-xl mx-auto">
                 Statutory remedies, enforceability, and negotiation strategy under
-                your governing law. Have qualified counsel review before acting.
+                your governing law. Not legal advice: have qualified counsel review before acting.
               </p>
               <div className="mt-12 space-y-1">
                 {prompts.map((prompt, i) => (
@@ -463,7 +484,9 @@ function CopilotContent() {
               {sending ? "Sending" : "Send →"}
             </button>
           </div>
-          <p className="mt-3 text-center text-[12px] text-[var(--text-muted)]">Juris AI can make mistakes. Qualified counsel should review before execution. · Enter to send</p>
+          <p className="mt-3 text-center text-[12px] text-[var(--text-muted)]">
+            Not legal advice: Juris AI provides automated legal information and contract analysis assistance, not formal legal counsel. Have a qualified lawyer review before acting. · Enter to send
+          </p>
         </form>
       </section>
     </div>

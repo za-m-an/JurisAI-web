@@ -36,8 +36,12 @@ export default function ProfileSettingsPage() {
   function handleAvatarUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 1_000_000) {
-      setError("Profile image must be under 1 MB.");
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+      setError("Profile image must be PNG, JPEG, or WebP. SVG is not permitted.");
+      return;
+    }
+    if (file.size > 1_048_576) {
+      setError("Profile image must be 1 MB or smaller.");
       return;
     }
     const reader = new FileReader();

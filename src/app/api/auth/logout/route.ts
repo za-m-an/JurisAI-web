@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   buildClearSessionCookieHeader,
+  extractTokenFromRequest,
   getClientIp,
-  requireUser,
+  revokeUserSession,
   verifyCsrfOrigin,
+  verifySessionToken,
 } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
+import { ensureMigrated, query } from "@/lib/db";
 import { handleRouteError } from "@/lib/http-error";
 
 export const runtime = "nodejs";
@@ -13,10 +16,21 @@ export const runtime = "nodejs";
 export async function POST(req: NextRequest) {
   try {
     verifyCsrfOrigin(req);
+    await ensureMigrated();
     let userId: string | null = null;
     try {
-      const user = await requireUser(req);
-      userId = user.id;
+      const token = extractTokenFromRequest(req);
+      if (token) {
+        const payload = await verifySessionToken(token);
+        userId = payload.sub;
+        if (payload.sid) {
+          await revokeUserSession(payload.sid, payload.sub);
+        } else {
+          await query("UPDATE users SET token_version = token_version + 1 WHERE id = $1", [
+            payload.sub,
+          ]);
+        }
+      }
     } catch {
       // Allow logout even if session is already expired
     }

@@ -21,6 +21,7 @@ export async function GET(req: NextRequest) {
         language: user.language || "en",
         avatarUrl: user.avatar_url || null,
         subscriptionTier: user.subscription_tier || "standard",
+        totpEnabled: Boolean(user.totp_enabled),
         createdAt: user.created_at,
       },
       quota,

@@ -39,7 +39,7 @@ export default function SiteFooter() {
           <div className="md:col-span-5 space-y-4">
             <Wordmark />
             <p className="text-sm text-[var(--text-secondary)] max-w-sm leading-relaxed">
-              Statutory Counsel &amp; Legal Advisory. Cross-border contract intelligence structured around statutory codes and formal legal memoranda.
+              Legal Information &amp; Contract Analysis Assistance. Cross-border contract review structured around statutory codes and formal memoranda.
             </p>
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--olive)] pt-1">
               Bangladesh · United States · European Union
@@ -105,11 +105,28 @@ export default function SiteFooter() {
 
           <div className="md:col-span-3 space-y-3">
             <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] font-medium">
-              Counsel Notice
+              Legal &amp; Notice
             </h2>
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              Submitted agreements remain within your private workspace session. Statutory analyses and memoranda are informational aids and should be reviewed by qualified legal counsel before execution.
+              Juris AI is not a law firm and does not provide legal advice. Outputs are automated legal information and contract analysis assistance for review by qualified legal counsel before execution.
             </p>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs pt-1">
+              <li>
+                <Link href="/privacy" className="text-[var(--text-secondary)] hover:text-[var(--olive)] hover:underline underline-offset-4">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="text-[var(--text-secondary)] hover:text-[var(--olive)] hover:underline underline-offset-4">
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link href="/disclaimer" className="text-[var(--text-secondary)] hover:text-[var(--olive)] hover:underline underline-offset-4">
+                  Legal Disclaimer
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
 

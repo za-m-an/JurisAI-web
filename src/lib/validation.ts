@@ -20,6 +20,8 @@ export const RegisterSchema = z
 export const LoginSchema = z.object({
   email: z.string().trim().email().transform((s) => s.toLowerCase()),
   password: z.string().min(1),
+  totpCode: z.string().trim().optional(),
+  recoveryCode: z.string().trim().optional(),
 });
 
 export const ChatRequestSchema = z.object({

@@ -1,14 +1,22 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { sanitizeNextPath } from "@/lib/safe-redirect";
 
-export default function LoginPage() {
+function LoginFormContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextPath = sanitizeNextPath(searchParams.get("next"), "/dashboard");
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [needsTotp, setNeedsTotp] = useState(false);
+  const [useRecovery, setUseRecovery] = useState(false);
+  const [totpCode, setTotpCode] = useState("");
+  const [recoveryCode, setRecoveryCode] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -17,11 +25,11 @@ export default function LoginPage() {
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data?.user) {
-          router.replace("/dashboard");
+          router.replace(nextPath);
         }
       })
       .catch(() => {});
-  }, [router]);
+  }, [router, nextPath]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -29,20 +37,35 @@ export default function LoginPage() {
     setSubmitting(true);
 
     try {
+      const payload: Record<string, string> = { email, password };
+      if (needsTotp) {
+        if (useRecovery) {
+          payload.recoveryCode = recoveryCode.trim();
+        } else {
+          payload.totpCode = totpCode.trim();
+        }
+      }
+
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json();
       if (!res.ok) {
+        if (data.error === "totp_required" || data.totpRequired) {
+          setNeedsTotp(true);
+          setError("");
+          setSubmitting(false);
+          return;
+        }
         setError(data.message || "Invalid email or password.");
         setSubmitting(false);
         return;
       }
 
-      window.location.href = "/dashboard";
+      window.location.href = nextPath;
     } catch {
       setError("Unable to reach the authentication service. Please try again.");
       setSubmitting(false);
@@ -56,7 +79,7 @@ export default function LoginPage() {
           <span className="eyebrow">Client Portal</span>
           <h1 className="page-title mt-4 text-[var(--text)]">Welcome back.</h1>
           <p className="mt-4 text-base sm:text-lg font-normal text-[var(--text-secondary)] leading-relaxed">
-            Your analyses, Copilot workspace, and regional counsel — on record.
+            Your analyses, Copilot workspace, and regional directory, on record.
           </p>
         </div>
 
@@ -110,12 +133,58 @@ export default function LoginPage() {
             </div>
           </div>
 
+          {needsTotp && (
+            <div className="p-4 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="totp-input"
+                  className="block text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)]"
+                >
+                  {useRecovery ? "Recovery Code" : "Two-Factor Authenticator Code"}
+                </label>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUseRecovery((prev) => !prev);
+                    setError("");
+                  }}
+                  className="text-xs text-[var(--text-secondary)] hover:text-[var(--olive)] underline"
+                >
+                  {useRecovery ? "Use authenticator code" : "Use a recovery code"}
+                </button>
+              </div>
+              {useRecovery ? (
+                <input
+                  id="totp-input"
+                  type="text"
+                  required
+                  value={recoveryCode}
+                  onChange={(e) => setRecoveryCode(e.target.value)}
+                  placeholder="XXXXX-XXXXX"
+                  className="field-line w-full py-2.5 text-base font-mono text-[var(--text)] placeholder:text-[var(--text-muted)]"
+                />
+              ) : (
+                <input
+                  id="totp-input"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  required
+                  value={totpCode}
+                  onChange={(e) => setTotpCode(e.target.value)}
+                  placeholder="6-digit code"
+                  className="field-line w-full py-2.5 text-base font-mono text-[var(--text)] placeholder:text-[var(--text-muted)]"
+                />
+              )}
+            </div>
+          )}
+
           <button
             type="submit"
             disabled={submitting}
             className="w-full min-h-[56px] px-4 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] disabled:opacity-60 text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition"
           >
-            {submitting ? "Signing in…" : "Sign in →"}
+            {submitting ? "Signing in..." : needsTotp ? "Verify & Sign in" : "Sign in"}
           </button>
         </form>
 
@@ -127,15 +196,31 @@ export default function LoginPage() {
           >
             Create an Account
           </Link>
-          <p className="text-[12px] text-[var(--text-muted)] pt-1">
+          <p className="text-[12px] text-[var(--text-muted)] pt-1 leading-relaxed">
             By signing in you agree to our{" "}
-            <Link href="/register" className="underline hover:text-[var(--text)]">
-              Terms of Service &amp; Confidentiality Notice
+            <Link href="/terms" className="underline hover:text-[var(--text)]">
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" className="underline hover:text-[var(--text)]">
+              Privacy Policy
+            </Link>
+            , and acknowledge our{" "}
+            <Link href="/disclaimer" className="underline hover:text-[var(--text)]">
+              Legal Disclaimer
             </Link>
             .
           </p>
         </div>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-[72vh]" />}>
+      <LoginFormContent />
+    </Suspense>
   );
 }

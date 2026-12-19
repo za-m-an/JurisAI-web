@@ -5,6 +5,24 @@ const SESSION_COOKIE_NAME = "juris_session";
 const ADMIN_SESSION_COOKIE_NAME = "juris_admin_session";
 const ADMIN_AUDIENCE = "juris-admin";
 
+function generateNonce(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+function buildCspHeader(nonce: string): string {
+  const isDev = process.env.NODE_ENV !== "production";
+  const scriptSrc = isDev
+    ? `script-src 'self' 'unsafe-inline' 'unsafe-eval'`
+    : `script-src 'self' 'nonce-${nonce}'`;
+  return `default-src 'self'; ${scriptSrc}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`;
+}
+
 const PROTECTED_USER_PREFIXES = [
   "/dashboard",
   "/analyze",
@@ -64,6 +82,19 @@ function isIpAllowed(clientIp: string, allowedListStr: string): boolean {
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const isApi = pathname.startsWith("/api/");
+  const nonce = generateNonce();
+  const cspHeader = buildCspHeader(nonce);
+
+  const nextWithCsp = () => {
+    const requestHeaders = new Headers(req.headers);
+    requestHeaders.set("x-nonce", nonce);
+    requestHeaders.set("Content-Security-Policy", cspHeader);
+    const resp = NextResponse.next({
+      request: { headers: requestHeaders },
+    });
+    resp.headers.set("Content-Security-Policy", cspHeader);
+    return resp;
+  };
 
   // 1. Return 404 immediately for old /admin and /api/admin paths
   if (
@@ -117,7 +148,7 @@ export async function middleware(req: NextRequest) {
       pathname.startsWith("/api/console/auth/logout");
 
     if (isPublicConsoleEndpoint) {
-      const resp = NextResponse.next();
+      const resp = nextWithCsp();
       resp.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
       resp.headers.set("Cache-Control", "no-store");
       return resp;
@@ -152,7 +183,7 @@ export async function middleware(req: NextRequest) {
         }
       }
 
-      const resp = NextResponse.next();
+      const resp = nextWithCsp();
       resp.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
       resp.headers.set("Cache-Control", "no-store");
       return resp;
@@ -191,14 +222,14 @@ export async function middleware(req: NextRequest) {
           throw new Error("Token expired or invalid audience");
         }
       }
-      return NextResponse.next();
+      return nextWithCsp();
     } catch {
       const loginUrl = new URL("/login", req.url);
       return NextResponse.redirect(loginUrl);
     }
   }
 
-  return NextResponse.next();
+  return nextWithCsp();
 }
 
 export const config = {

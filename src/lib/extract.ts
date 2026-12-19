@@ -62,9 +62,16 @@ export function detectAndValidateFileType(
     );
   }
 
-  // 3. Check plain text (.txt or text/plain) and ensure it is not a disguised binary file
+  // 3. Check plain text (.txt or text/plain) and ensure it is not a disguised binary file or SVG
   const lowerName = (fileName || "").toLowerCase();
   const lowerMime = (mimeType || "").toLowerCase();
+  if (lowerName.endsWith(".svg") || lowerMime.includes("image/svg+xml")) {
+    throw new ExtractionError(
+      400,
+      "invalid_file_type",
+      "SVG files are not permitted. Please upload a valid PDF, DOCX, or TXT file."
+    );
+  }
   const isTxtExtOrMime = lowerName.endsWith(".txt") || lowerMime.startsWith("text/plain");
   if (isTxtExtOrMime) {
     // Reject if NUL bytes exist in the first 8 KB
@@ -77,6 +84,14 @@ export function detectAndValidateFileType(
           "Binary content detected in .txt upload. Only valid UTF-8 text, PDF, or DOCX files are accepted."
         );
       }
+    }
+    const headUtf8 = Buffer.from(bytes.subarray(0, Math.min(bytes.byteLength, 2048))).toString("utf8");
+    if (/^\s*(?:<\?xml[^>]*>\s*)?(?:<!DOCTYPE[^>]*>\s*)?<svg[\s>]/i.test(headUtf8)) {
+      throw new ExtractionError(
+        400,
+        "invalid_file_type",
+        "SVG files are not permitted. Please upload a valid PDF, DOCX, or TXT file."
+      );
     }
     return { docType: "txt", normalizedMime: "text/plain" };
   }

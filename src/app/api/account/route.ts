@@ -7,6 +7,7 @@ import {
   verifyPassword,
 } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
+import { validateAvatarDataUri } from "@/lib/avatar";
 import { ensureMigrated, query, tx } from "@/lib/db";
 import { handleRouteError, jsonError } from "@/lib/http-error";
 import { DeleteAccountSchema, UpdateProfileSchema } from "@/lib/validation";
@@ -42,8 +43,10 @@ export async function PATCH(req: NextRequest) {
       params.push(parsed.language);
     }
     if (parsed.avatarUrl !== undefined) {
+      const validatedAvatar =
+        parsed.avatarUrl === null ? null : validateAvatarDataUri(parsed.avatarUrl);
       updates.push(`avatar_url = $${idx++}`);
-      params.push(parsed.avatarUrl);
+      params.push(validatedAvatar);
     }
     if (parsed.subscriptionTier !== undefined) {
       updates.push(`subscription_tier = $${idx++}`);

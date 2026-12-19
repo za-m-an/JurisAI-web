@@ -250,6 +250,22 @@ export default function RegisterPage() {
           >
             Register
           </button>
+
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed text-center">
+            By creating an account, you agree to our{" "}
+            <Link href="/terms" className="underline hover:text-[var(--text)]">
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" className="underline hover:text-[var(--text)]">
+              Privacy Policy
+            </Link>
+            , and acknowledge our{" "}
+            <Link href="/disclaimer" className="underline hover:text-[var(--text)]">
+              Legal Disclaimer
+            </Link>{" "}
+            (Juris AI is not a law firm and does not provide legal advice).
+          </p>
         </form>
 
         <div className="pt-4 border-t border-[var(--line)] text-center">
@@ -289,10 +305,11 @@ export default function RegisterPage() {
                 and your Copilot consultation history so you can revisit ongoing cases at any time.
               </p>
               <p>
-                <strong className="text-[var(--text)]">3. Statutory Advisory &amp; Representation:</strong>{" "}
-                Juris AI provides structured legal counsel grounded in statutory law and judicial
-                precedents for your selected jurisdiction. Where formal court representation is
-                required, you may engage verified regional law firms directly through our directory.
+                <strong className="text-[var(--text)]">3. Informational Assistance Only:</strong>{" "}
+                Juris AI provides AI-assisted legal information and contract analysis assistance
+                grounded in statutory references for your selected jurisdiction. It is not a law
+                firm and does not provide legal advice. Where formal representation is required, you
+                may consult regional law firms through our directory.
               </p>
               <p>
                 <strong className="text-[var(--text)]">4. User Sovereignty:</strong>{" "}
@@ -309,7 +326,19 @@ export default function RegisterPage() {
                 className="mt-0.5 h-4 w-4 rounded border-[var(--line)] text-[var(--text)] focus:ring-[var(--olive)]"
               />
               <span className="text-xs text-[var(--text)] leading-snug">
-                I have read and agree to the Juris AI Terms of Service and Data Handling Policy.
+                I have read and agree to the Juris AI{" "}
+                <Link href="/terms" className="underline hover:text-[var(--olive)]">
+                  Terms of Service
+                </Link>
+                ,{" "}
+                <Link href="/privacy" className="underline hover:text-[var(--olive)]">
+                  Privacy Policy
+                </Link>
+                , and{" "}
+                <Link href="/disclaimer" className="underline hover:text-[var(--olive)]">
+                  Legal Disclaimer
+                </Link>
+                .
               </span>
             </label>
 

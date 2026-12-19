@@ -41,7 +41,7 @@ export default function LandingPage() {
     {
       num: "02",
       label: "Legal Copilot",
-      title: "Strategic Case Counsel",
+      title: "Statutory Research & Drafting",
       desc: "Expand analysis reports into a private consultation workspace for negotiation strategy, statutory remedies, and drafting options.",
       href: "/chat",
     },
@@ -67,7 +67,7 @@ export default function LandingPage() {
           </div>
 
           <h1 className="text-[clamp(42px,6.5vw,92px)] font-light text-[var(--text)] leading-[1.02] tracking-[-0.02em] max-w-5xl mb-10 sm:mb-12 animate-rise">
-            Authoritative legal counsel for every contract you sign.
+            Statutory contract analysis for every agreement you review.
           </h1>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">

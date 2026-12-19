@@ -25,6 +25,8 @@ export interface AuthenticatedUser {
   subscription_tier?: string;
   is_active: boolean;
   token_version: number;
+  totp_enabled?: boolean;
+  currentSessionId?: string;
   created_at: string;
   last_login_at: string | null;
 }
@@ -33,6 +35,7 @@ export interface SessionJwtPayload {
   sub: string;
   role: UserRole;
   tv: number;
+  sid?: string;
 }
 
 export class AuthError extends Error {
@@ -88,12 +91,15 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 
 export async function signSessionToken(payload: SessionJwtPayload): Promise<string> {
   const secret = getJwtSecretBytes();
-  return new jose.SignJWT({ role: payload.role, tv: payload.tv })
+  const jwt = new jose.SignJWT({ role: payload.role, tv: payload.tv })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(payload.sub)
     .setIssuedAt()
-    .setExpirationTime("7d")
-    .sign(secret);
+    .setExpirationTime("7d");
+  if (payload.sid) {
+    jwt.setJti(payload.sid);
+  }
+  return jwt.sign(secret);
 }
 
 export async function verifySessionToken(token: string): Promise<SessionJwtPayload> {
@@ -111,7 +117,37 @@ export async function verifySessionToken(token: string): Promise<SessionJwtPaylo
     sub: payload.sub,
     role: payload.role as UserRole,
     tv: payload.tv,
+    sid: typeof payload.jti === "string" ? payload.jti : undefined,
   };
+}
+
+export async function createUserSession(params: {
+  userId: string;
+  ip: string | null;
+  userAgent: string | null;
+}): Promise<string> {
+  await ensureMigrated();
+  const res = await query<{ id: string }>(
+    `INSERT INTO user_sessions (user_id, ip, user_agent)
+     VALUES ($1, $2, $3)
+     RETURNING id`,
+    [params.userId, params.ip, params.userAgent ? params.userAgent.slice(0, 500) : null]
+  );
+  return res.rows[0].id;
+}
+
+export async function revokeUserSession(sid: string, userId?: string): Promise<boolean> {
+  await ensureMigrated();
+  const res = userId
+    ? await query(
+        `UPDATE user_sessions SET revoked_at = NOW() WHERE id = $1 AND user_id = $2 AND revoked_at IS NULL`,
+        [sid, userId]
+      )
+    : await query(
+        `UPDATE user_sessions SET revoked_at = NOW() WHERE id = $1 AND revoked_at IS NULL`,
+        [sid]
+      );
+  return res.rowCount > 0;
 }
 
 export function buildSessionCookieHeader(token: string, maxAgeSeconds = 7 * 24 * 60 * 60): string {
@@ -149,7 +185,7 @@ export async function requireUser(req: NextRequest | Request): Promise<Authentic
   }
 
   const res = await query<AuthenticatedUser>(
-    `SELECT id, email, full_name, role, professional_level, organisation, region, language, avatar_url, subscription_tier, is_active, token_version, created_at, last_login_at
+    `SELECT id, email, full_name, role, professional_level, organisation, region, language, avatar_url, subscription_tier, is_active, token_version, totp_enabled, created_at, last_login_at
      FROM users WHERE id = $1 LIMIT 1`,
     [jwtPayload.sub]
   );
@@ -157,6 +193,26 @@ export async function requireUser(req: NextRequest | Request): Promise<Authentic
   if (!user || !user.is_active || Number(user.token_version) !== Number(jwtPayload.tv)) {
     throw new AuthError(401, "unauthorized", "Session has been revoked or account is disabled");
   }
+
+  if (jwtPayload.sid) {
+    const sessRes = await query<{ id: string; revoked_at: string | null; expires_at: string; last_seen_at: string }>(
+      `SELECT id, revoked_at, expires_at, last_seen_at
+       FROM user_sessions
+       WHERE id = $1 AND user_id = $2
+       LIMIT 1`,
+      [jwtPayload.sid, user.id]
+    );
+    const sess = sessRes.rows[0];
+    if (!sess || sess.revoked_at !== null || new Date(sess.expires_at).getTime() < Date.now()) {
+      throw new AuthError(401, "unauthorized", "Session has been signed out or expired");
+    }
+    user.currentSessionId = sess.id;
+    const lastSeenMs = new Date(sess.last_seen_at).getTime();
+    if (Date.now() - lastSeenMs > 60_000) {
+      await query("UPDATE user_sessions SET last_seen_at = NOW() WHERE id = $1", [sess.id]).catch(() => {});
+    }
+  }
+
   return user;
 }
 

@@ -1,4 +1,5 @@
 import React from "react";
+import { headers } from "next/headers";
 import { Poppins, IBM_Plex_Mono } from "next/font/google";
 import Navigation from "@/components/navigation";
 import MainWrapper from "@/components/main-wrapper";
@@ -24,9 +25,9 @@ const plexMono = IBM_Plex_Mono({
 
 
 export const metadata = {
-  title: "Juris AI — Cross-Border Legal Counsel & Contract Intelligence",
+  title: "Juris AI | Cross-Border Contract Analysis & Legal Information",
   description:
-    "Authoritative legal counsel, statutory contract analysis, and institutional case advisory across Bangladesh, the United States, and the European Union.",
+    "Legal information and statutory contract analysis assistance across Bangladesh, the United States, and the European Union.",
   icons: {
     icon: "/icon.png",
     shortcut: "/favicon.ico",
@@ -41,6 +42,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const nonce = headers().get("x-nonce") || undefined;
   return (
     <html
       lang="en"
@@ -51,7 +53,7 @@ export default function RootLayout({
     >
       <head>
         <meta name="theme-color" content="#0B1626" />
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] font-sans antialiased overflow-x-hidden">
         <ThemeProvider>
