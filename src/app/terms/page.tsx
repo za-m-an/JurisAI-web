@@ -16,9 +16,6 @@ export default function TermsOfServicePage() {
         <p className="text-xs font-mono text-[var(--text-muted)]">
           Last updated: 20 December 2026
         </p>
-        <div className="border border-[var(--line-strong)] bg-[var(--surface)] p-4 rounded-[2px] text-xs text-[var(--text-secondary)] leading-relaxed">
-          Draft terms notice: These Terms of Service are provided in draft form for owner and qualified legal counsel review.
-        </div>
       </header>
 
       <section className="space-y-3">
@@ -70,10 +67,10 @@ export default function TermsOfServicePage() {
       <section className="border-t border-[var(--line)] pt-8 space-y-3">
         <h2 className="text-xl font-normal text-[var(--text)]">7. Governing Law &amp; Contact</h2>
         <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-          Governing law and dispute resolution forum: [Governing Law and Dispute Resolution Forum Pending Owner Confirmation].
+          Governing law and dispute resolution forum: the Laws of the People&apos;s Republic of Bangladesh, and the Courts of Dhaka.
         </p>
         <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-          Legal contact: <span className="font-mono text-[var(--text)]">legal@jurisai.consulting</span> (Owner to confirm final monitored mailbox).
+          Legal contact: <span className="font-mono text-[var(--text)]">info@thinkings.tech</span>.
         </p>
       </section>
 

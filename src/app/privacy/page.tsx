@@ -16,9 +16,6 @@ export default function PrivacyPolicyPage() {
         <p className="text-xs font-mono text-[var(--text-muted)]">
           Last updated: 20 December 2026
         </p>
-        <div className="border border-[var(--line-strong)] bg-[var(--surface)] p-4 rounded-[2px] text-xs text-[var(--text-secondary)] leading-relaxed">
-          Draft policy notice: This privacy notice describes current platform data handling and is provided in draft form for owner and qualified legal counsel review.
-        </div>
       </header>
 
       <section className="space-y-3">
@@ -84,10 +81,10 @@ export default function PrivacyPolicyPage() {
       <section className="border-t border-[var(--line)] pt-8 space-y-3">
         <h2 className="text-xl font-normal text-[var(--text)]">7. Contact &amp; Governing Law</h2>
         <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-          Privacy contact: <span className="font-mono text-[var(--text)]">privacy@jurisai.consulting</span> (Owner to confirm final monitored mailbox).
+          Privacy contact: <span className="font-mono text-[var(--text)]">info@thinkings.tech</span>.
         </p>
         <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-          Governing law and forum: [Governing Law and Venue Pending Owner Confirmation, e.g., Laws of the People&apos;s Republic of Bangladesh / Courts of Dhaka].
+          Governing law and forum: the Laws of the People&apos;s Republic of Bangladesh, and the Courts of Dhaka.
         </p>
       </section>
 
