@@ -344,7 +344,7 @@ export default function AnalysisReportPage() {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="space-y-0.5">
                         <span className="text-[12px] font-mono uppercase tracking-wider text-[var(--olive)]">
-                          Finding 0{idx + 1} {risk.clause_reference ? `· ${risk.clause_reference}` : ""}
+                          Finding {String(idx + 1).padStart(2, "0")} {risk.clause_reference ? `· ${risk.clause_reference}` : ""}
                         </span>
                         <h3 className="font-bold text-lg font-normal text-[var(--text)]">
                           {risk.issue || risk.title || `Contractual Risk Vector ${idx + 1}`}

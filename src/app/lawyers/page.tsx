@@ -324,15 +324,23 @@ export default function LawFirmsPage() {
                     Listed Chambers Details
                   </span>
                   <div className="space-y-1.5 text-[var(--text)] pt-1">
-                    <p>
-                      <strong className="text-[var(--text-secondary)] font-normal">Tel:</strong> {firm.contact.phone}
-                    </p>
-                    <p>
-                      <strong className="text-[var(--text-secondary)] font-normal">Email:</strong>{" "}
-                      <a href={`mailto:${firm.contact.email}`} className="text-[var(--olive)] hover:underline">
-                        {firm.contact.email}
-                      </a>
-                    </p>
+                    {firm.contact.phone && !/unlisted|0000-000000/i.test(firm.contact.phone) && (
+                      <p>
+                        <strong className="text-[var(--text-secondary)] font-normal">Tel:</strong> {firm.contact.phone}
+                      </p>
+                    )}
+                    {firm.contact.email && !/^unlisted@/i.test(firm.contact.email) && (
+                      <p>
+                        <strong className="text-[var(--text-secondary)] font-normal">Email:</strong>{" "}
+                        <a href={`mailto:${firm.contact.email}`} className="text-[var(--olive)] hover:underline">
+                          {firm.contact.email}
+                        </a>
+                      </p>
+                    )}
+                    {(!firm.contact.phone || /unlisted|0000-000000/i.test(firm.contact.phone)) &&
+                      (!firm.contact.email || /^unlisted@/i.test(firm.contact.email)) && (
+                        <p className="text-[var(--text-muted)]">Direct contact not listed. Use the chambers address below.</p>
+                      )}
                     <p>
                       <strong className="text-[var(--text-secondary)] font-normal">Address:</strong> {firm.contact.address}
                     </p>

@@ -201,7 +201,7 @@ export default function Navigation() {
             </button>
 
             {loading && (
-              <span className="hidden md:inline text-[12px] uppercase tracking-[0.14em] text-[var(--text-muted)] opacity-70 select-none py-3" aria-hidden="true">Sign In</span>
+              <span className="hidden md:block w-16 h-3 rounded-full bg-[var(--surface-selected)] animate-pulse" aria-hidden="true" />
             )}
             {!loading && !user && (
               <Link

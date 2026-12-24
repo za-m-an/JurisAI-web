@@ -17,8 +17,9 @@ interface UserInfo {
 interface QuotaInfo {
   analysesUsedThisMonth: number;
   analysesLimitPerMonth: number;
-  chatsUsedToday: number;
-  chatsLimitPerDay: number;
+  chatUsedToday: number;
+  chatLimitPerDay: number;
+  mattersCount: number;
 }
 
 interface AnalysisSummary {
@@ -29,6 +30,7 @@ interface AnalysisSummary {
   jurisdictions: string[];
   briefSummary: string | null;
   risksCount: number;
+  hasReport: boolean;
   createdAt: string;
 }
 
@@ -89,8 +91,9 @@ export default function HomeWorkspacePage() {
   const analysesUsed = quota?.analysesUsedThisMonth ?? 0;
   const analysesLimit = quota?.analysesLimitPerMonth ?? 3;
   const usagePct = Math.min(100, Math.round((analysesUsed / Math.max(1, analysesLimit)) * 100));
-  const chatsUsed = quota?.chatsUsedToday ?? 0;
-  const chatsLimit = quota?.chatsLimitPerDay ?? 30;
+  const chatsUsed = quota?.chatUsedToday ?? 0;
+  const chatsLimit = quota?.chatLimitPerDay ?? 30;
+  const mattersCount = quota?.mattersCount ?? 0;
   const chatsPct = Math.min(100, Math.round((chatsUsed / Math.max(1, chatsLimit)) * 100));
 
   const recentItems = [
@@ -99,9 +102,11 @@ export default function HomeWorkspacePage() {
       id: a.id,
       ref: a.referenceCode,
       title: a.docName,
-      subtitle: `${a.jurisdictions.join(" · ")} · ${a.risksCount} risk findings`,
+      subtitle: a.hasReport
+        ? `${a.jurisdictions.join(" · ")} · ${a.risksCount} risk findings`
+        : `${a.jurisdictions.join(" · ")} · ${a.status === "failed" ? "Analysis failed, no report" : "Analysis in progress"}`,
       date: a.createdAt,
-      href: `/analyses/${a.id}`,
+      href: a.hasReport ? `/analyses/${a.id}` : null,
     })),
     ...conversations.map((c) => ({
       type: "query" as const,
@@ -114,7 +119,7 @@ export default function HomeWorkspacePage() {
     })),
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-  const ongoingCase = analyses.find((a) => a.status === "done");
+  const ongoingCase = analyses.find((a) => a.status === "done" && a.hasReport);
   const firstName = user?.fullName?.split(" ")[0] || "Counsel";
 
   return (
@@ -172,7 +177,7 @@ export default function HomeWorkspacePage() {
         </div>
         <div className="py-9 sm:pl-8 border-t sm:border-t-0 border-[var(--line)]">
           <p className="text-[clamp(44px,5vw,64px)] font-normal leading-none text-[var(--olive)] tabular-nums">
-            {recentItems.length}
+            {mattersCount}
           </p>
           <p className="mt-3 text-sm text-[var(--text-secondary)]">
             Matters on record
@@ -207,8 +212,9 @@ export default function HomeWorkspacePage() {
           </div>
         ) : (
           <div className="mt-6 border-t border-[var(--line)]">
-            {recentItems.slice(0, 8).map((item, i) => (
-              <Link key={`${item.type}-${item.id}`} href={item.href} className="index-row px-1">
+            {recentItems.slice(0, 8).map((item, i) => {
+              const row = (
+                <>
                 <span className="text-[12px] tracking-[0.14em] text-[var(--olive)] pt-1.5 tabular-nums">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -222,9 +228,15 @@ export default function HomeWorkspacePage() {
                   </span>
                   <span className="block mt-1 text-sm text-[var(--text-secondary)]">{item.subtitle}</span>
                 </span>
-                <span className="index-arrow text-[var(--text-muted)] pt-2" aria-hidden="true">→</span>
-              </Link>
-            ))}
+                <span className="index-arrow text-[var(--text-muted)] pt-2" aria-hidden="true">{item.href ? "→" : ""}</span>
+                </>
+              );
+              return item.href ? (
+                <Link key={`${item.type}-${item.id}`} href={item.href} className="index-row px-1">{row}</Link>
+              ) : (
+                <div key={`${item.type}-${item.id}`} className="index-row px-1 opacity-70" aria-disabled="true">{row}</div>
+              );
+            })}
           </div>
         )}
       </section>

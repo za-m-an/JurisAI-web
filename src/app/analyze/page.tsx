@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import LoadingScreen from "@/components/loading-screen";
 
@@ -36,6 +36,11 @@ export default function DocumentAnalyzerPage() {
   const [activeStep, setActiveStep] = useState(0);
   const [error, setError] = useState("");
   const [loadingAuth, setLoadingAuth] = useState(true);
+  const errorRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (error) errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [error]);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -166,7 +171,7 @@ export default function DocumentAnalyzerPage() {
       ) : (
         <form onSubmit={handleSubmit} className="pt-10 space-y-12">
           {error && (
-            <div className="p-3.5 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
+            <div ref={errorRef} role="alert" className="p-3.5 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
               {error}
             </div>
           )}
@@ -350,6 +355,9 @@ export default function DocumentAnalyzerPage() {
             />
           </div>
 
+          {error && (
+            <p role="alert" className="text-sm text-[var(--risk-high-text)] text-right">{error}</p>
+          )}
           <div className="pt-2 flex items-center justify-end">
             <button
               type="submit"

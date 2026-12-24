@@ -82,6 +82,7 @@ export async function getUserQuotaUsage(user: AuthenticatedUser): Promise<{
   analysesLimitPerMonth: number;
   chatUsedToday: number;
   chatLimitPerDay: number;
+  mattersCount: number;
 }> {
   await ensureMigrated();
   await cleanupStuckAnalyses();
@@ -105,21 +106,34 @@ export async function getUserQuotaUsage(user: AuthenticatedUser): Promise<{
     [user.id, dayStart]
   );
 
+  const mattersRes = await query<{ cnt: string | number }>(
+    `SELECT
+       (SELECT COUNT(*) FROM analyses WHERE user_id = $1) +
+       (SELECT COUNT(*) FROM conversations WHERE user_id = $1) AS cnt`,
+    [user.id]
+  );
+
+  // Single source of truth for limits: role settings, raised by paid tier.
+  // Enterprise is unlimited, Professional floors at 30 analyses and 100 chats.
   const roleKey = user.role === "admin" ? "business" : user.role;
-  const analysesLimit =
-    user.role === "admin"
-      ? 9999
-      : Number((settings as any)[`quota.${roleKey}.analyses_per_month`] ?? 3);
-  const chatLimit =
-    user.role === "admin"
-      ? 9999
-      : Number((settings as any)[`quota.${roleKey}.chat_per_day`] ?? 30);
+  const tier = (user.subscription_tier || "standard").toLowerCase();
+  let analysesLimit = Number((settings as any)[`quota.${roleKey}.analyses_per_month`] ?? 3);
+  let chatLimit = Number((settings as any)[`quota.${roleKey}.chat_per_day`] ?? 30);
+  if (tier === "professional") {
+    analysesLimit = Math.max(analysesLimit, 30);
+    chatLimit = Math.max(chatLimit, 100);
+  }
+  if (tier === "enterprise" || user.role === "admin") {
+    analysesLimit = 9999;
+    chatLimit = 9999;
+  }
 
   return {
     analysesUsedThisMonth: Number(analysesRes.rows[0]?.cnt || 0),
     analysesLimitPerMonth: analysesLimit,
     chatUsedToday: Number(chatRes.rows[0]?.cnt || 0),
     chatLimitPerDay: chatLimit,
+    mattersCount: Number(mattersRes.rows[0]?.cnt || 0),
   };
 }
 

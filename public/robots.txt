@@ -1,7 +1,12 @@
 User-agent: *
-Disallow: /console
-Disallow: /api/console
-Disallow: /admin
-Disallow: /api/admin
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /chat
+Disallow: /analyze
+Disallow: /analyses
+Disallow: /lawyers
+Disallow: /settings
+Disallow: /login
+Disallow: /register
 
 Sitemap: https://www.jurisai.consulting/sitemap.xml

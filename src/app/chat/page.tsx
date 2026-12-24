@@ -44,6 +44,19 @@ function CopilotContent() {
   const [loading, setLoading] = useState(true);
   const [convError, setConvError] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+
+  useEffect(() => {
+    if (!sending) { setElapsed(0); return; }
+    const started = Date.now();
+    const timer = setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, [sending]);
+
+  function handleCancelSend() {
+    abortRef.current?.abort();
+  }
   const autoExpandedRef = useRef(false);
 
   useEffect(() => {
@@ -119,10 +132,13 @@ function CopilotContent() {
     };
     setMessages([tempUserMsg]);
     setSending(true);
+    const controller = new AbortController();
+    abortRef.current = controller;
 
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: prompt,
@@ -146,7 +162,10 @@ function CopilotContent() {
         ]);
         refreshConversations();
       }
+    } catch {
+      setMessages([tempUserMsg, { id: `temp-c-${Date.now()}`, role: "assistant", content: "Request cancelled. You can ask again when ready." }]);
     } finally {
+      abortRef.current = null;
       setSending(false);
     }
   }
@@ -197,10 +216,13 @@ function CopilotContent() {
     };
     setMessages((prev) => [...prev, optimisticMsg]);
     setSending(true);
+    const controller = new AbortController();
+    abortRef.current = controller;
 
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           conversationId: activeConvId,
@@ -236,16 +258,20 @@ function CopilotContent() {
           },
         ]);
       }
-    } catch {
+    } catch (err) {
+      const cancelled = err instanceof DOMException && err.name === "AbortError";
       setMessages((prev) => [
         ...prev,
         {
           id: `err-${Date.now()}`,
           role: "assistant",
-          content: "Connection interrupted. Please try sending your question again.",
+          content: cancelled
+            ? "Request cancelled. You can ask again when ready."
+            : "Connection interrupted. Please try sending your question again.",
         },
       ]);
     } finally {
+      abortRef.current = null;
       setSending(false);
     }
   }
@@ -452,7 +478,13 @@ function CopilotContent() {
               <div className="h-px bg-[var(--line)] overflow-hidden" aria-hidden="true">
                 <div className="pulse-line h-px bg-[var(--olive)]" />
               </div>
-              <p className="mt-3 text-sm font-normal text-[var(--text-muted)]">Formulating counsel…</p>
+              <p className="mt-3 text-sm font-normal text-[var(--text-muted)]">
+                {elapsed < 15 ? "Formulating counsel" : elapsed < 45 ? "Reviewing statutory sources" : "Still working, complex questions can take a minute or more"}
+                {" · "}{elapsed}s elapsed
+              </p>
+              <button type="button" onClick={handleCancelSend} className="mt-3 min-h-[44px] px-5 rounded-full border border-[var(--line-strong)] text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)] hover:text-[var(--olive)] editorial-transition">
+                Cancel request
+              </button>
             </div>
           )}
           <div ref={bottomRef} />

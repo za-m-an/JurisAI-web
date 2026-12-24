@@ -18,6 +18,13 @@ export default function SettingsHubPage() {
     language: string;
     subscriptionTier: string;
   } | null>(null);
+  const [quota, setQuota] = useState<{
+    analysesUsedThisMonth: number;
+    analysesLimitPerMonth: number;
+    chatUsedToday: number;
+    chatLimitPerDay: number;
+    mattersCount: number;
+  } | null>(null);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -28,6 +35,7 @@ export default function SettingsHubPage() {
           return;
         }
         setUser(data.user);
+        setQuota(data.quota || null);
         setLoading(false);
       })
       .catch(() => router.replace("/login"));
@@ -73,10 +81,10 @@ export default function SettingsHubPage() {
   return (
     <div className="max-w-5xl mx-auto pb-12">
       {/* Facebook-style profile header: cover, overlapping avatar, name + meta */}
-      <div className="relative mb-14">
+      <div className="relative mb-10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMAGES.chambers} alt="" className="h-44 sm:h-56 w-full object-cover rounded-b-[8px]" />
-        <div className="flex flex-wrap items-end gap-5 px-2 sm:px-6 -mt-12">
+        <img src={IMAGES.chambers} alt="" className="block h-44 sm:h-56 w-full object-cover rounded-b-[8px]" />
+        <div className="relative z-10 flex flex-wrap items-end gap-5 px-2 sm:px-6 -mt-12">
           <span className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[var(--surface-selected)] border-4 border-[var(--bg)] text-3xl font-normal text-[var(--olive)] flex items-center justify-center shrink-0">
             {(user?.fullName || "U").split(" ").map((x) => x[0]).slice(0, 2).join("").toUpperCase()}
           </span>
@@ -89,6 +97,22 @@ export default function SettingsHubPage() {
           </Link>
         </div>
       </div>
+      {quota && (
+        <section aria-label="Usage allowance" className="grid grid-cols-1 sm:grid-cols-3 border-y border-[var(--line)] mb-10">
+          <div className="py-6 pr-6 sm:border-r border-[var(--line)]">
+            <p className="text-4xl font-normal leading-tight text-[var(--olive)] tabular-nums">{quota.analysesUsedThisMonth}<span className="text-lg text-[var(--text-muted)]"> / {quota.analysesLimitPerMonth >= 9999 ? "Unlimited" : quota.analysesLimitPerMonth}</span></p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">Document analyses this month</p>
+          </div>
+          <div className="py-6 sm:px-6 sm:border-r border-[var(--line)] border-t sm:border-t-0">
+            <p className="text-4xl font-normal leading-tight text-[var(--olive)] tabular-nums">{quota.chatUsedToday}<span className="text-lg text-[var(--text-muted)]"> / {quota.chatLimitPerDay >= 9999 ? "Unlimited" : quota.chatLimitPerDay}</span></p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">Copilot consultations today</p>
+          </div>
+          <div className="py-6 sm:pl-6 border-t sm:border-t-0 border-[var(--line)]">
+            <p className="text-4xl font-normal leading-tight text-[var(--olive)] tabular-nums">{quota.mattersCount}</p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">Matters on record</p>
+          </div>
+        </section>
+      )}
       <header className="space-y-4 pb-10">
         <span className="eyebrow">Preferences</span>
         <h1 className="display text-[clamp(36px,5vw,64px)] text-[var(--text)]">Account settings.</h1>

@@ -179,6 +179,15 @@ function LoginFormContent() {
             </div>
           )}
 
+          <p className="text-right">
+            <a
+              href="mailto:info@thinkings.tech?subject=Juris%20AI%20password%20reset%20help"
+              className="text-xs text-[var(--text-secondary)] hover:text-[var(--olive)] underline editorial-transition"
+            >
+              Forgot password?
+            </a>
+          </p>
+
           <button
             type="submit"
             disabled={submitting}

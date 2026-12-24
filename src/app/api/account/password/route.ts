@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   buildSessionCookieHeader,
+  createUserSession,
+  getClientIp,
   hashPassword,
   requireUser,
   signSessionToken,
@@ -51,10 +53,20 @@ export async function POST(req: NextRequest) {
     );
 
     const newTv = Number(updated.rows[0].token_version);
+    await query(
+      "UPDATE user_sessions SET revoked_at = NOW() WHERE user_id = $1 AND revoked_at IS NULL",
+      [user.id]
+    );
+    const sid = await createUserSession({
+      userId: user.id,
+      ip: getClientIp(req),
+      userAgent: req.headers.get("user-agent"),
+    });
     const newToken = await signSessionToken({
       sub: user.id,
       role: user.role,
       tv: newTv,
+      sid,
     });
 
     return NextResponse.json(

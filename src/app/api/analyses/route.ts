@@ -64,6 +64,9 @@ export async function GET(req: NextRequest) {
         finishedAt: r.finished_at,
         summary: cleanSummary,
         risksCount: structuredCount > 0 ? structuredCount : memoMatches,
+        hasReport:
+          r.status === "done" &&
+          (Boolean(r.result) || (typeof r.memo_markdown === "string" && r.memo_markdown.trim().length > 0)),
       };
     });
 

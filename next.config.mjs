@@ -4,6 +4,13 @@ const isDev = process.env.NODE_ENV !== "production";
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/analyzer", destination: "/analyze", permanent: true },
+      { source: "/law-firms", destination: "/lawyers", permanent: true },
+      { source: "/chambers", destination: "/dashboard", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
