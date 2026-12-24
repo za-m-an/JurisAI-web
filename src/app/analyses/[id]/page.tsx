@@ -180,6 +180,7 @@ export default function AnalysisReportPage() {
     .replace(/via Legal Knowledge Graph RAG/gi, "under governing statutory law")
     .replace(/\n---\s*\n\*\*Disclaimer:[\s\S]*$/i, "")
     .replace(/\nDisclaimer:[\s\S]*$/i, "")
+    .replace(/(?:\n#{1,6}\s+[^\n]+\s*)+$/g, "")
     .trim();
 
   const rawExec =

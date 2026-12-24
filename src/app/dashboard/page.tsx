@@ -153,11 +153,11 @@ export default function HomeWorkspacePage() {
       <section aria-label="Usage allowance" className="grid grid-cols-1 sm:grid-cols-3 border-b border-[var(--line)]">
         <div className="py-9 pr-8 sm:border-r border-[var(--line)]">
           <p className="text-[clamp(44px,5vw,64px)] font-normal leading-none text-[var(--olive)] tabular-nums">
-            {Math.max(0, analysesLimit - analysesUsed)}
+            {analysesLimit >= 9999 ? "Unlimited" : Math.max(0, analysesLimit - analysesUsed)}
           </p>
           <p className="mt-3 text-sm text-[var(--text-secondary)]">
-            Document analyses remaining
-            <span className="block text-xs text-[var(--text-muted)] mt-1 tabular-nums">{analysesUsed} of {analysesLimit} used this month</span>
+            {analysesLimit >= 9999 ? "Document analyses allowance" : "Document analyses remaining"}
+            <span className="block text-xs text-[var(--text-muted)] mt-1 tabular-nums">{analysesUsed} used this month{analysesLimit >= 9999 ? "" : ` of ${analysesLimit}`}</span>
           </p>
           <div className="mt-5 h-px bg-[var(--line)]" aria-hidden="true">
             <div className="h-px bg-[var(--olive)] editorial-transition" style={{ width: `${usagePct}%` }} />
@@ -165,11 +165,11 @@ export default function HomeWorkspacePage() {
         </div>
         <div className="py-9 sm:px-8 sm:border-r border-[var(--line)] border-t sm:border-t-0">
           <p className="text-[clamp(44px,5vw,64px)] font-normal leading-none text-[var(--olive)] tabular-nums">
-            {Math.max(0, chatsLimit - chatsUsed)}
+            {chatsLimit >= 9999 ? "Unlimited" : Math.max(0, chatsLimit - chatsUsed)}
           </p>
           <p className="mt-3 text-sm text-[var(--text-secondary)]">
-            Copilot consultations remaining today
-            <span className="block text-xs text-[var(--text-muted)] mt-1 tabular-nums">{chatsUsed} of {chatsLimit} used · resets daily</span>
+            {chatsLimit >= 9999 ? "Copilot consultations allowance" : "Copilot consultations remaining today"}
+            <span className="block text-xs text-[var(--text-muted)] mt-1 tabular-nums">{chatsUsed} used{chatsLimit >= 9999 ? "" : ` of ${chatsLimit}`} · resets daily</span>
           </p>
           <div className="mt-5 h-px bg-[var(--line)]" aria-hidden="true">
             <div className="h-px bg-[var(--olive)] editorial-transition" style={{ width: `${chatsPct}%` }} />

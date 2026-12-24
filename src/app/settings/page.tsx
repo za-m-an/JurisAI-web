@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { IMAGES } from "@/lib/images";
 import LoadingScreen from "@/components/loading-screen";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -82,8 +81,13 @@ export default function SettingsHubPage() {
     <div className="max-w-5xl mx-auto pb-12">
       {/* Facebook-style profile header: cover, overlapping avatar, name + meta */}
       <div className="relative mb-10">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMAGES.chambers} alt="" className="block h-44 sm:h-56 w-full object-cover rounded-b-[8px]" />
+        <div aria-hidden="true" className="h-44 sm:h-56 w-full rounded-b-[8px] bg-[var(--surface-selected)] border border-[var(--line)] flex items-end justify-end p-6">
+          <span className="flex items-end gap-2 opacity-60">
+            <span className="block w-1.5 h-10 bg-[var(--olive)]" />
+            <span className="block w-1.5 h-16 bg-[var(--olive)]" />
+            <span className="block w-1.5 h-24 bg-[var(--olive)]" />
+          </span>
+        </div>
         <div className="relative z-10 flex flex-wrap items-end gap-5 px-2 sm:px-6 -mt-12">
           <span className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[var(--surface-selected)] border-4 border-[var(--bg)] text-3xl font-normal text-[var(--olive)] flex items-center justify-center shrink-0">
             {(user?.fullName || "U").split(" ").map((x) => x[0]).slice(0, 2).join("").toUpperCase()}

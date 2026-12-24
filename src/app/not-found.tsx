@@ -7,6 +7,7 @@ export default function NotFound() {
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
 
   useEffect(() => {
+    document.title = "Page Not Found | Juris AI";
     let active = true;
     fetch("/api/auth/me")
       .then((r) => (r.ok ? r.json() : null))
@@ -29,7 +30,9 @@ export default function NotFound() {
         The legal analysis report, conversation thread, or platform resource you requested does not exist or is unavailable.
       </p>
       <div className="pt-4 flex flex-wrap justify-center gap-3">
-        {signedIn ? (
+        {signedIn === null ? (
+          <span aria-hidden="true" className="min-h-[44px] w-48 rounded-[2px] bg-[var(--surface-hover)] animate-pulse" />
+        ) : signedIn ? (
           <>
             <Link
               href="/dashboard"

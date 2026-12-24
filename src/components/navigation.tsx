@@ -32,6 +32,7 @@ export default function Navigation() {
   const { preference, resolved, setPreference } = useTheme();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const [panelView, setPanelView] = useState<"main" | "account">("main");
   const [scrolled, setScrolled] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -112,7 +113,13 @@ export default function Navigation() {
   }, [pathname]);
 
   async function handleSignOut() {
-    await fetch("/api/auth/logout", { method: "POST" });
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } catch {
+      // Continue to login even if the request fails.
+    }
     setUser(null);
     setPanelOpen(false);
     setPanelView("main");
@@ -331,8 +338,8 @@ export default function Navigation() {
                         </Link>
                       ))}
                       {user && (
-                        <button type="button" onClick={handleSignOut} className="panel-item py-[14px] text-[17px] text-[var(--risk-high-text)] hover:opacity-80 editorial-transition text-left">
-                          Sign Out
+                        <button type="button" onClick={handleSignOut} disabled={signingOut} aria-busy={signingOut} className="panel-item py-[14px] disabled:opacity-60 text-[17px] text-[var(--risk-high-text)] hover:opacity-80 editorial-transition text-left">
+                          {signingOut ? "Signing out..." : "Sign Out"}
                         </button>
                       )}
                     </nav>
@@ -392,10 +399,12 @@ export default function Navigation() {
                       <button
                         type="button"
                         onClick={handleSignOut}
-                        className="panel-item py-[15px] text-[17px] text-[var(--risk-high-text)] hover:opacity-80 editorial-transition text-left"
+                        disabled={signingOut}
+                        aria-busy={signingOut}
+                        className="panel-item py-[15px] disabled:opacity-60 text-[17px] text-[var(--risk-high-text)] hover:opacity-80 editorial-transition text-left"
                         style={{ animationDelay: "380ms" }}
                       >
-                        Sign Out
+                        {signingOut ? "Signing out..." : "Sign Out"}
                       </button>
                     )}
                   </nav>
