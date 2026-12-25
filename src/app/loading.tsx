@@ -1,3 +1,5 @@
+import LoadingScreen from "@/components/loading-screen";
+
 export default function Loading() {
-  return <div className="min-h-[30vh]" role="status" aria-label="Preparing your workspace" />;
+  return <LoadingScreen label="Preparing your workspace" />;
 }

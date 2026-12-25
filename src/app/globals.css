@@ -359,10 +359,12 @@ input,select,textarea{min-height:48px;font-size:16px}
 .feature-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem;min-height:100%;min-width:0;overflow-wrap:anywhere}
 .feature-card-primary{border:2px solid var(--brass);background:var(--surface-raised)}
 .skeleton-bar{border-radius:999px;background:var(--surface-selected);animation:juris-pulse-line 1.8s var(--ease-in-out) infinite}
+@keyframes juris-loading-skeleton{0%,100%{opacity:.45}50%{opacity:1}}
+.loading-skeleton{background:var(--surface-selected);animation:juris-loading-skeleton 1.8s var(--ease-in-out) infinite}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-old(root){z-index:1}
 ::view-transition-new(root){z-index:2}
-@media (prefers-reduced-motion: reduce){.cta-primary:hover{transform:none}.skeleton-bar{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.cta-primary:hover{transform:none}.skeleton-bar,.loading-skeleton{animation:none!important}}
 
 /* Chambers Door app shell */
 .app-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.25rem;min-width:0;overflow-wrap:anywhere}
