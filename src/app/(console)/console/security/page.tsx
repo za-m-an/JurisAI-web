@@ -47,12 +47,12 @@ export default function ConsoleSecurityPage() {
       </div>
 
       {message && (
-        <div className="p-3 rounded-[2px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
+        <div className="p-3 rounded-[14px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
           {message}
         </div>
       )}
       {error && (
-        <div className="p-3 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
+        <div className="p-3 rounded-[14px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
           {error}
         </div>
       )}
@@ -79,7 +79,7 @@ export default function ConsoleSecurityPage() {
           placeholder="Current Password"
           value={currentPassword}
           onChange={(e) => setCurrentPassword(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm"
+          className="w-full px-3.5 py-2.5 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm"
         />
         <input
           type="password"
@@ -87,11 +87,11 @@ export default function ConsoleSecurityPage() {
           placeholder="New Password (min 10 chars, letter & digit)"
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm"
+          className="w-full px-3.5 py-2.5 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm"
         />
         <button
           type="submit"
-          className="px-5 py-2.5 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium"
+          className="px-5 py-2.5 rounded-[14px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium"
         >
           Update Password
         </button>

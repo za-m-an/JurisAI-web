@@ -125,11 +125,11 @@ export default function HomeWorkspacePage() {
   return (
     <div className="pb-10">
       {/* Chambers header */}
-      <header className="flex flex-wrap items-end justify-between gap-6 pb-10 border-b border-[var(--line)]">
+      <header className="flex flex-wrap items-end justify-between gap-6 pb-7 border-b border-[var(--line)]">
         <div>
           <span className="eyebrow">Chambers Overview</span>
           <h1 className="page-title mt-4 text-[var(--text)]">
-            Welcome back, <span className="text-[var(--olive)]">{firstName}.</span>
+            Hello, <span className="text-[var(--olive)]">{firstName}.</span>
           </h1>
           <p className="mt-4 text-base text-[var(--text-secondary)]">
             {user?.fullName} · {user?.region || "BD"} jurisdiction ·{" "}
@@ -151,8 +151,8 @@ export default function HomeWorkspacePage() {
 
       {/* Allowance as a Shanta-style stats band: olive numerals, hairlines */}
       <section aria-label="Usage allowance" className="grid grid-cols-1 sm:grid-cols-3 border-b border-[var(--line)]">
-        <div className="py-9 pr-8 sm:border-r border-[var(--line)]">
-          <p className="text-[clamp(44px,5vw,64px)] font-normal leading-none text-[var(--olive)] tabular-nums">
+        <div className="py-6 pr-6 sm:border-r border-[var(--line)]">
+          <p className="text-[clamp(34px,4vw,44px)] font-normal leading-none text-[var(--olive)] tabular-nums">
             {analysesLimit >= 9999 ? "Unlimited" : Math.max(0, analysesLimit - analysesUsed)}
           </p>
           <p className="mt-3 text-sm text-[var(--text-secondary)]">
@@ -163,8 +163,8 @@ export default function HomeWorkspacePage() {
             <div className="h-px bg-[var(--olive)] editorial-transition" style={{ width: `${usagePct}%` }} />
           </div>
         </div>
-        <div className="py-9 sm:px-8 sm:border-r border-[var(--line)] border-t sm:border-t-0">
-          <p className="text-[clamp(44px,5vw,64px)] font-normal leading-none text-[var(--olive)] tabular-nums">
+        <div className="py-6 sm:px-6 sm:border-r border-[var(--line)] border-t sm:border-t-0">
+          <p className="text-[clamp(34px,4vw,44px)] font-normal leading-none text-[var(--olive)] tabular-nums">
             {chatsLimit >= 9999 ? "Unlimited" : Math.max(0, chatsLimit - chatsUsed)}
           </p>
           <p className="mt-3 text-sm text-[var(--text-secondary)]">
@@ -175,8 +175,8 @@ export default function HomeWorkspacePage() {
             <div className="h-px bg-[var(--olive)] editorial-transition" style={{ width: `${chatsPct}%` }} />
           </div>
         </div>
-        <div className="py-9 sm:pl-8 border-t sm:border-t-0 border-[var(--line)]">
-          <p className="text-[clamp(44px,5vw,64px)] font-normal leading-none text-[var(--olive)] tabular-nums">
+        <div className="py-6 sm:pl-6 border-t sm:border-t-0 border-[var(--line)]">
+          <p className="text-[clamp(34px,4vw,44px)] font-normal leading-none text-[var(--olive)] tabular-nums">
             {mattersCount}
           </p>
           <p className="mt-3 text-sm text-[var(--text-secondary)]">
@@ -191,22 +191,22 @@ export default function HomeWorkspacePage() {
       {/* Recent work as an index, not cards */}
       <form action="/chat" method="get" className="flex flex-col sm:flex-row gap-3 py-8" role="search">
           <label className="sr-only" htmlFor="dashboard-ask">Ask Copilot anything</label>
-          <input id="dashboard-ask" name="q" placeholder="Ask Copilot anything about a contract or law" className="flex-1 min-h-[64px] rounded-full border-2 border-[var(--line-strong)] bg-[var(--surface)] px-6 text-[19px] text-[var(--text)]" />
+          <input id="dashboard-ask" name="q" placeholder="Ask Copilot anything about a contract or law" className="flex-1 min-h-[54px] rounded-full border-[1.5px] border-[var(--line-strong)] bg-[var(--surface)] px-5 text-[16px] text-[var(--text)]" />
           <button type="submit" className="cta-primary">Ask</button>
         </form>
-        <section aria-label="Start" className="grid grid-cols-1 md:grid-cols-2 gap-6 py-10">
+        <section aria-label="Start" className="grid grid-cols-1 md:grid-cols-2 gap-5 py-7">
           <Link href="/analyze" className="feature-card feature-card-primary block">
-            <h2 className="text-[30px] font-medium">Analyze a document</h2>
-            <p className="text-[20px] text-[var(--text-secondary)] mt-3">Upload or paste a contract and see risky clauses in plain language.</p>
-            <span className="cta-primary mt-7">Start analysis</span>
+            <h2 className="text-[23px] font-medium">Analyze a document</h2>
+            <p className="text-[16px] text-[var(--text-secondary)] mt-2">Upload or paste a contract and see risky clauses in plain language.</p>
+            <span className="cta-primary mt-5">Start analysis</span>
           </Link>
           <Link href="/chat" className="feature-card feature-card-primary block">
-            <h2 className="text-[30px] font-medium">Ask Copilot</h2>
-            <p className="text-[20px] text-[var(--text-secondary)] mt-3">Ask a legal question and get the relevant law named in the answer.</p>
-            <span className="cta-primary mt-7">Open Copilot</span>
+            <h2 className="text-[23px] font-medium">Ask Copilot</h2>
+            <p className="text-[16px] text-[var(--text-secondary)] mt-2">Ask a legal question and get the relevant law named in the answer.</p>
+            <span className="cta-primary mt-5">Open Copilot</span>
           </Link>
         </section>
-        <section aria-label="Recent work" className="pt-12">
+        <section aria-label="Recent work" className="pt-8">
         <div className="flex items-baseline justify-between gap-4">
           <div>
             <span className="eyebrow">Case Archive</span>
@@ -240,7 +240,7 @@ export default function HomeWorkspacePage() {
                     {item.type === "analysis" ? item.ref : "Copilot"} ·{" "}
                     {new Date(item.date).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
                   </span>
-                  <span className="block mt-1.5 text-[20px] sm:text-[24px] font-normal leading-snug text-[var(--text)] truncate">
+                  <span className="block mt-1.5 text-[17px] sm:text-[19px] font-normal leading-snug text-[var(--text)] truncate">
                     {item.title}
                   </span>
                   <span className="block mt-1 text-sm text-[var(--text-secondary)]">{item.subtitle}</span>
@@ -259,7 +259,7 @@ export default function HomeWorkspacePage() {
       </section>
 
       {/* Ongoing matter */}
-      <section aria-label="Ongoing case advisory" className="pt-14">
+      <section aria-label="Ongoing case advisory" className="pt-10">
         <span className="eyebrow">Ongoing Matter</span>
         <h2 className="section-title mt-3 text-[var(--text)]">Recommended legal strategy</h2>
 
@@ -315,7 +315,7 @@ export default function HomeWorkspacePage() {
             </p>
             <Link
               href="/analyze"
-              className="inline-flex items-center justify-center min-h-[52px] px-7 rounded-[2px] border border-[var(--olive)] text-[var(--olive)] hover:bg-[var(--surface-hover)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition"
+              className="inline-flex items-center justify-center min-h-[52px] px-7 rounded-[14px] border border-[var(--olive)] text-[var(--olive)] hover:bg-[var(--surface-hover)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition"
             >
               Open Document Analyzer
             </Link>

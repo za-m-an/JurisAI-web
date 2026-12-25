@@ -25,7 +25,7 @@ const NAV_ITEMS = [
 export default function ConsoleLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { preference, setPreference } = useTheme();
+  const { preference, resolved, setPreference, toggleThemeAt } = useTheme();
   const [loading, setLoading] = useState(true);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -71,9 +71,9 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
       <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col font-sans">
         <header className="border-b border-[var(--line)]">
           <div className="max-w-[1440px] mx-auto px-[clamp(20px,4vw,64px)] h-[68px] flex items-center justify-between gap-4">
-            <Link href="/" aria-label="Juris AI home"><Wordmark sub="Executive Console" /></Link>
+            <Link href="/" aria-label="Juris AI home"><Wordmark  /></Link>
             <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)]">
-              Authorized Personnel Only
+              Admin only
             </span>
           </div>
         </header>
@@ -91,9 +91,9 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="px-6 pt-7 pb-6 border-b border-[var(--line)]">
-        <Link href="/console" aria-label="Juris AI console"><Wordmark sub="Executive Console" /></Link>
+        <Link href="/console" aria-label="Juris AI console"><Wordmark  /></Link>
         <p className="mt-5 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
-          Administration · BD / US / EU
+          Administration
         </p>
       </div>
 
@@ -152,7 +152,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
           <button
             type="button"
             onClick={handleSignOut}
-            className="min-h-[40px] px-4 rounded-[2px] border border-[var(--line-strong)] text-xs font-medium text-[var(--text)] hover:border-[var(--olive)] hover:bg-[var(--surface-hover)] editorial-transition"
+            className="min-h-[40px] px-4 rounded-[14px] border border-[var(--line-strong)] text-xs font-medium text-[var(--text)] hover:border-[var(--olive)] hover:bg-[var(--surface-hover)] editorial-transition"
           >
             Sign Out
           </button>
@@ -162,7 +162,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
   );
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] font-sans lg:grid lg:grid-cols-[288px_1fr]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] font-sans lg:grid lg:grid-cols-[320px_minmax(0,1fr)]">
       {/* Desktop sidebar */}
       <aside className="hidden lg:block sticky top-0 h-screen bg-[var(--bg-deep)] border-r border-[var(--line)]">
         {sidebar}
@@ -172,11 +172,11 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
       {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Admin navigation">
           <div className="absolute inset-0 bg-[var(--overlay)]" onClick={() => setDrawerOpen(false)} />
-          <aside className="options-panel absolute top-0 left-0 bottom-0 w-full max-w-[320px] bg-[var(--bg-deep)] border-r border-[var(--line-strong)]">
+          <aside className="drawer-in absolute top-0 left-0 bottom-0 w-full max-w-[320px] bg-[var(--bg-deep)] border-r border-[var(--line-strong)]">
             <button
               type="button"
               onClick={() => setDrawerOpen(false)}
-              className="absolute top-4 right-4 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[2px] border border-[var(--line-strong)]"
+              className="absolute top-4 right-4 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[14px] border border-[var(--line-strong)]"
               aria-label="Close admin navigation"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
@@ -196,7 +196,7 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
-                className="lg:hidden min-w-[44px] min-h-[44px] flex flex-col items-center justify-center gap-[5px] rounded-[2px] border border-[var(--line)]"
+                className="lg:hidden min-w-[44px] min-h-[44px] flex flex-col items-center justify-center gap-[5px] rounded-[14px] border border-[var(--line)]"
                 aria-label="Open admin navigation"
                 aria-expanded={drawerOpen}
               >
@@ -204,24 +204,22 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
                 <span className="block w-5 h-px bg-[var(--olive)]" aria-hidden="true" />
                 <span className="block w-3.5 h-px bg-current" aria-hidden="true" />
               </button>
-              <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] truncate">
-                Console <span className="text-[var(--olive)]">/</span>{" "}
-                <span className="text-[var(--text)]">{activeItem?.label || "Overview"}</span>
-              </p>
+              <p className="truncate text-[16px] font-medium">Admin · {activeItem?.label || "Overview"}</p>
             </div>
-            <span className="hidden sm:inline text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)]">
-              Authorized Personnel Only
-            </span>
+            <div className="flex shrink-0 items-center gap-3">
+              <Link href="/dashboard" className="hidden min-h-[48px] items-center text-[15px] font-medium hover:text-[var(--brass)] sm:inline-flex">Back to app</Link>
+              <button type="button" onClick={(e)=>toggleThemeAt(e.clientX,e.clientY)} aria-label={`Switch to ${resolved==="dark"?"light":"dark"} theme`} className="grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-[var(--brass)] text-[19px] text-[var(--brass)]">{resolved==="dark"?"☀":"☾"}</button>
+            </div>
           </div>
         </header>
 
-        <main className="flex-1 w-full max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-[clamp(28px,4vw,56px)] py-8 lg:py-12">
+        <main className="flex-1 w-full max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-[clamp(28px,4vw,56px)] py-6 lg:py-10">
           {children}
         </main>
 
         <footer className="border-t border-[var(--line)] px-4 sm:px-6 lg:px-[clamp(28px,4vw,56px)] py-5 flex flex-wrap gap-3 items-center justify-between text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
-          <span>Juris AI · Executive Console</span>
-          <span>Bangladesh · United States · European Union</span>
+          <span>Juris AI Admin</span>
+          <span>Admin</span>
         </footer>
       </div>
     </div>

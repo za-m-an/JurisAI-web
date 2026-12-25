@@ -153,7 +153,7 @@ export default function LawFirmsPage() {
       {consultationFirm && (
         <div
           role="status"
-          className="p-4 sm:p-5 rounded-[2px] bg-[var(--surface-raised)] border border-[var(--olive)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="p-4 sm:p-5 rounded-[14px] bg-[var(--surface-raised)] border border-[var(--olive)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div className="space-y-1">
             <p className="text-xs font-mono uppercase tracking-[0.12em] text-[var(--olive)]">
@@ -166,7 +166,7 @@ export default function LawFirmsPage() {
           <button
             type="button"
             onClick={() => setConsultationFirm(null)}
-            className="min-h-[40px] px-3.5 py-2 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text)] shrink-0"
+            className="min-h-[40px] px-3.5 py-2 rounded-[14px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text)] shrink-0"
           >
             Dismiss
           </button>
@@ -174,12 +174,12 @@ export default function LawFirmsPage() {
       )}
 
       {matchedCaseTitle && (
-        <div className="glass-vellum p-4 rounded-[2px] flex flex-wrap items-center justify-between gap-2">
+        <div className="glass-vellum p-4 rounded-[14px] flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs text-[var(--text)]">
             <strong>Matter context:</strong> Showing {region} directory entries relevant to{" "}
             <span className="font-semibold">{matchedCaseTitle}</span>
           </p>
-          <span className="text-xs px-2.5 py-0.5 rounded-[2px] bg-[var(--surface)] border border-[var(--line)] text-[var(--olive)]">
+          <span className="text-xs px-2.5 py-0.5 rounded-[14px] bg-[var(--surface)] border border-[var(--line)] text-[var(--olive)]">
             Directory preview
           </span>
         </div>
@@ -261,10 +261,10 @@ export default function LawFirmsPage() {
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <h2 className="text-[28px] sm:text-[36px] font-normal leading-tight text-[var(--text)]">{firm.name}</h2>
-                    <span className="text-[12px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[2px] bg-[var(--bg)] border border-[var(--line)] text-[var(--text-secondary)]">
+                    <span className="text-[12px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[14px] bg-[var(--bg)] border border-[var(--line)] text-[var(--text-secondary)]">
                       {firm.city} · {firm.region}
                     </span>
-                    <span className="text-[12px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[2px] bg-[var(--surface-raised)] border border-[var(--line)] text-[var(--olive)]">
+                    <span className="text-[12px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[14px] bg-[var(--surface-raised)] border border-[var(--line)] text-[var(--olive)]">
                       Directory listing · Verify directly
                     </span>
                   </div>
@@ -288,7 +288,7 @@ export default function LawFirmsPage() {
                       setConsultationFirm({ name: firm.name, region: firm.region });
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
-                    className="min-h-[44px] px-5 py-2.5 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-xs font-semibold editorial-transition"
+                    className="min-h-[44px] px-5 py-2.5 rounded-[14px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-xs font-semibold editorial-transition"
                   >
                     Request consultation
                   </button>
@@ -354,7 +354,7 @@ export default function LawFirmsPage() {
               <button
                 type="button"
                 onClick={() => setVisibleCount((c) => c + 20)}
-                className="min-h-[44px] px-6 py-2.5 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono uppercase tracking-[0.14em] text-[var(--text)] editorial-transition"
+                className="min-h-[44px] px-6 py-2.5 rounded-[14px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono uppercase tracking-[0.14em] text-[var(--text)] editorial-transition"
               >
                 Show more chambers ({filteredFirms.length - visibleCount} remaining)
               </button>

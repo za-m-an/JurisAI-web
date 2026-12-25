@@ -41,9 +41,6 @@ export default function SiteFooter() {
             <p className="text-sm text-[var(--text-secondary)] max-w-sm leading-relaxed">
               Legal Information &amp; Contract Analysis Assistance. Cross-border contract review structured around statutory codes and formal memoranda.
             </p>
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--olive)] pt-1">
-              Bangladesh · United States · European Union
-            </p>
           </div>
 
           <div className="md:col-span-2 space-y-3">
@@ -130,7 +127,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div aria-hidden="true" className="pt-10 text-[clamp(40px,6vw,72px)] font-normal uppercase leading-none text-[var(--text)]">Juris <span className="text-[var(--olive)]">AI</span></div>
+        <div aria-hidden="true" className="pt-10 text-[clamp(34px,5vw,54px)] font-normal uppercase leading-none text-[var(--text)]">Juris <span className="text-[var(--olive)]">AI</span></div>
         <div className="pt-6 mt-2 border-t border-[var(--line)] flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[var(--text-muted)]">
           <span>© {new Date().getFullYear()} Juris AI. All rights reserved.</span>
           <span className="font-mono text-xs tracking-[0.12em]">

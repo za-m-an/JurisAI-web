@@ -121,7 +121,7 @@ export default function SettingsHubPage() {
         <span className="eyebrow">Preferences</span>
         <h1 className="display text-[clamp(36px,5vw,64px)] text-[var(--text)]">Account settings.</h1>
         <p className="text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
-          Appearance, profile, language, subscription, and account security —
+          Appearance, profile, language, subscription, and account security , 
           arranged as one quiet index.
         </p>
         {user && (
@@ -138,7 +138,7 @@ export default function SettingsHubPage() {
             <span className="eyebrow">Appearance</span>
             <h2 className="mt-3 text-2xl font-normal text-[var(--text)]">Interface theme</h2>
             <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-              Deep legal navy dark mode is the default — never pure black. Changes persist
+              Deep legal navy dark mode is the default, never pure black. Changes persist
               across sessions and open tabs.
             </p>
           </div>
@@ -150,7 +150,7 @@ export default function SettingsHubPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--line)]" role="radiogroup" aria-label="Interface theme">
           {(
             [
-              { id: "dark", label: "Dark — Default", desc: "Deep legal navy surfaces for focused reading", swatch: "#0B1626", ink: "#F3EDE0" },
+              { id: "dark", label: "Dark, Default", desc: "Deep legal navy surfaces for focused reading", swatch: "#0B1626", ink: "#F3EDE0" },
               { id: "light", label: "Light", desc: "Warm editorial cream paper and charcoal ink", swatch: "#F6F1E7", ink: "#171713" },
               { id: "system", label: "System", desc: "Match your operating system preference", swatch: "linear-gradient(90deg,#0B1626 50%,#F6F1E7 50%)", ink: "#A8B07A" },
             ] as { id: ThemePreference; label: string; desc: string; swatch: string; ink: string }[]

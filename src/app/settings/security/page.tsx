@@ -224,12 +224,12 @@ export default function SecuritySettingsPage() {
       </div>
 
       {message && (
-        <div className="p-3 rounded-[2px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
+        <div className="p-3 rounded-[14px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
           {message}
         </div>
       )}
       {error && (
-        <div className="p-3 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
+        <div className="p-3 rounded-[14px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
           {error}
         </div>
       )}
@@ -244,7 +244,7 @@ export default function SecuritySettingsPage() {
             </p>
           </div>
           <span
-            className={`text-[11px] font-mono uppercase px-2.5 py-1 rounded-[2px] border ${
+            className={`text-[11px] font-mono uppercase px-2.5 py-1 rounded-[14px] border ${
               totpEnabled
                 ? "bg-[var(--verified-bg)] text-[var(--verified-text)] border-[var(--verified-text)]/30"
                 : "bg-[var(--surface-raised)] text-[var(--text-secondary)] border-[var(--line)]"
@@ -259,7 +259,7 @@ export default function SecuritySettingsPage() {
             type="button"
             disabled={totpBusy}
             onClick={handleStartTotpSetup}
-            className="min-h-[44px] px-5 py-2.5 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-xs font-semibold uppercase tracking-[0.14em] editorial-transition disabled:opacity-60"
+            className="min-h-[44px] px-5 py-2.5 rounded-[14px] bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-xs font-semibold uppercase tracking-[0.14em] editorial-transition disabled:opacity-60"
           >
             {totpBusy ? "Preparing..." : "Set Up Two-Factor Authentication"}
           </button>
@@ -275,13 +275,13 @@ export default function SecuritySettingsPage() {
               <img
                 src={setupQr}
                 alt="Two-factor authentication QR code"
-                className="w-40 h-40 rounded-[2px] border border-[var(--line)] bg-white p-2"
+                className="w-40 h-40 rounded-[14px] border border-[var(--line)] bg-white p-2"
               />
               <div className="space-y-2 min-w-0">
                 <span className="block text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)]">
                   Manual Setup Key
                 </span>
-                <code className="block font-mono text-xs px-3 py-2 rounded-[2px] bg-[var(--bg)] border border-[var(--line)] text-[var(--olive)] break-all">
+                <code className="block font-mono text-xs px-3 py-2 rounded-[14px] bg-[var(--bg)] border border-[var(--line)] text-[var(--olive)] break-all">
                   {setupSecret}
                 </code>
               </div>
@@ -294,12 +294,12 @@ export default function SecuritySettingsPage() {
                 value={verifyCode}
                 onChange={(e) => setVerifyCode(e.target.value)}
                 placeholder="Enter 6-digit code"
-                className="flex-1 px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm font-mono text-[var(--text)]"
+                className="flex-1 px-3.5 py-2.5 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm font-mono text-[var(--text)]"
               />
               <button
                 type="submit"
                 disabled={totpBusy}
-                className="min-h-[44px] px-5 py-2.5 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-xs font-semibold uppercase tracking-[0.14em]"
+                className="min-h-[44px] px-5 py-2.5 rounded-[14px] bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-xs font-semibold uppercase tracking-[0.14em]"
               >
                 {totpBusy ? "Verifying..." : "Verify & Enable"}
               </button>
@@ -308,7 +308,7 @@ export default function SecuritySettingsPage() {
         )}
 
         {recoveryCodes && recoveryCodes.length > 0 && (
-          <div className="p-4 rounded-[2px] border border-[var(--olive)]/40 bg-[var(--bg)] space-y-3">
+          <div className="p-4 rounded-[14px] border border-[var(--olive)]/40 bg-[var(--bg)] space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-[var(--text)]">
                 Save Your One-Time Recovery Codes
@@ -323,7 +323,7 @@ export default function SecuritySettingsPage() {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs text-[var(--text)]">
               {recoveryCodes.map((code) => (
-                <span key={code} className="px-2 py-1 rounded-[2px] bg-[var(--surface)] border border-[var(--line)] text-center">
+                <span key={code} className="px-2 py-1 rounded-[14px] bg-[var(--surface)] border border-[var(--line)] text-center">
                   {code}
                 </span>
               ))}
@@ -340,7 +340,7 @@ export default function SecuritySettingsPage() {
               <button
                 type="button"
                 onClick={() => setShowDisableForm(true)}
-                className="min-h-[40px] px-4 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--risk-high-text)]"
+                className="min-h-[40px] px-4 py-2 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--risk-high-text)]"
               >
                 Disable Two-Factor Authentication
               </button>
@@ -352,27 +352,27 @@ export default function SecuritySettingsPage() {
                   value={disablePassword}
                   onChange={(e) => setDisablePassword(e.target.value)}
                   placeholder="Confirm account password"
-                  className="w-full px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs text-[var(--text)]"
+                  className="w-full px-3.5 py-2 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-xs text-[var(--text)]"
                 />
                 <input
                   type="text"
                   value={disableCode}
                   onChange={(e) => setDisableCode(e.target.value)}
                   placeholder="Authenticator or recovery code"
-                  className="w-full px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono text-[var(--text)]"
+                  className="w-full px-3.5 py-2 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-xs font-mono text-[var(--text)]"
                 />
                 <div className="flex gap-2">
                   <button
                     type="submit"
                     disabled={totpBusy}
-                    className="min-h-[40px] px-4 py-2 rounded-[2px] bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-medium"
+                    className="min-h-[40px] px-4 py-2 rounded-[14px] bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-medium"
                   >
                     Confirm Disable
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowDisableForm(false)}
-                    className="min-h-[40px] px-4 py-2 rounded-[2px] border border-[var(--line)] text-xs text-[var(--text-secondary)]"
+                    className="min-h-[40px] px-4 py-2 rounded-[14px] border border-[var(--line)] text-xs text-[var(--text-secondary)]"
                   >
                     Cancel
                   </button>
@@ -393,7 +393,7 @@ export default function SecuritySettingsPage() {
             required
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm"
+            className="w-full px-3.5 py-2.5 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm"
           />
         </div>
         <div className="space-y-1.5">
@@ -404,12 +404,12 @@ export default function SecuritySettingsPage() {
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="Minimum 10 characters, with letter & digit"
-            className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm"
+            className="w-full px-3.5 py-2.5 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm"
           />
         </div>
         <button
           type="submit"
-          className="px-5 py-2.5 rounded-[2px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-xs font-medium"
+          className="px-5 py-2.5 rounded-[14px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-xs font-medium"
         >
           Update Password
         </button>
@@ -427,7 +427,7 @@ export default function SecuritySettingsPage() {
           <button
             type="button"
             onClick={handleLogoutAll}
-            className="min-h-[40px] px-4 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--text)] shrink-0"
+            className="min-h-[40px] px-4 py-2 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] text-xs font-medium text-[var(--text)] shrink-0"
           >
             Sign Out All Devices
           </button>
@@ -445,7 +445,7 @@ export default function SecuritySettingsPage() {
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-sm font-medium text-[var(--text)]">{sess.device}</span>
                     {sess.isCurrent && (
-                      <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[2px] bg-[var(--verified-bg)] text-[var(--verified-text)] border border-[var(--verified-text)]/30">
+                      <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[14px] bg-[var(--verified-bg)] text-[var(--verified-text)] border border-[var(--verified-text)]/30">
                         Current session
                       </span>
                     )}
@@ -458,7 +458,7 @@ export default function SecuritySettingsPage() {
                   type="button"
                   disabled={revokingId === sess.id}
                   onClick={() => handleRevokeSession(sess.id)}
-                  className="min-h-[36px] px-3 py-1.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface-hover)] text-xs text-[var(--risk-high-text)] disabled:opacity-50"
+                  className="min-h-[36px] px-3 py-1.5 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface-hover)] text-xs text-[var(--risk-high-text)] disabled:opacity-50"
                 >
                   {revokingId === sess.id ? "Revoking..." : sess.isCurrent ? "Sign Out" : "Revoke"}
                 </button>
@@ -483,11 +483,11 @@ export default function SecuritySettingsPage() {
             value={deletePassword}
             onChange={(e) => setDeletePassword(e.target.value)}
             placeholder="Confirm password to delete"
-            className="flex-1 px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs"
+            className="flex-1 px-3.5 py-2 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-xs"
           />
           <button
             type="submit"
-            className="px-4 py-2 rounded-[2px] bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-medium"
+            className="px-4 py-2 rounded-[14px] bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-medium"
           >
             Permanently Delete
           </button>

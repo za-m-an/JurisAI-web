@@ -89,7 +89,7 @@ function LoginFormContent() {
           </div>
         )}
         {error && (
-          <div className="p-3.5 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
+          <div className="p-3.5 rounded-[14px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
             {error}
           </div>
         )}
@@ -131,7 +131,7 @@ function LoginFormContent() {
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 aria-pressed={showPassword}
-                className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[34px] px-2.5 text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text)] rounded-[2px]"
+                className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[34px] px-2.5 text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text)] rounded-[14px]"
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
@@ -139,7 +139,7 @@ function LoginFormContent() {
           </div>
 
           {needsTotp && (
-            <div className="p-4 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] space-y-3">
+            <div className="p-4 rounded-[14px] border border-[var(--line-strong)] bg-[var(--surface)] space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="totp-input"
@@ -196,7 +196,7 @@ function LoginFormContent() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full min-h-[56px] px-4 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] disabled:opacity-60 text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition"
+            className="w-full min-h-[56px] px-4 rounded-[14px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] disabled:opacity-60 text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition"
           >
             {submitting ? "Signing in..." : needsTotp ? "Verify & Sign in" : "Sign in"}
           </button>
@@ -206,7 +206,7 @@ function LoginFormContent() {
           <p className="text-xs text-[var(--text-secondary)]">First time visiting Juris AI?</p>
           <Link
             href="/register"
-            className="flex items-center justify-center min-h-[44px] w-full py-2.5 px-4 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--text)] editorial-transition"
+            className="flex items-center justify-center min-h-[44px] w-full py-2.5 px-4 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--text)] editorial-transition"
           >
             Create an Account
           </Link>

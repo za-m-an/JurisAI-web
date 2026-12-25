@@ -95,7 +95,7 @@ export default function SubscriptionSettingsPage() {
       </div>
 
       {message && (
-        <div className="p-3.5 rounded-[2px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
+        <div className="p-3.5 rounded-[14px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
           {message}
         </div>
       )}
@@ -135,7 +135,7 @@ export default function SubscriptionSettingsPage() {
                 type="button"
                 disabled={active || saving}
                 onClick={() => handleSelectTier(t.id)}
-                className={`mt-6 w-full py-2.5 rounded-[2px] text-xs font-medium editorial-transition ${
+                className={`mt-6 w-full py-2.5 rounded-[14px] text-xs font-medium editorial-transition ${
                   active
                     ? "bg-[var(--bg)] border border-[var(--line)] text-[var(--text-secondary)] cursor-default"
                     : "bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold"

@@ -57,7 +57,7 @@ export default function LanguageSettingsPage() {
 
       <form onSubmit={handleSave} className="vellum-card p-6 sm:p-8 space-y-6">
         {message && (
-          <div className="p-3 rounded-[2px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
+          <div className="p-3 rounded-[14px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
             {message}
           </div>
         )}
@@ -94,7 +94,7 @@ export default function LanguageSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium editorial-transition"
+            className="px-5 py-2.5 rounded-[14px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium editorial-transition"
           >
             {saving ? "Saving..." : "Save Language"}
           </button>

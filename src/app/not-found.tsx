@@ -23,7 +23,7 @@ export default function NotFound() {
   }, []);
 
   return (
-    <div className="max-w-lg mx-auto my-16 bg-[var(--surface)] border border-[var(--line)] rounded-[2px] p-8 shadow-subtle text-center space-y-4">
+    <div className="max-w-lg mx-auto my-16 bg-[var(--surface)] border border-[var(--line)] rounded-[14px] p-8 shadow-subtle text-center space-y-4">
       <div className="text-5xl font-light text-[var(--olive)]">404</div>
       <h1 className="text-xl font-normal text-[var(--text)]">Document or Page Not Found</h1>
       <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
@@ -31,18 +31,18 @@ export default function NotFound() {
       </p>
       <div className="pt-4 flex flex-wrap justify-center gap-3">
         {signedIn === null ? (
-          <span aria-hidden="true" className="min-h-[44px] w-48 rounded-[2px] bg-[var(--surface-hover)] animate-pulse" />
+          <span aria-hidden="true" className="min-h-[44px] w-48 rounded-[14px] bg-[var(--surface-hover)] animate-pulse" />
         ) : signedIn ? (
           <>
             <Link
               href="/dashboard"
-              className="min-h-[44px] inline-flex items-center px-5 py-2 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-xs font-semibold"
+              className="min-h-[44px] inline-flex items-center px-5 py-2 rounded-[14px] bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-xs font-semibold"
             >
               Return to Chambers Overview
             </Link>
             <Link
               href="/analyze"
-              className="min-h-[44px] inline-flex items-center px-5 py-2 rounded-[2px] border border-[var(--line-strong)] bg-[var(--bg)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--text)]"
+              className="min-h-[44px] inline-flex items-center px-5 py-2 rounded-[14px] border border-[var(--line-strong)] bg-[var(--bg)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--text)]"
             >
               Document Analyzer
             </Link>
@@ -51,13 +51,13 @@ export default function NotFound() {
           <>
             <Link
               href="/"
-              className="min-h-[44px] inline-flex items-center px-5 py-2 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-xs font-semibold"
+              className="min-h-[44px] inline-flex items-center px-5 py-2 rounded-[14px] bg-[var(--action)] hover:bg-[var(--action-hover)] text-[var(--action-text)] text-xs font-semibold"
             >
               Return Home
             </Link>
             <Link
               href="/login"
-              className="min-h-[44px] inline-flex items-center px-5 py-2 rounded-[2px] border border-[var(--line-strong)] bg-[var(--bg)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--text)]"
+              className="min-h-[44px] inline-flex items-center px-5 py-2 rounded-[14px] border border-[var(--line-strong)] bg-[var(--bg)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--text)]"
             >
               Sign In
             </Link>

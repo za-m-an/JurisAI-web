@@ -77,7 +77,7 @@ export default function ConsoleUsersPage() {
       </div>
 
       {message && (
-        <div className="p-3 rounded-[2px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
+        <div className="p-3 rounded-[14px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
           {message}
         </div>
       )}
@@ -102,13 +102,13 @@ export default function ConsoleUsersPage() {
                     <div className="text-[12px] text-[var(--text-secondary)]">{u.email}</div>
                   </td>
                   <td className="py-3.5 px-4 text-[var(--text-secondary)]">
-                    {u.organisation || "—"}
+                    {u.organisation || ", "}
                   </td>
                   <td className="py-3.5 px-4">
                     <select
                       value={u.role}
                       onChange={(e) => handleRoleChange(u.id, e.target.value)}
-                      className="px-2.5 py-1.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-xs font-medium text-[var(--text)]"
+                      className="px-2.5 py-1.5 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-xs font-medium text-[var(--text)]"
                     >
                       <option value="common">Common</option>
                       <option value="business">Business</option>

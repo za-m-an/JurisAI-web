@@ -49,7 +49,7 @@ const SAMPLE_MEMORANDA: SampleMemo[] = [
     clauseRef: "Clause 9.2",
     clauseTitle: "Passive Sales Ban & Post-Term Non-Compete",
     severity: "Moderate",
-    citation: "Commission Regulation (EU) 2022/720, Art. 4–5",
+    citation: "Commission Regulation (EU) 2022/720, Art. 4-5",
     summary:
       "Restrictions on passive cross-border sales remove the block exemption safe harbour; non-compete obligations exceeding five years require narrowing.",
   },
@@ -66,42 +66,42 @@ interface SampleFirm {
 const SAMPLE_DIRECTORY: SampleFirm[] = [
   {
     region: "BD",
-    name: "Sample Commercial Chambers — Dhaka",
+    name: "Sample Commercial Chambers, Dhaka",
     location: "Dhaka, Bangladesh (Sample entry)",
     practice: ["Commercial Contracts", "Arbitration", "Corporate & Regulatory"],
     positioning: "Illustrative directory profile for commercial contract enforceability and arbitration matters under Bangladesh law.",
   },
   {
     region: "BD",
-    name: "Sample Litigation & Finance Practice — Dhaka",
+    name: "Sample Litigation & Finance Practice, Dhaka",
     location: "Dhaka, Bangladesh (Sample entry)",
     practice: ["Commercial Litigation", "Banking & Finance", "Labour Law"],
     positioning: "Illustrative directory profile for commercial disputes, regulatory compliance, and corporate advisory.",
   },
   {
     region: "US",
-    name: "Sample Cross-Border Counsel — New York",
+    name: "Sample Cross-Border Counsel, New York",
     location: "New York, United States (Sample entry)",
     practice: ["Cross-Border Transactions", "Antitrust & Distribution", "Commercial Arbitration"],
     positioning: "Illustrative directory profile for U.S. commercial enforceability, antitrust exposure, and UCC remedies.",
   },
   {
     region: "US",
-    name: "Sample Technology & Trade Practice — San Francisco",
+    name: "Sample Technology & Trade Practice, San Francisco",
     location: "San Francisco, United States (Sample entry)",
     practice: ["Commercial Licensing", "Data Governance", "Enterprise Agreements"],
     positioning: "Illustrative directory profile for enterprise licensing and cross-border commercial agreements.",
   },
   {
     region: "EU",
-    name: "Sample Competition & Trade Chambers — Brussels",
+    name: "Sample Competition & Trade Chambers, Brussels",
     location: "Brussels, European Union (Sample entry)",
     practice: ["EU Competition (VBER)", "Data Protection", "Cross-Border Trade"],
     positioning: "Illustrative directory profile for European vertical agreements and regulatory compliance.",
   },
   {
     region: "EU",
-    name: "Sample Commercial Law Practice — Frankfurt",
+    name: "Sample Commercial Law Practice, Frankfurt",
     location: "Frankfurt, European Union (Sample entry)",
     practice: ["Industrial Supply", "International Arbitration", "Corporate Law"],
     positioning: "Illustrative directory profile for European commercial contract structuring and dispute resolution.",
@@ -118,12 +118,12 @@ export function FeaturedMemorandaCarousel() {
   return (
     <section
       aria-label="Featured sample memoranda"
-      className="py-16 sm:py-20 lg:py-24 bg-[var(--bg)] border-b border-[var(--line)]"
+      className="py-12 lg:py-16 bg-[var(--bg)] border-b border-[var(--line)]"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)]">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)]">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-3">
-            <span className="w-6 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
+            
             <span className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--olive)] font-medium">
               Featured sample memoranda
             </span>
@@ -132,7 +132,7 @@ export function FeaturedMemorandaCarousel() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface-raised)] text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[16px] border border-[var(--line-strong)] bg-[var(--surface-raised)] text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)]">
               Sample analysis · {current.jurisdiction}
             </div>
 
@@ -164,7 +164,7 @@ export function FeaturedMemorandaCarousel() {
                   type="button"
                   onClick={prevSlide}
                   aria-label="Previous sample memorandum"
-                  className="w-12 h-12 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--text)] flex items-center justify-center editorial-transition"
+                  className="w-12 h-12 rounded-[16px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--text)] flex items-center justify-center editorial-transition"
                 >
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
@@ -174,7 +174,7 @@ export function FeaturedMemorandaCarousel() {
                   type="button"
                   onClick={nextSlide}
                   aria-label="Next sample memorandum"
-                  className="w-12 h-12 rounded-[2px] border border-[var(--olive)] bg-[var(--surface-selected)] hover:bg-[var(--surface-hover)] text-[var(--text)] flex items-center justify-center editorial-transition"
+                  className="w-12 h-12 rounded-[16px] border border-[var(--olive)] bg-[var(--surface-selected)] hover:bg-[var(--surface-hover)] text-[var(--text)] flex items-center justify-center editorial-transition"
                 >
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -205,12 +205,12 @@ export function FeaturedMemorandaCarousel() {
           </div>
 
           <figure className="lg:col-span-6">
-            <div className="border border-[var(--line-strong)] rounded-[2px] overflow-hidden shadow-[0_18px_46px_var(--shadow)]">
+            <div className="border border-[var(--line-strong)] rounded-[16px] overflow-hidden shadow-[0_18px_46px_var(--shadow)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={IMAGES.memorandum} alt="Screenshot of the Juris AI memorandum for the Bangladesh sample analysis" loading="lazy" className="w-full h-auto block" />
             </div>
             <figcaption className="mt-3 text-sm text-[var(--text-muted)]">
-              Actual memorandum output for the Bangladesh sample — clause-level findings, statutory citations, and a recommended replacement clause. US and EU samples follow the same structure under their own governing law.
+              Actual memorandum output for the Bangladesh sample, clause-level findings, statutory citations, and a recommended replacement clause. US and EU samples follow the same structure under their own governing law.
             </figcaption>
           </figure>
         </div>
@@ -239,7 +239,7 @@ export function JurisdictionCounselDiscovery() {
   useEffect(() => {
     let active = true;
     setLoadingRegion(true);
-    fetch(`/api/law-firms?public=1&region=${region}&limit=4`)
+    fetch(`/api/law-firms?public=1&region=${region}&limit=3`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (!active) return;
@@ -268,25 +268,25 @@ export function JurisdictionCounselDiscovery() {
   const fallback = SAMPLE_DIRECTORY.filter((f) => f.region === region);
 
   return (
-    <section className="relative py-16 sm:py-20 lg:py-24 bg-[var(--bg)] border-b border-[var(--line)] overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] relative">
+    <section className="relative py-12 lg:py-16 bg-[var(--bg)] border-b border-[var(--line)] overflow-hidden">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] relative">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
-              <span className="w-6 h-[1.5px] bg-[var(--olive)]" aria-hidden="true" />
+              
               <span className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--olive)] font-medium">
                 {totalInRegion
                   ? `Regional counsel directory · ${totalInRegion} chambers in ${region}`
                   : "Regional counsel directory"}
               </span>
             </div>
-            <h2 className="text-[clamp(30px,4vw,52px)] font-normal text-[var(--text)] leading-[1.06]">
-              Explore regional chambers by governing law.
+            <h2 className="text-[clamp(26px,3.4vw,38px)] font-normal text-[var(--text)] leading-[1.06]">
+              Explore chambers near you.
             </h2>
           </div>
 
           {/* Single unified BD / US / EU region selector */}
-          <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[2px] p-2 flex flex-wrap items-center gap-2">
+          <div className="bg-[var(--surface)] border border-[var(--line-strong)] rounded-[16px] p-2 flex flex-wrap items-center gap-2">
             <span className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] px-2">
               Region
             </span>
@@ -298,7 +298,7 @@ export function JurisdictionCounselDiscovery() {
                   role="tab"
                   aria-selected={region === code}
                   onClick={() => setRegion(code)}
-                  className={`min-w-[48px] min-h-[44px] px-4 rounded-[2px] font-mono text-xs editorial-transition border ${
+                  className={`min-w-[48px] min-h-[44px] px-4 rounded-[16px] font-mono text-xs editorial-transition border ${
                     region === code
                       ? "bg-[var(--surface-selected)] text-[var(--text)] border-[var(--olive)] font-medium"
                       : "bg-transparent text-[var(--text-secondary)] border-transparent hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
@@ -316,11 +316,11 @@ export function JurisdictionCounselDiscovery() {
             {[1, 2, 3, 4].map((n) => (
               <div
                 key={n}
-                className="bg-[var(--surface)] border border-[var(--line)] rounded-[2px] p-6 sm:p-7 space-y-4 animate-pulse"
+                className="bg-[var(--surface)] border border-[var(--line)] rounded-[16px] p-6 sm:p-7 space-y-4 animate-pulse"
               >
-                <div className="h-3 w-32 bg-[var(--surface-raised)] rounded-[2px]" />
-                <div className="h-6 w-2/3 bg-[var(--surface-raised)] rounded-[2px]" />
-                <div className="h-12 w-full bg-[var(--bg)] rounded-[2px]" />
+                <div className="h-3 w-32 bg-[var(--surface-raised)] rounded-[16px]" />
+                <div className="h-6 w-2/3 bg-[var(--surface-raised)] rounded-[16px]" />
+                <div className="h-12 w-full bg-[var(--bg)] rounded-[16px]" />
               </div>
             ))}
           </div>
@@ -330,7 +330,7 @@ export function JurisdictionCounselDiscovery() {
               {liveFirms.map((firm) => (
                 <div
                   key={firm.id}
-                  className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between gap-5 editorial-transition"
+                  className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[16px] p-6 sm:p-7 flex flex-col justify-between gap-5 editorial-transition"
                 >
                   <div className="space-y-1.5">
                     <span className="inline-block text-xs font-medium uppercase tracking-[0.14em] text-[var(--olive)]">
@@ -351,7 +351,7 @@ export function JurisdictionCounselDiscovery() {
                       {firm.specialties.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs px-2.5 py-0.5 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)] text-[var(--text-secondary)]"
+                          className="text-xs px-2.5 py-0.5 rounded-[16px] border border-[var(--line)] bg-[var(--surface-raised)] text-[var(--text-secondary)]"
                         >
                           {tag}
                         </span>
@@ -376,7 +376,7 @@ export function JurisdictionCounselDiscovery() {
               <div className="flex justify-end">
                 <Link
                   href={`/lawyers?region=${region}`}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono uppercase tracking-[0.14em] text-[var(--text)] editorial-transition"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[16px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono uppercase tracking-[0.14em] text-[var(--text)] editorial-transition"
                 >
                   <span>Explore all {totalInRegion} chambers in {region}</span>
                   <span aria-hidden="true">&rarr;</span>
@@ -389,7 +389,7 @@ export function JurisdictionCounselDiscovery() {
             {fallback.map((firm) => (
               <div
                 key={firm.name}
-                className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[2px] p-6 sm:p-7 flex flex-col justify-between gap-5 editorial-transition"
+                className="bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[16px] p-6 sm:p-7 flex flex-col justify-between gap-5 editorial-transition"
               >
                 <div className="space-y-1.5">
                   <span className="inline-block text-xs font-medium uppercase tracking-[0.14em] text-[var(--olive)]">
@@ -406,7 +406,7 @@ export function JurisdictionCounselDiscovery() {
                     {firm.practice.map((tag) => (
                       <span
                         key={tag}
-                        className="text-xs px-2.5 py-0.5 rounded-[2px] border border-[var(--line)] bg-[var(--surface-raised)] text-[var(--text-secondary)]"
+                        className="text-xs px-2.5 py-0.5 rounded-[16px] border border-[var(--line)] bg-[var(--surface-raised)] text-[var(--text-secondary)]"
                       >
                         {tag}
                       </span>

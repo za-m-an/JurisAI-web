@@ -47,7 +47,7 @@ export default function ConsoleAuditPage() {
                   </td>
                   <td className="py-3 px-4 font-medium text-[var(--text)]">{l.action}</td>
                   <td className="py-3 px-5 font-mono text-[12px] text-[var(--text-secondary)]">
-                    {l.target || "—"}
+                    {l.target || ", "}
                   </td>
                 </tr>
               ))}

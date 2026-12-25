@@ -127,10 +127,10 @@ export default function DocumentAnalyzerPage() {
   if (loadingAuth) return <LoadingScreen label="Preparing Document Analyzer" />;
 
   return (
-    <div className="max-w-5xl mx-auto pb-12">
-      <header className="pb-10 border-b border-[var(--line)]">
+    <div className="mx-auto max-w-[980px] pb-8">
+      <header className="pb-7 border-b border-[var(--line)]">
         <span className="eyebrow">Document Analyzer</span>
-        <h1 className="page-title mt-4 text-[var(--text)]">Read the contract<br />before it reads you.</h1>
+        <h1 className="page-title mt-4 text-[var(--text)]">Check your contract</h1>
         <p className="mt-5 text-base sm:text-lg font-normal text-[var(--text-secondary)] max-w-2xl leading-relaxed">
           Upload an agreement, choose its governing law, and add case context.
           You receive clause-level statutory findings and a formal memorandum.
@@ -169,16 +169,16 @@ export default function DocumentAnalyzerPage() {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="pt-10 space-y-12">
+        <form onSubmit={handleSubmit} className="pt-7 space-y-6">
           {error && (
-            <div ref={errorRef} role="alert" className="p-3.5 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
+            <div ref={errorRef} role="alert" className="p-3.5 rounded-[14px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
               {error}
             </div>
           )}
 
           {/* 1. Governing Law Selection */}
-          <div className="space-y-2">
-            <span id="gov-law-label" className="eyebrow">01 · Governing law</span>
+          <div className="app-card space-y-2">
+            <span id="gov-law-label" className="eyebrow">Governing law</span>
             <div className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--line)] mt-5" role="radiogroup" aria-labelledby="gov-law-label">
               {[
                 { code: "BD" as const, title: "Bangladesh Law", sub: "Contract Act, Penal Code, Labour & Statutory Codes" },
@@ -210,9 +210,9 @@ export default function DocumentAnalyzerPage() {
           </div>
 
           {/* 2. Document Upload or Paste */}
-          <div className="space-y-3">
+          <div className="app-card space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="eyebrow">02 · The document</span>
+              <span className="eyebrow">The document</span>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -221,23 +221,23 @@ export default function DocumentAnalyzerPage() {
                     setFile(null);
                     setText(
                       "COMMERCIAL SUPPLY AND DISTRIBUTION AGREEMENT (SAMPLE)\n\n" +
-                      "Clause 1 — Governing Law: This Agreement shall be governed by the Laws of Bangladesh.\n" +
-                      "Clause 2 — Exclusivity & Pricing: Distributor shall exclusively purchase from Supplier for 10 years and shall not resell below Supplier's minimum price list.\n" +
-                      "Clause 3 — Post-Termination Restraint: Upon termination, Distributor and its directors shall not engage in any competing business anywhere in Bangladesh for 5 years.\n" +
-                      "Clause 4 — Stipulated Penalty: Any delayed payment incurs 3% monthly compound penalty plus immediate forfeiture of 24 months' advance deposit regardless of actual loss.\n" +
-                      "Clause 5 — Limitation of Claims: Any claim by Distributor must be brought within 60 days or be permanently extinguished."
+                      "Clause 1, Governing Law: This Agreement shall be governed by the Laws of Bangladesh.\n" +
+                      "Clause 2, Exclusivity & Pricing: Distributor shall exclusively purchase from Supplier for 10 years and shall not resell below Supplier's minimum price list.\n" +
+                      "Clause 3, Post-Termination Restraint: Upon termination, Distributor and its directors shall not engage in any competing business anywhere in Bangladesh for 5 years.\n" +
+                      "Clause 4, Stipulated Penalty: Any delayed payment incurs 3% monthly compound penalty plus immediate forfeiture of 24 months' advance deposit regardless of actual loss.\n" +
+                      "Clause 5, Limitation of Claims: Any claim by Distributor must be brought within 60 days or be permanently extinguished."
                     );
                   }}
-                  className="min-h-[38px] px-3 py-1 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--olive)] editorial-transition"
+                  className="min-h-[38px] px-3 py-1 rounded-[14px] border border-[var(--line-strong)] bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--olive)] editorial-transition"
                 >
                   Use sample agreement
                 </button>
-                <div className="inline-flex rounded-[2px] border border-[var(--line)] bg-[var(--bg)] p-0.5">
+                <div className="inline-flex rounded-[14px] border border-[var(--line)] bg-[var(--bg)] p-0.5">
                   <button
                     type="button"
                     aria-pressed={inputMode === "file"}
                     onClick={() => setInputMode("file")}
-                    className={`min-h-[36px] px-3 py-1 rounded-[2px] text-xs font-medium editorial-transition ${
+                    className={`min-h-[36px] px-3 py-1 rounded-[14px] text-xs font-medium editorial-transition ${
                       inputMode === "file" ? "bg-[var(--surface-selected)] text-[var(--text)]" : "text-[var(--text-secondary)]"
                     }`}
                   >
@@ -247,7 +247,7 @@ export default function DocumentAnalyzerPage() {
                     type="button"
                     aria-pressed={inputMode === "text"}
                     onClick={() => setInputMode("text")}
-                    className={`min-h-[36px] px-3 py-1 rounded-[2px] text-xs font-medium editorial-transition ${
+                    className={`min-h-[36px] px-3 py-1 rounded-[14px] text-xs font-medium editorial-transition ${
                       inputMode === "text" ? "bg-[var(--surface-selected)] text-[var(--text)]" : "text-[var(--text-secondary)]"
                     }`}
                   >
@@ -265,10 +265,10 @@ export default function DocumentAnalyzerPage() {
                 }}
                 onDragLeave={() => setDragging(false)}
                 onDrop={handleFileDrop}
-                className={`border border-dashed p-10 sm:p-14 text-center editorial-transition ${
+                className={`rounded-[18px] border-[1.5px] p-8 sm:p-12 text-center editorial-transition ${
                   dragging
-                    ? "border-[var(--olive)] bg-[var(--surface-raised)]"
-                    : "border-[var(--line)] bg-[var(--bg)] hover:border-[var(--line)]"
+                    ? "border-[var(--brass)] bg-[var(--surface-raised)]"
+                    : "border-[var(--line-strong)] bg-[var(--bg)] hover:border-[var(--brass)]"
                 }`}
               >
                 <input
@@ -298,7 +298,7 @@ export default function DocumentAnalyzerPage() {
                             e.stopPropagation();
                             setFile(null);
                           }}
-                          className="min-h-[36px] px-3 py-1 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--risk-high-text)] editorial-transition"
+                          className="min-h-[36px] px-3 py-1 rounded-[14px] border border-[var(--line-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-mono text-[var(--risk-high-text)] editorial-transition"
                         >
                           Remove file
                         </button>
@@ -306,7 +306,7 @@ export default function DocumentAnalyzerPage() {
                     </div>
                   ) : (
                     <div className="space-y-0.5">
-                      <p className="text-xl font-normal text-[var(--text)] pt-3">Drop your contract here, or click to select</p>
+                      <p className="text-xl font-normal text-[var(--text)] pt-3">Drop your contract here, or choose a file</p>
                       <p className="text-xs text-[var(--text-secondary)]">
                         Accepted formats: text-based PDF, DOCX, and TXT (up to 4 MB). AI-generated analysis requires review by qualified counsel.
                       </p>
@@ -343,8 +343,8 @@ export default function DocumentAnalyzerPage() {
           </div>
 
           {/* 3. Extra Context Prompt Box */}
-          <div className="space-y-2">
-            <label htmlFor="extraContext" className="eyebrow">03 · Case context <span className="normal-case tracking-normal text-[var(--text-muted)]">(optional)</span></label>
+          <div className="app-card space-y-2">
+            <label htmlFor="extraContext" className="eyebrow">Case context <span className="normal-case tracking-normal text-[var(--text-muted)]">(optional)</span></label>
             <textarea
               id="extraContext"
               rows={3}
@@ -361,9 +361,9 @@ export default function DocumentAnalyzerPage() {
           <div className="pt-2 flex items-center justify-end">
             <button
               type="submit"
-              className="min-h-[56px] px-9 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition"
+              className="cta-primary min-h-[54px] px-8 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] editorial-transition"
             >
-              Begin legal analysis →
+              Begin analysis →
             </button>
           </div>
         </form>

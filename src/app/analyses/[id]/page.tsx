@@ -153,7 +153,7 @@ export default function AnalysisReportPage() {
         <button
           type="button"
           onClick={() => router.push("/analyze")}
-          className="px-4 py-2 rounded-[2px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-xs font-medium"
+          className="px-4 py-2 rounded-[14px] bg-[var(--surface-selected)] text-[var(--text)] border border-[var(--olive)] font-semibold text-xs font-medium"
         >
           Return to Document Analyzer
         </button>
@@ -206,9 +206,9 @@ export default function AnalysisReportPage() {
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-12">
       {/* Top Action Bar (Hidden in Print / PDF) */}
-      <div className="no-print glass-vellum rounded-[2px] p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="no-print glass-vellum rounded-[14px] p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="text-xs font-mono px-2.5 py-1 rounded-[2px] bg-[var(--surface)]/90 border border-[var(--line)] text-[var(--text)] font-medium tabular-nums">
+          <span className="text-xs font-mono px-2.5 py-1 rounded-[14px] bg-[var(--surface)]/90 border border-[var(--line)] text-[var(--text)] font-medium tabular-nums">
             {analysis.referenceCode}
           </span>
           <span className="text-xs text-[var(--text-secondary)]">
@@ -220,7 +220,7 @@ export default function AnalysisReportPage() {
           <button
             type="button"
             onClick={handlePrintLetterheadPdf}
-            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--text)] editorial-transition flex items-center gap-1.5"
+            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-[14px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-raised)] text-xs font-medium text-[var(--text)] editorial-transition flex items-center gap-1.5"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -231,7 +231,7 @@ export default function AnalysisReportPage() {
           <button
             type="button"
             onClick={handleExpandInCopilot}
-            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs editorial-transition flex items-center gap-1.5"
+            className="flex-1 sm:flex-none justify-center min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-[14px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs editorial-transition flex items-center gap-1.5"
           >
             <span>Expand</span>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -494,7 +494,7 @@ export default function AnalysisReportPage() {
 
         {/* Institutional Attestation Footer */}
         <footer className="pt-8 mt-8 border-t border-[var(--line)] space-y-4 text-xs text-[var(--text-secondary)]">
-          <div className="p-3.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-[var(--text-secondary)] leading-relaxed">
+          <div className="p-3.5 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-[var(--text-secondary)] leading-relaxed">
             <strong className="text-[var(--text)]">Not Legal Advice Notice:</strong> Juris AI is not a law firm. This memorandum is automated legal information and contract analysis assistance, not legal advice, and does not create an advocate-client or attorney-client relationship. Review with qualified legal counsel before executing or amending any agreement.
           </div>
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">

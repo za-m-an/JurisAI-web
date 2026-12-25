@@ -105,7 +105,7 @@ export default function RegisterPage() {
         </div>
 
         {error && (
-          <div className="p-3.5 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
+          <div className="p-3.5 rounded-[14px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
             {error}
           </div>
         )}
@@ -123,7 +123,7 @@ export default function RegisterPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Tariqul Hasan"
-                className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
+                className="w-full px-3.5 py-2.5 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
               />
             </div>
 
@@ -135,7 +135,7 @@ export default function RegisterPage() {
                 id="region"
                 value={region}
                 onChange={(e) => setRegion(e.target.value as "BD" | "US" | "EU")}
-                className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
+                className="w-full px-3.5 py-2.5 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
               >
                 <option value="BD">Bangladesh (BD)</option>
                 <option value="US">United States (US)</option>
@@ -155,7 +155,7 @@ export default function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@company.com"
-              className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
+              className="w-full px-3.5 py-2.5 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
             />
           </div>
 
@@ -173,14 +173,14 @@ export default function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Minimum 10 characters, with letter & digit"
-                className="w-full px-3.5 py-2.5 pr-16 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
+                className="w-full px-3.5 py-2.5 pr-16 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 aria-pressed={showPassword}
-                className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[34px] px-2.5 text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text)] rounded-[2px]"
+                className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[34px] px-2.5 text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text)] rounded-[14px]"
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
@@ -199,7 +199,7 @@ export default function RegisterPage() {
                 type="button"
                 aria-pressed={accountType === "common"}
                 onClick={() => setAccountType("common")}
-                className={`p-3 rounded-[2px] border text-left editorial-transition ${
+                className={`p-3 rounded-[14px] border text-left editorial-transition ${
                   accountType === "common"
                     ? "border-[var(--olive)] bg-[var(--surface-selected)] text-[var(--text)]"
                     : "border-[var(--line)] bg-[var(--bg)] text-[var(--text-secondary)]"
@@ -212,7 +212,7 @@ export default function RegisterPage() {
                 type="button"
                 aria-pressed={accountType === "business"}
                 onClick={() => setAccountType("business")}
-                className={`p-3 rounded-[2px] border text-left editorial-transition ${
+                className={`p-3 rounded-[14px] border text-left editorial-transition ${
                   accountType === "business"
                     ? "border-[var(--olive)] bg-[var(--surface-selected)] text-[var(--text)]"
                     : "border-[var(--line)] bg-[var(--bg)] text-[var(--text-secondary)]"
@@ -236,7 +236,7 @@ export default function RegisterPage() {
                 value={organisation}
                 onChange={(e) => setOrganisation(e.target.value)}
                 placeholder="Bengal Industrial Distributors Ltd."
-                className="w-full px-3.5 py-2.5 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
+                className="w-full px-3.5 py-2.5 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm text-[var(--text)] focus:outline-none focus:border-[var(--olive)] focus:bg-[var(--surface)] editorial-transition"
               />
             </div>
           )}
@@ -244,7 +244,7 @@ export default function RegisterPage() {
           <button
             type="button"
             onClick={() => handlePreSubmit()}
-            className="w-full py-2.5 px-4 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-sm font-medium editorial-transition shadow-sm"
+            className="w-full py-2.5 px-4 rounded-[14px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-sm font-medium editorial-transition shadow-sm"
           >
             Register
           </button>
@@ -345,7 +345,7 @@ export default function RegisterPage() {
                 type="button"
                 onClick={() => setShowTosModal(false)}
                 disabled={submitting}
-                className="px-4 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--surface)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)]"
+                className="px-4 py-2 rounded-[14px] border border-[var(--line)] bg-[var(--surface)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)]"
               >
                 Cancel
               </button>
@@ -353,7 +353,7 @@ export default function RegisterPage() {
                 type="button"
                 disabled={!tosChecked || submitting}
                 onClick={handleConfirmRegistration}
-                className="min-h-[44px] px-5 py-2 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] disabled:opacity-50 text-[var(--action-text)] text-xs font-semibold editorial-transition"
+                className="min-h-[44px] px-5 py-2 rounded-[14px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] disabled:opacity-50 text-[var(--action-text)] text-xs font-semibold editorial-transition"
               >
                 {submitting ? "Creating Account..." : "Agree & Continue"}
               </button>

@@ -48,7 +48,7 @@ export default function ConsoleSettingsPage() {
       </div>
 
       {message && (
-        <div className="p-3 rounded-[2px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
+        <div className="p-3 rounded-[14px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
           {message}
         </div>
       )}
@@ -65,7 +65,7 @@ export default function ConsoleSettingsPage() {
               onChange={(e) =>
                 setSettings({ ...settings, "quota.common.analyses_per_month": e.target.value })
               }
-              className="w-full px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm"
+              className="w-full px-3.5 py-2 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm"
             />
           </div>
           <div className="space-y-1.5">
@@ -78,7 +78,7 @@ export default function ConsoleSettingsPage() {
               onChange={(e) =>
                 setSettings({ ...settings, "quota.business.analyses_per_month": e.target.value })
               }
-              className="w-full px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm"
+              className="w-full px-3.5 py-2 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm"
             />
           </div>
           <div className="space-y-1.5">
@@ -91,7 +91,7 @@ export default function ConsoleSettingsPage() {
               onChange={(e) =>
                 setSettings({ ...settings, "quota.common.chat_per_day": e.target.value })
               }
-              className="w-full px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm"
+              className="w-full px-3.5 py-2 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm"
             />
           </div>
           <div className="space-y-1.5">
@@ -104,7 +104,7 @@ export default function ConsoleSettingsPage() {
               onChange={(e) =>
                 setSettings({ ...settings, "quota.business.chat_per_day": e.target.value })
               }
-              className="w-full px-3.5 py-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg)] text-sm"
+              className="w-full px-3.5 py-2 rounded-[14px] border border-[var(--line)] bg-[var(--bg)] text-sm"
             />
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function ConsoleSettingsPage() {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium"
+            className="px-5 py-2.5 rounded-[14px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] font-semibold text-xs font-medium"
           >
             Save Allowances
           </button>

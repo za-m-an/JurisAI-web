@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img">
+<rect width="960" height="720" fill="#0B2E24"/>
+<circle cx="820" cy="90" r="190" fill="none" stroke="#C9A227" stroke-opacity=".45" stroke-width="2"/>
+<circle cx="120" cy="650" r="150" fill="none" stroke="#7FB69E" stroke-opacity=".35" stroke-width="2"/>
+
+<rect x="130" y="100" width="700" height="520" rx="28" fill="#123A2D" stroke="#C9A227" stroke-opacity=".55" stroke-width="2"/>
+<text x="190" y="175" font-family="Poppins,Arial" font-size="34" fill="#F0E7D3">Legal Copilot</text>
+<rect x="190" y="220" width="430" height="86" rx="24" fill="#285143"/>
+<text x="225" y="272" font-family="Poppins,Arial" font-size="24" fill="#F0E7D3">Is this clause enforceable?</text>
+<rect x="300" y="345" width="470" height="150" rx="24" fill="#F3EFE2"/>
+<text x="338" y="400" font-family="Poppins,Arial" font-size="25" fill="#14342A">Check section 27 first.</text>
+<text x="338" y="445" font-family="Poppins,Arial" font-size="22" fill="#1F6B52">Citation included</text>
+<rect x="190" y="535" width="500" height="58" rx="29" fill="#0B2E24" stroke="#A9C2B2"/>
+<text x="225" y="572" font-family="Poppins,Arial" font-size="22" fill="#A9C2B2">Ask in plain words</text>
+<circle cx="745" cy="564" r="30" fill="#C9A227"/><text x="735" y="575" font-family="Poppins,Arial" font-size="28" fill="#0B2E24">↑</text></svg>

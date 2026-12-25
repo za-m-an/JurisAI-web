@@ -109,12 +109,12 @@ export default function ProfileSettingsPage() {
 
       <form onSubmit={handleSave} className="pt-10 space-y-10">
         {message && (
-          <div className="p-3 rounded-[2px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
+          <div className="p-3 rounded-[14px] bg-[var(--verified-bg)] border border-[var(--verified-text)]/30 text-[var(--verified-text)] text-xs font-medium">
             {message}
           </div>
         )}
         {error && (
-          <div className="p-3 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
+          <div className="p-3 rounded-[14px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
             {error}
           </div>
         )}
@@ -125,16 +125,16 @@ export default function ProfileSettingsPage() {
             <img
               src={avatarUrl}
               alt="Profile Avatar"
-              className="w-20 h-20 rounded-[2px] object-cover border border-[var(--line-strong)]"
+              className="w-20 h-20 rounded-[14px] object-cover border border-[var(--line-strong)]"
             />
           ) : (
-            <div className="w-20 h-20 rounded-[2px] bg-[var(--surface-selected)] text-[var(--olive)] border border-[var(--olive)] text-2xl font-normal flex items-center justify-center">
+            <div className="w-20 h-20 rounded-[14px] bg-[var(--surface-selected)] text-[var(--olive)] border border-[var(--olive)] text-2xl font-normal flex items-center justify-center">
               {initials}
             </div>
           )}
           <div className="space-y-2">
             <div className="flex items-center gap-3">
-              <label className="inline-flex items-center min-h-[44px] px-5 rounded-[2px] border border-[var(--line-strong)] hover:border-[var(--olive)] text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--text)] cursor-pointer editorial-transition">
+              <label className="inline-flex items-center min-h-[44px] px-5 rounded-[14px] border border-[var(--line-strong)] hover:border-[var(--olive)] text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--text)] cursor-pointer editorial-transition">
                 Upload Image
                 <input
                   type="file"
@@ -198,7 +198,7 @@ export default function ProfileSettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="min-h-[52px] px-8 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition disabled:opacity-60"
+            className="min-h-[52px] px-8 rounded-[14px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition disabled:opacity-60"
           >
             {saving ? "Saving…" : "Save profile"}
           </button>

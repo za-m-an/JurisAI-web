@@ -98,7 +98,7 @@ export default function ConsoleOverviewPage() {
           Executive overview.
         </h1>
         <p className="text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
-          Manage AI providers, user roles, regional law firms, and cost controls —
+          Manage AI providers, user roles, regional law firms, and cost controls , 
           quietly, from one index.
         </p>
       </header>
