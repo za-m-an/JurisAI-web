@@ -376,6 +376,10 @@ input,select,textarea{min-height:48px;font-size:16px}
 .quiet-row:hover,.quiet-row[data-active="true"]{background:var(--surface-hover)}
 @keyframes juris-drawer{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 .drawer-in{animation:juris-drawer 300ms var(--ease-out) both}
+.recent-scroll{scrollbar-width:thin;scrollbar-color:var(--brass) transparent;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.recent-scroll::-webkit-scrollbar{width:6px}
+.recent-scroll::-webkit-scrollbar-track{background:transparent}
+.recent-scroll::-webkit-scrollbar-thumb{background:var(--brass);border-radius:999px;opacity:.7}
 .hero-art{position:relative;border:1px solid var(--line-strong);border-radius:22px;background:linear-gradient(150deg,var(--surface-raised),var(--surface));padding:clamp(1.1rem,3vw,2rem);box-shadow:0 24px 60px var(--shadow);overflow:hidden;min-width:0}
 .hero-art::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border:1.5px solid var(--line-strong);border-radius:50%;opacity:.55;pointer-events:none}
 .memo-sheet{position:relative;z-index:1;background:var(--surface-raised);border:1px solid var(--line);border-radius:16px;padding:1.25rem;min-width:0}
@@ -385,4 +389,4 @@ input,select,textarea{min-height:48px;font-size:16px}
 .table-wrap table{width:100%;border-collapse:collapse;font-size:15.5px}
 .table-wrap th,.table-wrap td{padding:.8rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);min-width:120px}
 @media (max-width:640px){.table-wrap th,.table-wrap td{min-width:104px;padding:.7rem .8rem}}
-@media (prefers-reduced-motion: reduce){.drawer-in{animation:none}.door-card:hover{transform:none}}
+@media (prefers-reduced-motion: reduce){.drawer-in{animation:none}.door-card:hover{transform:none}.recent-scroll{scroll-behavior:auto}}
