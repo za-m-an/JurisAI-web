@@ -35,7 +35,7 @@ export const metadata = {
   },
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('juris-theme');var p=(s==='light'||s==='dark'||s==='system')?s:'dark';var r=p==='system'?(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p;document.documentElement.dataset.theme=r;document.documentElement.style.colorScheme=r;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',r==='dark'?'#0B1626':'#F6F1E7');}}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.style.colorScheme='dark';}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('juris-theme');var p=(s==='light'||s==='dark'||s==='system')?s:'dark';var r=p==='system'?(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p;document.documentElement.dataset.theme=r;document.documentElement.style.colorScheme=r;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',r==='dark'?'#0B2E24':'#F3EFE2');}}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.style.colorScheme='dark';}})();`;
 
 export default function RootLayout({
   children,
@@ -52,7 +52,7 @@ export default function RootLayout({
       style={{ ["--font-serif" as string]: "var(--font-sans)", colorScheme: "dark" }}
     >
       <head>
-        <meta name="theme-color" content="#0B1626" />
+        <meta name="theme-color" content="#0B2E24" />
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] font-sans antialiased overflow-x-hidden">

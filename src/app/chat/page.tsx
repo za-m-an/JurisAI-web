@@ -39,7 +39,7 @@ function CopilotContent() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [linkedAnalysis, setLinkedAnalysis] = useState<LinkedAnalysis | null>(null);
   const [jurisdiction, setJurisdiction] = useState<"BD" | "US" | "EU">("BD");
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(searchParams.get("q") || "");
   const [sending, setSending] = useState(false);
   const [loading, setLoading] = useState(true);
   const [convError, setConvError] = useState("");

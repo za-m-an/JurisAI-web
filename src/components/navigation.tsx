@@ -20,16 +20,17 @@ interface UserProfile {
 
 /**
  * Navigation in Shanta Holdings' language, adapted for Juris AI:
- * a tall quiet header on the page canvas — two-line wordmark left,
- * theme pill + MENU (two olive strokes, no box) right — opening a
- * deep-navy right drawer (~38% desktop) with one calm column of links,
+ * a tall quiet header on the page canvas, two-line wordmark left,
+ * theme pill + MENU (two olive strokes, no box) right, opening a
+ * delta green right drawer (~38% desktop) with one calm column of links,
  * olive hover, and an in-place second level for account options.
  * Dark surfaces are deep legal navy, never pure black/charcoal.
  */
 export default function Navigation() {
   const pathname = usePathname();
   const router = useRouter();
-  const { preference, resolved, setPreference } = useTheme();
+  const { preference, resolved, setPreference, toggleThemeAt } = useTheme();
+  const [language, setLanguage] = useState<"en" | "bn">("en");
   const [user, setUser] = useState<UserProfile | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -64,6 +65,16 @@ export default function Navigation() {
     };
   }, [pathname, isConsole]);
 
+  useEffect(() => {
+    try { const saved = window.localStorage.getItem("juris-lang"); if (saved === "bn" || saved === "en") setLanguage(saved); } catch {}
+  }, []);
+  useEffect(() => { if (user?.language) setLanguage(user.language); }, [user?.language]);
+  async function changeLanguage(next: "en" | "bn") {
+    setLanguage(next);
+    document.documentElement.lang = next === "bn" ? "bn" : "en";
+    try { window.localStorage.setItem("juris-lang", next); } catch {}
+    if (user) { try { await fetch("/api/account", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ language: next }) }); } catch {} }
+  }
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -139,12 +150,10 @@ export default function Navigation() {
     (href === "/analyze" && pathname.startsWith("/analyses"));
 
   const mainLinks = [
-    { href: "/analyze", label: "Document Analyzer" },
-    { href: "/chat", label: "Legal Copilot" },
+    { href: "/chat", label: "Copilot" },
+    { href: "/analyze", label: "Analyzer" },
     { href: "/lawyers", label: "Law Firms" },
-    ...(user && !isAdmin
-      ? [{ href: "/dashboard", label: "Chambers Overview" }]
-      : []),
+    { href: "/dashboard", label: "Chambers" },
   ];
 
   const accountLinks = user
@@ -174,7 +183,7 @@ export default function Navigation() {
             : "bg-[var(--bg)] border-b border-transparent"
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[clamp(40px,6.5vw,96px)] h-[84px] lg:h-[104px] flex items-center justify-between gap-6">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-[clamp(40px,6.5vw,96px)] min-h-[88px] lg:min-h-[104px] py-3 flex items-center justify-between gap-6">
           <Link
             href={user && !isAdmin ? "/dashboard" : "/"}
             className="flex items-center gap-3.5 shrink-0"
@@ -183,37 +192,29 @@ export default function Navigation() {
             <Wordmark />
           </Link>
 
-          <div className="flex items-center gap-6 sm:gap-9 shrink-0">
-            {/* Theme pill, Shanta-style */}
-            <button
-              type="button"
-              onClick={() => setPreference(resolved === "dark" ? "light" : "dark")}
-              className="hidden sm:flex items-center gap-2.5 min-h-[44px] editorial-transition"
-              aria-label={`Switch to ${resolved === "dark" ? "light" : "dark"} theme`}
-              aria-pressed={resolved === "dark"}
-            >
-              <span className="text-[12px] uppercase tracking-[0.14em] text-[var(--text)]">
-                {resolved === "dark" ? "Dark" : "Light"}
-              </span>
-              <span
-                aria-hidden="true"
-                className="relative block w-9 h-5 rounded-full border border-[var(--line-strong)]"
-              >
-                <span
-                  className={`absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[var(--olive)] editorial-transition ${
-                    resolved === "dark" ? "left-[18px]" : "left-[3px]"
-                  }`}
-                />
-              </span>
-            </button>
+          <nav className="hidden xl:flex items-center gap-3" aria-label="Primary">
+            <Link href="/chat" aria-current={isActive("/chat") ? "page" : undefined} className="cta-primary !min-h-[60px] !px-6 !text-[19px]">Copilot</Link>
+            <Link href="/analyze" aria-current={isActive("/analyze") ? "page" : undefined} className="cta-primary !min-h-[60px] !px-6 !text-[19px]">Analyzer</Link>
+            <Link href="/lawyers" aria-current={isActive("/lawyers") ? "page" : undefined} className="inline-flex min-h-[52px] items-center px-3 text-[19px] font-medium text-[var(--text)] hover:text-[var(--brass)]">Law Firms</Link>
+            <Link href="/dashboard" aria-current={isActive("/dashboard") ? "page" : undefined} className="inline-flex min-h-[52px] items-center px-3 text-[19px] font-medium text-[var(--text)] hover:text-[var(--brass)]">Chambers</Link>
+          </nav>
 
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+            <div className="hidden md:flex items-center rounded-full border border-[var(--line-strong)] p-1" role="group" aria-label="Language">
+              <button type="button" onClick={() => changeLanguage("en")} aria-pressed={language === "en"} className={`min-h-[52px] rounded-full px-4 text-[18px] font-semibold ${language === "en" ? "bg-[var(--brass)] text-[var(--brass-text)]" : "text-[var(--text)]"}`}>English</button>
+              <button type="button" onClick={() => changeLanguage("bn")} aria-pressed={language === "bn"} className={`min-h-[52px] rounded-full px-4 text-[18px] font-semibold ${language === "bn" ? "bg-[var(--brass)] text-[var(--brass-text)]" : "text-[var(--text)]"}`}>বাংলা</button>
+            </div>
+            <button type="button" onClick={(e) => toggleThemeAt(e.clientX, e.clientY)} className="flex h-[52px] w-[52px] items-center justify-center rounded-full border-2 border-[var(--brass)] text-[22px] text-[var(--brass)]" aria-label={`Switch to ${resolved === "dark" ? "light" : "dark"} theme`} aria-pressed={resolved === "dark"}>{resolved === "dark" ? "☀" : "☾"}</button>
+            {!loading && !user && (
+              <Link href="/register" className="cta-primary !min-h-[56px] !px-5 !text-[18px] !hidden md:!inline-flex">Get started</Link>
+            )}
             {loading && (
-              <span className="hidden md:block w-16 h-3 rounded-full bg-[var(--surface-selected)] animate-pulse" aria-hidden="true" />
+              <span className="hidden md:block w-24 h-5 rounded-full bg-[var(--surface-selected)] animate-pulse" aria-hidden="true" />
             )}
             {!loading && !user && (
               <Link
                 href="/login"
-                className="hidden md:inline text-[12px] uppercase tracking-[0.14em] text-[var(--text)] hover:text-[var(--olive)] editorial-transition py-3"
+                className="inline-flex min-h-[52px] items-center px-2 text-[19px] font-medium text-[var(--text)] hover:text-[var(--brass)]"
               >
                 Sign In
               </Link>
@@ -227,12 +228,12 @@ export default function Navigation() {
                 setPanelView("main");
                 setPanelOpen(true);
               }}
-              className="flex items-center gap-3 min-h-[44px] editorial-transition"
+              className="flex xl:hidden items-center gap-3 min-h-[52px] px-2 editorial-transition"
               aria-label="Open menu"
               aria-expanded={panelOpen}
               aria-haspopup="dialog"
             >
-              <span className="text-[12px] uppercase tracking-[0.14em] text-[var(--text)]">Menu</span>
+              <span className="text-[19px] font-medium text-[var(--text)]">Menu</span>
               <span className="flex flex-col gap-[6px]" aria-hidden="true">
                 <span className="block w-6 h-[2px] bg-[var(--olive)]" />
                 <span className="block w-4 h-[2px] bg-[var(--olive)]" />
@@ -240,9 +241,16 @@ export default function Navigation() {
             </button>
           </div>
         </div>
+        <nav className="xl:hidden flex gap-2 overflow-x-auto px-4 pb-3" aria-label="Primary mobile">
+          <Link href="/chat" className="cta-primary !min-h-[56px] !px-5 !text-[18px] shrink-0">Copilot</Link>
+          <Link href="/analyze" className="cta-primary !min-h-[56px] !px-5 !text-[18px] shrink-0">Analyzer</Link>
+          <Link href="/lawyers" className="cta-secondary !min-h-[56px] !px-5 !text-[18px] shrink-0">Law Firms</Link>
+          <Link href="/dashboard" className="cta-secondary !min-h-[56px] !px-5 !text-[18px] shrink-0">Chambers</Link>
+          <button type="button" onClick={() => changeLanguage(language === "en" ? "bn" : "en")} className="cta-secondary !min-h-[56px] !px-5 !text-[18px] shrink-0" aria-label="Toggle Bangla and English">{language === "en" ? "বাংলা" : "English"}</button>
+        </nav>
       </header>
 
-      {/* Right drawer — options panel */}
+      {/* Right drawer, options panel */}
       {panelOpen && (
         <div className="fixed inset-0 z-50 no-print" role="dialog" aria-modal="true" aria-label="Menu and options">
           <div className="absolute inset-0 bg-[var(--overlay)]" onClick={closePanel} aria-hidden="true" />
@@ -441,7 +449,7 @@ export default function Navigation() {
                   ))}
                 </div>
                 <p className="mt-6 text-xs leading-relaxed text-[var(--text-muted)]">
-                  Deep legal navy is the default — never pure black. Statutory analyses are
+                  Delta green is the default, never pure black. Statutory analyses are
                   informational aids; qualified counsel should review before execution.
                 </p>
                 <p className="mt-4 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">

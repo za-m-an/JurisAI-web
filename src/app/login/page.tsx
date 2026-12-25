@@ -79,10 +79,15 @@ function LoginFormContent() {
           <span className="eyebrow">Client Portal</span>
           <h1 className="page-title mt-4 text-[var(--text)]">Welcome back.</h1>
           <p className="mt-4 text-base sm:text-lg font-normal text-[var(--text-secondary)] leading-relaxed">
-            Your analyses, Copilot workspace, and regional directory, on record.
+            Sign in to continue to Copilot, Analyzer, Law Firms, and your Chambers dashboard.
           </p>
         </div>
 
+        {searchParams.get("next") && (
+          <div className="feature-card !p-5 text-[19px] text-[var(--text-secondary)]" role="status">
+            Sign in first, then we will take you straight to the page you opened. You can also <Link href="/#sample" className="underline text-[var(--brass)]">see a sample without logging in</Link>.
+          </div>
+        )}
         {error && (
           <div className="p-3.5 rounded-[2px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium">
             {error}

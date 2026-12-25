@@ -12,6 +12,7 @@ interface ThemeContextValue {
   resolved: ResolvedTheme;
   setPreference: (pref: ThemePreference) => void;
   cycleTheme: () => void;
+  toggleThemeAt: (x: number, y: number) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
@@ -19,6 +20,7 @@ const ThemeContext = createContext<ThemeContextValue>({
   resolved: "dark",
   setPreference: () => {},
   cycleTheme: () => {},
+  toggleThemeAt: () => {},
 });
 
 function resolveTheme(pref: ThemePreference): ResolvedTheme {
@@ -37,7 +39,7 @@ function applyThemeToDom(resolved: ResolvedTheme) {
   root.style.colorScheme = resolved;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", resolved === "dark" ? "#0B1626" : "#F6F1E7");
+    meta.setAttribute("content", resolved === "dark" ? "#0B2E24" : "#F3EFE2");
   }
 }
 
@@ -108,8 +110,23 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     applyPref(next, true);
   }, [preference, applyPref]);
 
+  const toggleThemeAt = useCallback((x: number, y: number) => {
+    const next: ThemePreference = resolved === "dark" ? "light" : "dark";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
+    if (reduced || !doc.startViewTransition) { applyPref(next, true); return; }
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    const transition = doc.startViewTransition(() => applyPref(next, true));
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 720, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(() => {});
+  }, [resolved, applyPref]);
+
   return (
-    <ThemeContext.Provider value={{ preference, resolved, setPreference, cycleTheme }}>
+    <ThemeContext.Provider value={{ preference, resolved, setPreference, cycleTheme, toggleThemeAt }}>
       {children}
     </ThemeContext.Provider>
   );

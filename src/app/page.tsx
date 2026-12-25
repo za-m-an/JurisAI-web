@@ -67,33 +67,32 @@ export default function LandingPage() {
           </div>
 
           <h1 className="text-[clamp(42px,6.5vw,92px)] font-light text-[var(--text)] leading-[1.02] tracking-[-0.02em] max-w-5xl mb-10 sm:mb-12 animate-rise">
-            Statutory contract analysis for every agreement you review.
+            Understand a contract before you sign it.
           </h1>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-5 space-y-7">
               <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-[1.6]">
-                Juris AI examines commercial agreements against statutory codes,
-                flags potentially unenforceable clauses, structures formal legal
-                memoranda, and helps you prepare for review with regional advocates.
+                Juris AI is a plain, private workspace for contracts. Upload an agreement,
+                see risky clauses explained in clear language with the law they relate to,
+                ask follow-up questions, and find a law firm when you need a human lawyer.
+                It covers Bangladesh, the United States, and the European Union.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
-                <Link
-                  href="/login"
-                  className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-sm font-semibold editorial-transition"
-                >
-                  <span>Get Started</span>
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
-                </Link>
-
-                <span className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                  Statutory &amp; precedent grounded
-                </span>
+                <Link href="/analyze" className="cta-primary">Analyze a document</Link>
+                <Link href="/chat" className="cta-secondary" style={{ borderColor: "var(--jade)", color: "var(--text)" }}>Ask Legal Copilot</Link>
+                <Link href="#sample" className="cta-secondary">See a sample first</Link>
               </div>
-
+              <div className="flex flex-wrap gap-3">
+                <Link href="/lawyers" className="cta-secondary">Law Firms</Link>
+                <Link href="/dashboard" className="cta-secondary">Chambers</Link>
+              </div>
+              <ul aria-label="Jobs it does for you" className="space-y-2 text-[19px] text-[var(--text-secondary)]">
+                <li>Check a contract clause by clause</li>
+                <li>Explain the law behind a finding</li>
+                <li>Prepare questions for a human lawyer</li>
+              </ul>
               <div className="pt-5 border-t border-[var(--line)] grid grid-cols-2 gap-6 text-sm text-[var(--text-secondary)]">
                 <div>
                   <span className="block text-xs font-medium uppercase tracking-[0.14em] text-[var(--olive)] mb-1">
@@ -116,34 +115,65 @@ export default function LandingPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={IMAGES.memorandum} alt="Screenshot of a Juris AI formal legal memorandum with clause-level statutory findings" className="w-full h-auto block" />
               </div>
-              <figcaption className="mt-3 text-sm text-[var(--text-muted)]">
-                Actual Juris AI output — formal memorandum from a sample Bangladesh analysis, with clause findings and statutory citations.
+              <div className="flex gap-3 mt-4"><span className="cta-primary !min-h-[52px] !px-5 !text-[18px]">Memorandum</span><Link href="/chat" className="cta-secondary !min-h-[52px] !px-5 !text-[18px]">Copilot</Link></div><figcaption className="mt-3 text-[18px] text-[var(--text-muted)]">
+                Actual Juris AI output, formal memorandum from a sample Bangladesh analysis, with clause findings and statutory citations.
               </figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      {/* EDITORIAL IMAGE STRIP */}
-      <section aria-label="Juris AI in practice" className="border-b border-[var(--line)]">
-        <div className="grid grid-cols-1 sm:grid-cols-3">
-          {[
-            { src: IMAGES.analyzer, alt: "Screenshot of the Juris AI Document Analyzer", label: "Document Analyzer", caption: "Clause-level statutory audit under BD, US, or EU governing law.", href: "/analyze" },
-            { src: IMAGES.copilot, alt: "Screenshot of the Juris AI Legal Copilot consultation", label: "Legal Copilot", caption: "Private consultation with citation-grounded answers.", href: "/chat" },
-            { src: IMAGES.lawyers, alt: "Screenshot of the Juris AI Law Firms and Chambers directory", label: "Law Firms & Chambers", caption: "Regional chambers by jurisdiction and practice area.", href: "/lawyers" },
-          ].map((item) => (
-            <Link key={item.href} href={item.href} className="group block border-b sm:border-b-0 sm:border-r last:border-r-0 border-[var(--line)] bg-[var(--bg)]">
-              <span className="block overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.src} alt={item.alt} loading="lazy" className="h-56 sm:h-64 lg:h-80 w-full object-cover object-top editorial-transition group-hover:scale-[1.03]" />
-              </span>
-              <span className="flex items-center justify-between gap-3 px-5 py-4 text-base font-medium text-[var(--text)]">
-                {item.label}
-                <span aria-hidden="true" className="text-[var(--olive)]">→</span>
-              </span>
-              <span className="block px-5 pb-5 -mt-2 text-sm text-[var(--text-secondary)]">{item.caption}</span>
+      {/* PLAIN FEATURES, INFORMATION FIRST */}
+      <section aria-label="What you can do" className="border-b border-[var(--line)] py-14 sm:py-16">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)]">
+          <h2 className="section-title mb-3">What this website does</h2>
+          <p className="text-[20px] text-[var(--text-secondary)] max-w-3xl mb-10">Two main tools, then human help. Start with whichever matches your problem.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Link href="/chat" className="feature-card feature-card-primary block">
+              <p className="text-[18px] font-semibold text-[var(--brass)]">1. Copilot</p>
+              <h3 className="text-[30px] font-medium mt-3">Ask a legal question</h3>
+              <p className="text-[20px] text-[var(--text-secondary)] mt-3">Chat in plain language. Get an answer with the relevant law named, so you can check it.</p>
+              <span className="cta-primary mt-7">Open Copilot</span>
             </Link>
-          ))}
+            <Link href="/analyze" className="feature-card feature-card-primary block">
+              <p className="text-[18px] font-semibold text-[var(--brass)]">2. Document Analyzer</p>
+              <h3 className="text-[30px] font-medium mt-3">Check a contract</h3>
+              <p className="text-[20px] text-[var(--text-secondary)] mt-3">Upload or paste an agreement. See each risky clause, why it matters, and a clearer wording.</p>
+              <span className="cta-primary mt-7">Analyze a document</span>
+            </Link>
+            <Link href="/lawyers" className="feature-card block">
+              <p className="text-[18px] font-semibold text-[var(--sage)]">3. Law Firms</p>
+              <h3 className="text-[28px] font-medium mt-3">Find a human lawyer</h3>
+              <p className="text-[20px] text-[var(--text-secondary)] mt-3">Browse chambers by country and practice area when AI information is not enough.</p>
+              <span className="cta-secondary mt-7">Browse Law Firms</span>
+            </Link>
+            <Link href="/dashboard" className="feature-card block">
+              <p className="text-[18px] font-semibold text-[var(--sage)]">4. Chambers</p>
+              <h3 className="text-[28px] font-medium mt-3">Your simple dashboard</h3>
+              <p className="text-[20px] text-[var(--text-secondary)] mt-3">After login, one calm page: your recent work, your allowance, and the next step.</p>
+              <span className="cta-secondary mt-7">Open Chambers</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* PUBLIC SAMPLE, READABLE TEXT, NO LOGIN NEEDED */}
+      <section id="sample" aria-label="Sample analysis" className="border-b border-[var(--line)] py-14 sm:py-16 bg-[var(--surface)]">
+        <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
+          <p className="text-[18px] font-semibold text-[var(--brass)]">Sample, no login needed</p>
+          <h2 className="section-title mt-3">See the kind of answer you get</h2>
+          <div className="feature-card mt-8">
+            <p className="text-[18px] text-[var(--text-muted)]">Sample clause</p>
+            <p className="text-[21px] mt-2">A distributor must not compete anywhere in Bangladesh for five years after the agreement ends.</p>
+            <div className="mt-7 border-l-4 pl-5" style={{ borderColor: "var(--risk)" }}>
+              <p className="text-[19px] font-semibold" style={{ color: "var(--risk)" }}>Finding: this may be too broad</p>
+              <p className="text-[20px] text-[var(--text-secondary)] mt-2">Juris AI would flag the length, the whole-country scope, and the law to check, then suggest a narrower clause for a lawyer to review. This is a sample explanation, not legal advice.</p>
+            </div>
+            <div className="flex flex-wrap gap-4 mt-8">
+              <Link href="/analyze" className="cta-primary">Check my contract</Link>
+              <Link href="/chat" className="cta-secondary">Ask Copilot about it</Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -230,48 +260,6 @@ export default function LandingPage() {
       {/* JURISDICTION & COUNSEL DISCOVERY */}
       <JurisdictionCounselDiscovery />
 
-      {/* SINGLE NON-DUPLICATED PRACTICE CARDS SECTION */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-[var(--bg)] border-b border-[var(--line)]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)]">
-          <div className="mb-8 space-y-2">
-            <span className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--olive)]">
-              Workspace pillars
-            </span>
-            <h2 className="text-[clamp(34px,5.5vw,68px)] font-normal text-[var(--text)] leading-[0.98] tracking-[-0.03em]">
-              Practice
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {practiceCards.map((card) => (
-              <Link
-                key={card.num}
-                href={card.href}
-                className="group bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--line-strong)] rounded-[2px] overflow-hidden flex flex-col editorial-transition"
-              >
-                <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
-                <div className="space-y-3">
-                  <span className="font-mono text-xs text-[var(--olive)] tracking-[0.14em]">
-                    {card.num} · {card.label}
-                  </span>
-                  <h3 className="text-xl font-normal text-[var(--text)]">{card.title}</h3>
-                  <p className="text-base text-[var(--text-secondary)] leading-relaxed">{card.desc}</p>
-                </div>
-                <div className="pt-5 mt-5 flex items-center justify-between border-t border-[var(--line)]">
-                  <span className="text-xs font-medium text-[var(--olive)]">Open workspace</span>
-                  <span className="w-11 h-11 rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface-raised)] group-hover:bg-[var(--surface-selected)] text-[var(--text)] flex items-center justify-center editorial-transition">
-                    <svg className="w-4 h-4 group-hover:translate-x-0.5 editorial-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
-                  </span>
-                </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* GOVERNANCE, CONFIDENTIALITY & HUMAN COUNSEL */}
       <section className="py-14 sm:py-16 lg:py-20 bg-[var(--surface-raised)] border-b border-[var(--line)]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] space-y-8">
@@ -310,20 +298,28 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* REAL WORKSPACE SCREENSHOTS */}
-      <section aria-label="Juris AI across jurisdictions" className="grid grid-cols-1 md:grid-cols-2 gap-6 px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] py-12 border-b border-[var(--line)] max-w-[1440px] mx-auto">
-        <figure>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={IMAGES.chambers} alt="Screenshot of the Juris AI Chambers overview workspace" loading="lazy" className="h-64 md:h-96 w-full object-cover object-top border border-[var(--line)]" />
-          <figcaption className="mt-3 text-base font-medium text-[var(--text)]">Chambers overview <span className="block text-sm font-normal text-[var(--text-secondary)]">Your matters, allowance, and recent analyses in one workspace.</span></figcaption>
-        </figure>
-        <figure>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={IMAGES.copilot} alt="Screenshot of a Juris AI Legal Copilot consultation" loading="lazy" className="h-64 md:h-96 w-full object-cover object-top border border-[var(--line)]" />
-          <figcaption className="mt-3 text-base font-medium text-[var(--text)]">Legal Copilot <span className="block text-sm font-normal text-[var(--text-secondary)]">Strategic counsel that continues from your memorandum.</span></figcaption>
-        </figure>
+      <section aria-label="Questions" className="py-14 sm:py-16 border-b border-[var(--line)]">
+        <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
+          <h2 className="section-title mb-8">Plain answers</h2>
+          <div className="space-y-4">
+            {[
+              ["Is Juris AI a lawyer?", "No. It gives legal information and issue spotting. A qualified lawyer should review before you sign."],
+              ["Do I need an account to look?", "No. Read the sample on this page first. Sign in only when you want to analyze your own document or chat."],
+              ["Which countries are covered?", "Bangladesh, the United States, and the European Union."],
+              ["What should I do first?", "If you have a contract, use Analyzer. If you have a question, use Copilot. If you need a person, browse Law Firms."],
+            ].map(([q,a]) => (
+              <details key={q} className="feature-card !p-6">
+                <summary className="text-[21px] font-medium cursor-pointer min-h-[52px] flex items-center">{q}</summary>
+                <p className="text-[20px] text-[var(--text-secondary)] mt-3">{a}</p>
+              </details>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-4 mt-10">
+            <Link href="/analyze" className="cta-primary">Analyze a document</Link>
+            <Link href="/chat" className="cta-secondary">Ask Legal Copilot</Link>
+          </div>
+        </div>
       </section>
-
       {/* TWO-PATHWAY CLOSING CTA */}
       <section className="py-16 sm:py-20 lg:py-24 bg-[var(--bg)]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[clamp(24px,4vw,64px)] space-y-10">

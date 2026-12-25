@@ -1,35 +1,17 @@
 import React from "react";
+import Link from "next/link";
 import Wordmark from "@/components/wordmark";
-
-/**
- * Loading screen in Shanta's intro language: quiet canvas, centered
- * wordmark, one olive line drawing itself across, spaced uppercase label.
- * No spinner, no mono terminal text.
- */
-export default function LoadingScreen({
-  label = "Preparing your workspace",
-  full = false,
-}: {
-  label?: string;
-  full?: boolean;
-}) {
+export default function LoadingScreen({ label = "Preparing your workspace", full = false }: { label?: string; full?: boolean }) {
   return (
-    <div
-      className={`${full ? "min-h-screen" : "min-h-[62vh]"} flex flex-col items-center justify-center gap-8 px-6`}
-      role="status"
-      aria-label={label}
-    >
-      <div className="animate-rise">
-        <Wordmark size="lg" />
+    <div className={`${full ? "min-h-screen" : "min-h-[62vh]"} flex flex-col items-center justify-center gap-7 px-6 py-16`} role="status" aria-label={label}>
+      <Wordmark size="lg" />
+      <div className="w-[min(560px,90vw)] space-y-4" aria-hidden="true">
+        <div className="skeleton-bar h-5 w-2/3" />
+        <div className="skeleton-bar h-5 w-full" />
+        <div className="skeleton-bar h-5 w-1/2" />
       </div>
-      <div className="w-[min(320px,70vw)]" aria-hidden="true">
-        <div className="h-px bg-[var(--line)] overflow-hidden">
-          <div className="loading-line h-px bg-[var(--olive)]" />
-        </div>
-      </div>
-      <p className="text-[12px] font-medium uppercase tracking-[0.32em] text-[var(--text-muted)] text-center">
-        {label}
-      </p>
+      <p className="text-[19px] font-medium text-[var(--text-secondary)] text-center">{label}</p>
+      <Link href="/" className="cta-secondary">Back to home</Link>
     </div>
   );
 }

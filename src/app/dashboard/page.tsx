@@ -129,7 +129,7 @@ export default function HomeWorkspacePage() {
         <div>
           <span className="eyebrow">Chambers Overview</span>
           <h1 className="page-title mt-4 text-[var(--text)]">
-            Good day, <span className="text-[var(--olive)]">{firstName}.</span>
+            Welcome back, <span className="text-[var(--olive)]">{firstName}.</span>
           </h1>
           <p className="mt-4 text-base text-[var(--text-secondary)]">
             {user?.fullName} · {user?.region || "BD"} jurisdiction ·{" "}
@@ -137,12 +137,12 @@ export default function HomeWorkspacePage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-5 pb-2">
-          <Link href="/chat" className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text)] hover:text-[var(--olive)] editorial-transition py-3">
+          <Link href="/chat" className="cta-primary">
             Legal Copilot
           </Link>
           <Link
             href="/analyze"
-            className="inline-flex items-center justify-center min-h-[52px] px-7 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition"
+            className="cta-primary"
           >
             Analyze a document
           </Link>
@@ -188,12 +188,29 @@ export default function HomeWorkspacePage() {
         </div>
       </section>
 
-      {/* Recent matters as an index, not cards */}
-      <section aria-label="Recent matters" className="pt-12">
+      {/* Recent work as an index, not cards */}
+      <form action="/chat" method="get" className="flex flex-col sm:flex-row gap-3 py-8" role="search">
+          <label className="sr-only" htmlFor="dashboard-ask">Ask Copilot anything</label>
+          <input id="dashboard-ask" name="q" placeholder="Ask Copilot anything about a contract or law" className="flex-1 min-h-[64px] rounded-full border-2 border-[var(--line-strong)] bg-[var(--surface)] px-6 text-[19px] text-[var(--text)]" />
+          <button type="submit" className="cta-primary">Ask</button>
+        </form>
+        <section aria-label="Start" className="grid grid-cols-1 md:grid-cols-2 gap-6 py-10">
+          <Link href="/analyze" className="feature-card feature-card-primary block">
+            <h2 className="text-[30px] font-medium">Analyze a document</h2>
+            <p className="text-[20px] text-[var(--text-secondary)] mt-3">Upload or paste a contract and see risky clauses in plain language.</p>
+            <span className="cta-primary mt-7">Start analysis</span>
+          </Link>
+          <Link href="/chat" className="feature-card feature-card-primary block">
+            <h2 className="text-[30px] font-medium">Ask Copilot</h2>
+            <p className="text-[20px] text-[var(--text-secondary)] mt-3">Ask a legal question and get the relevant law named in the answer.</p>
+            <span className="cta-primary mt-7">Open Copilot</span>
+          </Link>
+        </section>
+        <section aria-label="Recent work" className="pt-12">
         <div className="flex items-baseline justify-between gap-4">
           <div>
             <span className="eyebrow">Case Archive</span>
-            <h2 className="section-title mt-3 text-[var(--text)]">Recent matters</h2>
+            <h2 className="section-title mt-3 text-[var(--text)]">Recent work</h2>
           </div>
           <span className="text-[12px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
             {recentItems.length} on record
@@ -278,11 +295,11 @@ export default function HomeWorkspacePage() {
             <div className="flex flex-wrap items-center gap-6 mt-8">
               <Link
                 href={`/chat?analysisId=${ongoingCase.id}`}
-                className="inline-flex items-center justify-center min-h-[52px] px-7 rounded-[2px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-active)] text-[var(--action-text)] text-[12px] font-semibold uppercase tracking-[0.14em] editorial-transition"
+                className="cta-primary"
               >
                 Expand in Copilot
               </Link>
-              <Link href={`/analyses/${ongoingCase.id}`} className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text)] hover:text-[var(--olive)] editorial-transition py-3">
+              <Link href={`/analyses/${ongoingCase.id}`} className="cta-primary">
                 View full report
               </Link>
               <Link href="/lawyers" className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)] hover:text-[var(--text)] editorial-transition py-3">

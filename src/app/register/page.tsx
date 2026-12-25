@@ -93,16 +93,14 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-[75vh] flex items-center justify-center py-6 sm:py-8">
-      <div className="w-full max-w-lg glass-vellum rounded-[2px] p-6 sm:p-10 space-y-6">
+      <div className="w-full max-w-xl space-y-8">
         <div className="space-y-2 border-b border-[var(--line)] pb-5">
-          <span className="text-xs font-medium text-[var(--olive)]">
-            New account registration
-          </span>
-          <h1 className="text-3xl font-semibold text-[var(--text)]">
+          <span className="eyebrow">New account</span>
+          <h1 className="page-title mt-4 text-[var(--text)]">
             Create your workspace
           </h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            Configure your primary jurisdiction and begin reviewing legal agreements.
+            Create one simple account for Copilot, Analyzer, Law Firms, and Chambers.
           </p>
         </div>
 
