@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme, ThemePreference } from "@/components/theme-provider";
 import Wordmark from "@/components/wordmark";
+import { AnalyzerMark, CopilotMark, RowMark } from "@/components/marks";
 
 interface UserProfile { id:string; email:string; fullName:string; role:"common"|"business"|"lawyer"|"admin"; organisation:string|null; region?:"BD"|"US"|"EU"; language?:"en"|"bn"; avatarUrl?:string|null; subscriptionTier?:string; }
 interface Recent { id:string; title:string; href:string; kind:string; }
@@ -54,21 +55,21 @@ export default function Navigation(){
     <button ref={closeRef} type="button" onClick={close} aria-label="Close menu" className="shrink-0 rounded-full border border-[var(--line)] px-4 text-[15px]">Close</button>
    </div>
    <p className="text-[16px] font-medium">What do you need today?</p>
-   <Link href="/dashboard" data-active={active("/dashboard")||undefined} className="quiet-row border border-[var(--line)] bg-[var(--surface)]"><span aria-hidden="true" className="w-6 shrink-0 text-center text-[var(--brass)]">⌂</span><span className="min-w-0 flex-1">Dashboard</span></Link>
+   <Link href="/dashboard" data-active={active("/dashboard")||undefined} className="quiet-row border border-[var(--line)] bg-[var(--surface)]"><span aria-hidden="true" className="grid w-6 shrink-0 place-items-center text-[var(--brass)]"><RowMark kind="dashboard" /></span><span className="min-w-0 flex-1">Dashboard</span></Link>
    <nav aria-label="Main tools" className="grid gap-3">
     <Link href="/analyze" aria-current={active("/analyze")?"page":undefined} title="Document Analyzer" className={`door-card ${active("/analyze")?"door-filled":""}`}>
-     <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-current text-[19px] font-semibold">§</span>
+     <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-current"><AnalyzerMark className="h-7 w-7" /></span>
      <span className="min-w-0"><span className="block text-[17px] font-semibold leading-snug">Document Analyzer</span><span className="mt-1 block text-[15px] leading-snug opacity-90">Check a contract clause by clause</span></span>
     </Link>
     <Link href="/chat" aria-current={active("/chat")?"page":undefined} title="Legal Copilot" className={`door-card ${active("/chat")?"door-filled":""}`}>
-     <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--brass)] text-[19px] font-semibold text-[var(--brass)]">?</span>
+     <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--brass)] text-[var(--text)]"><CopilotMark className="h-7 w-7" /></span>
      <span className="min-w-0"><span className="block text-[17px] font-semibold leading-snug">Legal Copilot</span><span className="mt-1 block text-[15px] leading-snug text-[var(--text-muted)]">Ask a legal question in plain words</span></span>
     </Link>
    </nav>
    <nav aria-label="Workspace" className="grid gap-1">
-    {[["/lawyers","Law Firms","⚖"],["/lawyers","Chambers","▦"]].map(([href,label,icon],i)=>(
+    {([["/lawyers","Law Firms","firms"],["/lawyers","Chambers","chambers"]] as const).map(([href,label,icon],i)=>(
      <Link key={label} href={href} data-active={i<1?active(href):undefined} title={label} className="quiet-row">
-      <span aria-hidden="true" className="w-6 shrink-0 text-center text-[var(--brass)]">{icon}</span>
+      <span aria-hidden="true" className="grid w-6 shrink-0 place-items-center text-[var(--brass)]"><RowMark kind={icon} /></span>
       <span className="min-w-0 flex-1 truncate">{label}</span>
       {label==="Chambers"&&<span className="text-[15px] font-semibold text-[var(--brass)]">109</span>}
      </Link>))}
@@ -83,7 +84,7 @@ export default function Navigation(){
     </section>)}
    {isAdmin&&(
     <div className="border-t border-[var(--line)] pt-4">
-     <Link href="/console" title="Admin" className="quiet-row"><span aria-hidden="true" className="w-6 shrink-0 text-center text-[var(--brass)]">⛨</span><span>Admin</span></Link>
+     <Link href="/console" title="Admin" className="quiet-row"><span aria-hidden="true" className="grid w-6 shrink-0 place-items-center text-[var(--brass)]"><RowMark kind="admin" /></span><span>Admin</span></Link>
     </div>)}
    <div className="mt-auto grid gap-4 border-t border-[var(--line)] pt-5">
     <div>
@@ -99,8 +100,8 @@ export default function Navigation(){
        {user.avatarUrl?<img src={user.avatarUrl} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover"/>:<span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--surface-selected)] text-[15px] font-semibold">{initials}</span>}
        <span className="min-w-0"><span className="block truncate text-[15.5px] font-medium">{user.fullName}</span><span className="block truncate text-[15px] text-[var(--text-muted)]">{user.email}</span></span>
       </Link>
-      <Link href="/settings" title="Settings" className="quiet-row"><span aria-hidden="true" className="w-6 shrink-0 text-center">⚙</span><span>Settings</span></Link>
-      <button type="button" onClick={signOut} disabled={signingOut} className="quiet-row text-left text-[var(--risk-high-text)]"><span aria-hidden="true" className="w-6 shrink-0 text-center">↩</span><span>{signingOut?"Signing out":"Sign out"}</span></button>
+      <Link href="/settings" title="Settings" className="quiet-row"><span aria-hidden="true" className="grid w-6 shrink-0 place-items-center text-[var(--brass)]"><RowMark kind="settings" /></span><span>Settings</span></Link>
+      <button type="button" onClick={signOut} disabled={signingOut} className="quiet-row text-left text-[var(--risk-high-text)]"><span aria-hidden="true" className="grid w-6 shrink-0 place-items-center"><RowMark kind="signout" /></span><span>{signingOut?"Signing out":"Sign out"}</span></button>
      </div>
     ):(!loading&&(
      <div className="grid gap-2">

@@ -4,6 +4,7 @@ import React, { Suspense, useEffect, useRef, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { MarkMedallion } from "@/components/marks";
 import LoadingScreen from "@/components/loading-screen";
 
 interface ChatMessage {
@@ -291,7 +292,7 @@ function CopilotContent() {
       <section className="flex min-h-0 min-w-0 flex-1 flex-col">
         <header className="flex flex-wrap items-center justify-between gap-3 pb-3">
           <div className="flex min-w-0 items-center gap-3">
-            <h1 className="text-[24px] font-medium leading-tight text-[var(--text)]">Legal Copilot</h1>
+            <MarkMedallion kind="copilot" className="h-11 w-11" /><h1 className="text-[24px] font-medium leading-tight text-[var(--text)]">Legal Copilot</h1>
             <button type="button" onClick={handleNewConsultation} className="rounded-full border border-[var(--line-strong)] px-3 py-1.5 text-[14px] font-semibold text-[var(--brass)]">+ New</button>
           </div>
         <div className="flex items-center gap-2">

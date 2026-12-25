@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import LoadingScreen from "@/components/loading-screen";
+import { MarkMedallion } from "@/components/marks";
 
 const AGENT_STEPS = [
   {
@@ -129,6 +130,7 @@ export default function DocumentAnalyzerPage() {
   return (
     <div className="mx-auto max-w-[980px] pb-8">
       <header className="pb-7 border-b border-[var(--line)]">
+        <MarkMedallion kind="analyzer" className="mb-4 h-14 w-14" />
         <span className="eyebrow">Document Analyzer</span>
         <h1 className="page-title mt-4 text-[var(--text)]">Check your contract</h1>
         <p className="mt-5 text-base sm:text-lg font-normal text-[var(--text-secondary)] max-w-2xl leading-relaxed">

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import LoadingScreen from "@/components/loading-screen";
+import { MarkMedallion } from "@/components/marks";
 
 interface UserInfo {
   id: string;
@@ -185,11 +186,13 @@ export default function HomeWorkspacePage() {
         </form>
         <section aria-label="Start" className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
           <Link href="/analyze" className="feature-card feature-card-primary block">
+            <MarkMedallion kind="analyzer" className="mb-4 h-14 w-14" />
             <h2 className="text-[21px] font-medium">Analyze a document</h2>
             <p className="text-[16px] text-[var(--text-secondary)] mt-2">Upload or paste a contract and see risky clauses in plain language.</p>
             <span className="cta-primary mt-5">Start analysis</span>
           </Link>
           <Link href="/chat" className="feature-card feature-card-primary block">
+            <MarkMedallion kind="copilot" className="mb-4 h-14 w-14" />
             <h2 className="text-[21px] font-medium">Ask Copilot</h2>
             <p className="text-[16px] text-[var(--text-secondary)] mt-2">Ask a legal question and get the relevant law named in the answer.</p>
             <span className="cta-primary mt-5">Open Copilot</span>
