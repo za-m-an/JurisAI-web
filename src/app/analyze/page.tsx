@@ -178,7 +178,7 @@ export default function DocumentAnalyzerPage() {
 
           {/* 1. Governing Law Selection */}
           <div className="app-card space-y-2">
-            <span id="gov-law-label" className="eyebrow">Governing law</span>
+            <span id="gov-law-label" className="block break-words text-[15px] font-semibold uppercase tracking-[0.08em] text-[var(--olive)]">Governing law</span>
             <div className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--line)] mt-5" role="radiogroup" aria-labelledby="gov-law-label">
               {[
                 { code: "BD" as const, title: "Bangladesh Law", sub: "Contract Act, Penal Code, Labour & Statutory Codes" },
@@ -326,7 +326,7 @@ export default function DocumentAnalyzerPage() {
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Paste the full agreement or disputed contract clauses here (minimum 200 characters)..."
-                  className="w-full px-5 py-4 border border-[var(--line)] bg-[var(--surface)] text-[15px] leading-relaxed text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] editorial-transition"
+                  className="block min-h-[220px] w-full resize-y rounded-[14px] px-5 py-4 pb-7 border border-[var(--line)] bg-[var(--surface)] text-[15px] leading-relaxed text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--olive)] editorial-transition"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-mono">
                   <span className={text.length > 0 && text.length < 200 ? "text-[var(--risk-moderate-text)]" : "text-[var(--text-muted)]"}>
@@ -347,11 +347,11 @@ export default function DocumentAnalyzerPage() {
             <label htmlFor="extraContext" className="eyebrow">Case context <span className="normal-case tracking-normal text-[var(--text-muted)]">(optional)</span></label>
             <textarea
               id="extraContext"
-              rows={3}
+              rows={4}
               value={extraContext}
               onChange={(e) => setExtraContext(e.target.value)}
               placeholder="Describe your position (e.g., 'We are the distributor negotiating termination penalties and non-compete limits') or highlight specific clauses of concern..."
-              className="field-line w-full py-3 text-base font-normal text-[var(--text)] placeholder:text-[var(--text-muted)]"
+              className="mt-3 block min-h-[128px] w-full resize-y rounded-[14px] border border-[var(--line)] bg-[var(--surface)] px-4 py-4 pb-7 text-base leading-relaxed font-normal text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--olive)] focus:outline-none"
             />
           </div>
 

@@ -286,24 +286,24 @@ function CopilotContent() {
   ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 lg:h-[calc(100vh-150px)] lg:min-h-[540px] gap-6">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[330px_minmax(0,1fr)] xl:grid-cols-[370px_minmax(0,1fr)] lg:h-[calc(100dvh-176px)] lg:min-h-[540px]">
       {/* Consultation index */}
-      <aside className="lg:col-span-4 xl:col-span-3 app-card pb-8 lg:pb-0 flex flex-col min-h-0">
-        <div className="flex items-end justify-between gap-4 pb-5 border-b border-[var(--line)]">
+      <aside className="app-card flex min-h-0 min-w-0 flex-col !p-5">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pb-5 border-b border-[var(--line)]">
           <div>
             <span className="eyebrow">Chats</span>
-            <h2 className="mt-2 text-2xl font-normal text-[var(--text)]">Your conversations</h2>
+            <h2 className="mt-2 text-[22px] leading-tight font-normal text-[var(--text)]">Your conversations</h2>
           </div>
           <button
             type="button"
             onClick={handleNewConsultation}
-            className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)] hover:text-[var(--text)] editorial-transition py-2"
+            className="shrink-0 whitespace-nowrap rounded-full border border-[var(--line-strong)] px-4 py-2 text-[15px] font-semibold text-[var(--brass)] hover:bg-[var(--surface-hover)] editorial-transition"
           >
-            + New
+            + New chat
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto min-h-0 max-h-56 lg:max-h-none">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-2 max-h-44 lg:max-h-none">
           {conversations.length === 0 ? (
             <p className="text-sm text-[var(--text-muted)] py-6 leading-relaxed">
               No prior consultations yet. Your first question begins the archive.
@@ -315,14 +315,14 @@ function CopilotContent() {
                 type="button"
                 onClick={() => handleSelectConversation(c.id)}
                 aria-current={activeConvId === c.id ? "true" : undefined}
-                className={`w-full text-left px-4 py-3 rounded-full editorial-transition group ${
+                className={`w-full text-left px-3 py-3 rounded-[14px] editorial-transition group ${
                   activeConvId === c.id ? "" : "opacity-70 hover:opacity-100"
                 }`}
               >
-                <span className={`block text-[15px] leading-snug truncate group-hover:text-[var(--olive)] editorial-transition ${activeConvId === c.id ? "text-[var(--olive)]" : "text-[var(--text)]"}`}>
+                <span className={`block text-[15.5px] leading-snug break-words [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden group-hover:text-[var(--olive)] editorial-transition ${activeConvId === c.id ? "text-[var(--olive)]" : "text-[var(--text)]"}`}>
                   {c.title}
                 </span>
-                <span className="block mt-1 text-[12px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                <span className="block mt-1 text-[14px] text-[var(--text-muted)]">
                   {new Date(c.updatedAt).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
                 </span>
               </button>
@@ -331,7 +331,7 @@ function CopilotContent() {
         </div>
 
         <div className="pt-6">
-          <span id="copilot-jurisdiction-label" className="block text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] mb-3">
+          <span id="copilot-jurisdiction-label" className="mb-3 block break-words text-[15px] font-semibold text-[var(--text-muted)]">
             Governing law
           </span>
           <div className="grid grid-cols-3 border border-[var(--line)]" role="radiogroup" aria-labelledby="copilot-jurisdiction-label">
@@ -359,8 +359,8 @@ function CopilotContent() {
       </aside>
 
       {/* Counsel column */}
-      <section className="lg:col-span-8 xl:col-span-9 min-w-0 flex flex-col min-h-0 border-t lg:border-t-0 border-[var(--line)] pt-8 lg:pt-0">
-        <header className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[var(--line)]">
+      <section className="flex min-h-0 min-w-0 flex-col border-t border-[var(--line)] pt-5 lg:border-t-0 lg:pt-0">
+        <header className="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-[var(--line)]">
           <div>
             <span className="eyebrow">Legal Copilot</span>
             <h1 className="page-title mt-3 text-[var(--text)]">Legal Copilot</h1>
@@ -374,7 +374,7 @@ function CopilotContent() {
           )}
         </header>
 
-        <div className="flex-1 overflow-y-auto min-h-[320px] py-8">
+        <div className="min-h-[280px] flex-1 overflow-y-auto overscroll-contain py-5 pb-8">
           {convError && (
             <div className="max-w-[760px] mx-auto mb-6 p-4 rounded-[14px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium flex items-center justify-between gap-3">
               <span>{convError}</span>
@@ -391,7 +391,7 @@ function CopilotContent() {
             </div>
           )}
           {messages.length === 0 && !convError && (
-            <div className="max-w-[760px] mx-auto pt-8">
+            <div className="max-w-[760px] mx-auto pt-2 pb-4">
               <h2 className="text-center text-[clamp(26px,3.5vw,34px)] font-normal leading-tight text-[var(--text)]">
                 Where should your review begin?
               </h2>
@@ -405,10 +405,10 @@ function CopilotContent() {
                     key={prompt}
                     type="button"
                     onClick={() => setInput(prompt)}
-                    className="w-full flex items-center gap-4 text-left px-5 py-3.5 rounded-[16px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] editorial-transition group"
+                    className="w-full flex items-center gap-3 text-left px-4 py-3 rounded-[16px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] editorial-transition group"
                   >
                     <span className="text-[12px] tracking-[0.14em] text-[var(--olive)] pt-1">0{i + 1}</span>
-                    <span className="text-[16px] sm:text-[17px] font-normal leading-relaxed text-[var(--text)]">{prompt}</span>
+                    <span className="min-w-0 text-[15.5px] font-normal leading-snug text-[var(--text)]">{prompt}</span>
                     <span className="ml-auto text-[var(--text-muted)] group-hover:text-[var(--olive)] editorial-transition" aria-hidden="true">→</span>
                   </button>
                 ))}

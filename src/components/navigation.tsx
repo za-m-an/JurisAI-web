@@ -4,7 +4,7 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme, ThemePreference } from "@/components/theme-provider";
-import Wordmark from "@/components/wordmark";
+import Wordmark, { LogoMark } from "@/components/wordmark";
 
 interface UserProfile { id:string; email:string; fullName:string; role:"common"|"business"|"lawyer"|"admin"; organisation:string|null; region?:"BD"|"US"|"EU"; language?:"en"|"bn"; avatarUrl?:string|null; subscriptionTier?:string; }
 interface Recent { id:string; title:string; href:string; kind:string; }
@@ -54,27 +54,27 @@ export default function Navigation(){
  const active=(href:string)=>pathname===href||pathname.startsWith(href+"/")||(href==="/analyze"&&pathname.startsWith("/analyses"));
 
  const sidebarContent=(inDrawer:boolean)=>(
-  <div className="flex min-h-full flex-col gap-5 p-5 sm:p-6">
-   <div className="flex items-center justify-between gap-3">
-    <Link href="/" aria-label="Juris AI home" className="min-w-0"><Wordmark size="sm"/></Link>
+  <div className={`flex min-h-full flex-col gap-5 ${collapsed&&!inDrawer?"items-center px-2 py-5":"p-5 sm:p-6"}`}>
+   <div className={`flex items-center gap-3 ${collapsed&&!inDrawer?"flex-col justify-center":"justify-between"}`}>
+    <Link href="/" aria-label="Juris AI home" className="min-w-0">{collapsed&&!inDrawer?<LogoMark className="h-11 w-11"/>:<Wordmark size="sm"/>}</Link>
     {inDrawer
       ? <button ref={closeRef} type="button" onClick={close} aria-label="Close menu" className="shrink-0 rounded-full border border-[var(--line)] px-4 text-[15px]">Close</button>
       : <button type="button" onClick={()=>{const n=!collapsed;setCollapsed(n);try{localStorage.setItem("juris-rail",n?"1":"0")}catch{}}} aria-label={collapsed?"Expand sidebar":"Collapse sidebar"} title={collapsed?"Expand sidebar":"Collapse sidebar"} className="shrink-0 rounded-full border border-[var(--line)] w-11 h-11 text-[17px]">{collapsed?"›":"‹"}</button>}
    </div>
    {!collapsed||inDrawer ? <p className="text-[17px] font-medium">What do you need today?</p> : null}
-   <nav aria-label="Main tools" className="grid gap-3">
-    <Link href="/analyze" aria-current={active("/analyze")?"page":undefined} title="Document Analyzer" className="door-card door-filled">
+   <nav aria-label="Main tools" className={`grid gap-3 ${collapsed&&!inDrawer?"w-full":""}`}>
+    <Link href="/analyze" aria-current={active("/analyze")?"page":undefined} title="Document Analyzer" className={`door-card ${active("/analyze")?"door-filled":""} ${collapsed&&!inDrawer?"justify-center !px-2":""}`}>
      <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-current text-[19px] font-semibold">§</span>
      {(!collapsed||inDrawer)&&<span className="min-w-0"><span className="block text-[17px] font-semibold leading-snug">Document Analyzer</span><span className="mt-1 block text-[15px] leading-snug opacity-90">Check a contract clause by clause</span></span>}
     </Link>
-    <Link href="/chat" aria-current={active("/chat")?"page":undefined} title="Legal Copilot" className="door-card">
+    <Link href="/chat" aria-current={active("/chat")?"page":undefined} title="Legal Copilot" className={`door-card ${active("/chat")?"door-filled":""} ${collapsed&&!inDrawer?"justify-center !px-2":""}`}>
      <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--brass)] text-[19px] font-semibold text-[var(--brass)]">?</span>
      {(!collapsed||inDrawer)&&<span className="min-w-0"><span className="block text-[17px] font-semibold leading-snug">Legal Copilot</span><span className="mt-1 block text-[15px] leading-snug text-[var(--text-muted)]">Ask a legal question in plain words</span></span>}
     </Link>
    </nav>
-   <nav aria-label="Workspace" className="grid gap-1">
+   <nav aria-label="Workspace" className={`grid gap-1 ${collapsed&&!inDrawer?"w-full":""}`}>
     {[["/dashboard","Dashboard","⌂"],["/lawyers","Law Firms","⚖"],["/lawyers","Chambers","▦"]].map(([href,label,icon],i)=>(
-     <Link key={label} href={href} data-active={i<2?active(href):undefined} title={label} className="quiet-row">
+     <Link key={label} href={href} data-active={i<2?active(href):undefined} title={label} className={`quiet-row ${collapsed&&!inDrawer?"justify-center !px-2":""}`}>
       <span aria-hidden="true" className="w-6 shrink-0 text-center text-[var(--brass)]">{icon}</span>
       {(!collapsed||inDrawer)&&<span className="min-w-0 flex-1 truncate">{label}</span>}
       {label==="Chambers"&&(!collapsed||inDrawer)&&<span className="text-[15px] font-semibold text-[var(--brass)]">109</span>}
@@ -90,9 +90,9 @@ export default function Navigation(){
     </section>)}
    {isAdmin&&(
     <div className="border-t border-[var(--line)] pt-4">
-     <Link href="/console" title="Admin" className="quiet-row"><span aria-hidden="true" className="w-6 shrink-0 text-center text-[var(--brass)]">⛨</span>{(!collapsed||inDrawer)&&<span>Admin</span>}</Link>
+     <Link href="/console" title="Admin" className={`quiet-row ${collapsed&&!inDrawer?"justify-center !px-2":""}`}><span aria-hidden="true" className="w-6 shrink-0 text-center text-[var(--brass)]">⛨</span>{(!collapsed||inDrawer)&&<span>Admin</span>}</Link>
     </div>)}
-   <div className="mt-auto grid gap-4 border-t border-[var(--line)] pt-5">
+   <div className={`mt-auto grid gap-4 border-t border-[var(--line)] pt-5 ${collapsed&&!inDrawer?"w-full":""}`}>
     {(!collapsed||inDrawer)&&<>
      <div>
       <p className="mb-2 text-[15px] font-semibold text-[var(--text-muted)]">Language</p>
@@ -111,14 +111,14 @@ export default function Navigation(){
     </>}
     {user?(
      <div className="grid gap-1">
-      <Link href="/settings/profile" title="Profile" className="quiet-row">
+      <Link href="/settings/profile" title="Profile" className={`quiet-row ${collapsed&&!inDrawer?"justify-center !px-2":""}`}>
        {user.avatarUrl?<img src={user.avatarUrl} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover"/>:<span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--surface-selected)] text-[15px] font-semibold">{initials}</span>}
        {(!collapsed||inDrawer)&&<span className="min-w-0"><span className="block truncate text-[15.5px] font-medium">{user.fullName}</span><span className="block truncate text-[15px] text-[var(--text-muted)]">{user.email}</span></span>}
       </Link>
-      <Link href="/settings" title="Settings" className="quiet-row"><span aria-hidden="true" className="w-6 shrink-0 text-center">⚙</span>{(!collapsed||inDrawer)&&<span>Settings</span>}</Link>
+      <Link href="/settings" title="Settings" className={`quiet-row ${collapsed&&!inDrawer?"justify-center !px-2":""}`}><span aria-hidden="true" className="w-6 shrink-0 text-center">⚙</span>{(!collapsed||inDrawer)&&<span>Settings</span>}</Link>
       <button type="button" onClick={signOut} disabled={signingOut} className="quiet-row text-left text-[var(--risk-high-text)]"><span aria-hidden="true" className="w-6 shrink-0 text-center">↩</span>{(!collapsed||inDrawer)&&<span>{signingOut?"Signing out":"Sign out"}</span>}</button>
      </div>
-    ):(!loading&&(
+    ):(!loading&&(!collapsed||inDrawer)&&(
      <div className="grid gap-2">
       <Link href="/register" className="cta-primary w-full">Get started free</Link>
       <Link href="/login" className="cta-secondary w-full">Sign in</Link>
@@ -132,15 +132,15 @@ export default function Navigation(){
   <header className="sticky top-0 z-40 no-print border-b border-[var(--line)] bg-[var(--bg)]/95 backdrop-blur">
    <div className="mx-auto flex min-h-[68px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-10">
     <div className="flex min-w-0 items-center gap-3">
-     <button ref={menuRef} type="button" onClick={()=>setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-haspopup="dialog" className={`${isApp?"lg:hidden":""} flex shrink-0 items-center gap-2 rounded-full border border-[var(--line)] px-4 text-[16px] font-medium`}>
-      <span aria-hidden="true" className="grid gap-[5px]"><span className="block h-[2px] w-5 bg-[var(--brass)]"/><span className="block h-[2px] w-5 bg-[var(--brass)]"/><span className="block h-[2px] w-3.5 bg-[var(--brass)]"/></span>Menu
+     <button ref={menuRef} type="button" onClick={()=>setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-haspopup="dialog" className={`${isApp?"lg:hidden":""} flex shrink-0 items-center gap-2 rounded-full border border-[var(--line)] px-3 text-[16px] font-medium sm:px-4`}>
+      <span aria-hidden="true" className="grid gap-[5px]"><span className="block h-[2px] w-5 bg-[var(--brass)]"/><span className="block h-[2px] w-5 bg-[var(--brass)]"/><span className="block h-[2px] w-3.5 bg-[var(--brass)]"/></span><span className="hidden min-[420px]:inline">Menu</span>
      </button>
      <Link href="/" aria-label="Juris AI home" className="min-w-0 shrink"><Wordmark size="sm"/></Link>
     </div>
     <div className="flex shrink-0 items-center gap-2 sm:gap-4">
      <button type="button" onClick={e=>toggleThemeAt(e.clientX,e.clientY)} aria-label={`Switch to ${resolved==="dark"?"light":"dark"} theme`} aria-pressed={resolved==="dark"} className="grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-[var(--brass)] text-[19px] text-[var(--brass)]">{resolved==="dark"?"☀":"☾"}</button>
      {!loading&&!user&&<Link href="/login" className="inline-flex min-h-[48px] items-center px-2 text-[16px] font-medium hover:text-[var(--brass)]">Sign in</Link>}
-     {!loading&&user&&<Link href="/dashboard" className="inline-flex min-h-[48px] items-center px-2 text-[16px] font-medium hover:text-[var(--brass)]">Open dashboard</Link>}
+     {!loading&&user&&!isApp&&<Link href="/dashboard" className="hidden min-h-[48px] items-center px-2 text-[16px] font-medium hover:text-[var(--brass)] sm:inline-flex">Open dashboard</Link>}
     </div>
    </div>
   </header>
@@ -153,7 +153,7 @@ export default function Navigation(){
   {open&&(
    <div className="fixed inset-0 z-50 no-print" role="dialog" aria-modal="true" aria-label="Menu">
     <div className="absolute inset-0 bg-[var(--overlay)]" onClick={close} aria-hidden="true"/>
-    <div ref={panelRef} className="drawer-in absolute bottom-0 left-0 top-0 w-[min(440px,92vw)] overflow-y-auto border-r border-[var(--line-strong)] bg-[var(--bg-deep)] shadow-[24px_0_64px_var(--shadow)]">
+    <div ref={panelRef} className="drawer-in absolute bottom-0 left-0 top-0 w-[min(400px,88vw)] overflow-y-auto overscroll-contain [scrollbar-width:thin] border-r border-[var(--line-strong)] bg-[var(--bg-deep)] shadow-[24px_0_64px_var(--shadow)]">
      {sidebarContent(true)}
     </div>
    </div>)}

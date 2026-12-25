@@ -54,6 +54,21 @@ export default function ProfileSettingsPage() {
     reader.readAsDataURL(file);
   }
 
+  const [preset, setPreset] = useState<number | null>(null);
+  async function choosePreset(n: number) {
+    try {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 256; canvas.height = 256;
+        canvas.getContext("2d")?.drawImage(img, 0, 0, 256, 256);
+        setAvatarUrl(canvas.toDataURL("image/png")); setPreset(n); setError("");
+      };
+      img.onerror = () => setError("Could not load that avatar. Try again.");
+      img.src = `/avatars/avatar-${n}.svg`;
+    } catch { setError("Could not load that avatar. Try again."); }
+  }
+
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
@@ -125,10 +140,10 @@ export default function ProfileSettingsPage() {
             <img
               src={avatarUrl}
               alt="Profile Avatar"
-              className="w-20 h-20 rounded-[14px] object-cover border border-[var(--line-strong)]"
+              className="w-20 h-20 rounded-full object-cover border border-[var(--line-strong)]"
             />
           ) : (
-            <div className="w-20 h-20 rounded-[14px] bg-[var(--surface-selected)] text-[var(--olive)] border border-[var(--olive)] text-2xl font-normal flex items-center justify-center">
+            <div className="w-20 h-20 rounded-full bg-[var(--surface-selected)] text-[var(--olive)] border border-[var(--olive)] text-2xl font-normal flex items-center justify-center">
               {initials}
             </div>
           )}
@@ -156,6 +171,19 @@ export default function ProfileSettingsPage() {
             <p className="text-[12px] text-[var(--text-secondary)]">PNG, JPG, or WebP up to 1 MB.</p>
           </div>
         </div>
+
+        <fieldset className="space-y-3">
+          <legend className="text-[15px] font-semibold text-[var(--text)]">Choose a default avatar</legend>
+          <p className="text-[15px] text-[var(--text-muted)]">Pick one, then save profile. Your choice is saved to your account.</p>
+          <div className="flex flex-wrap gap-3">
+            {[1,2,3,4,5,6,7,8].map((n) => (
+              <button key={n} type="button" onClick={() => choosePreset(n)} aria-pressed={preset === n} aria-label={`Choose default avatar ${n}`}
+                className={`rounded-full p-1 ${preset === n ? "ring-2 ring-[var(--brass)] ring-offset-2 ring-offset-[var(--bg)]" : "ring-1 ring-[var(--line)]"}`}>
+                <img src={`/avatars/avatar-${n}.svg`} alt="" className="h-14 w-14 rounded-full object-cover" />
+              </button>
+            ))}
+          </div>
+        </fieldset>
 
         <div className="space-y-4">
           <div className="space-y-1.5">

@@ -29,9 +29,9 @@ export const metadata = {
   description:
     "Legal information and statutory contract analysis assistance across Bangladesh, the United States, and the European Union.",
   icons: {
-    icon: "/icon.png",
-    shortcut: "/favicon.ico",
-    apple: "/icon.png",
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+    apple: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },
 };
 
