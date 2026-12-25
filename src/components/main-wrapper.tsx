@@ -17,7 +17,7 @@ export default function MainWrapper({ children }: { children: React.ReactNode })
   }
 
   return (
-    <main className={`flex-1 w-full min-w-0 px-4 py-6 sm:px-6 sm:py-8 lg:px-10 ${isApp ? "lg:ml-[var(--rail,340px)] lg:w-[calc(100%-var(--rail,340px))]" : "max-w-[1280px] mx-auto"}`}>
+    <main className={`mx-auto flex-1 w-full min-w-0 max-w-[1280px] px-4 sm:px-6 lg:px-8 ${isApp?"py-2 sm:py-3":"py-6 sm:py-8"}`}>
       <div className="mx-auto w-full max-w-[1180px] min-w-0">
       {children}
       </div>

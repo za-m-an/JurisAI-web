@@ -276,65 +276,29 @@ function CopilotContent() {
     }
   }
 
-  if (loading) return <LoadingScreen label="Preparing Legal Copilot" />;
+  if (loading) return <LoadingScreen label="Preparing Copilot" />;
 
   const prompts = [
-    "Is a 5-year post-termination non-compete enforceable under Bangladesh Contract Act 1872 s. 27?",
-    "How do Bangladeshi courts distinguish liquidated damages from penalties under s. 74?",
-    "Can a commercial agreement shorten the statutory limitation period for filing claims under s. 28?",
-    "Draft a balanced arbitration and governing-law clause for a cross-border supply contract.",
+    "Is a 5-year non-compete enforceable under Contract Act 1872 s. 27?",
+    "Liquidated damages or penalty under Contract Act 1872 s. 74?",
+    "Can a contract shorten the limitation period under s. 28?",
+    "Draft a balanced arbitration and governing-law clause.",
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[330px_minmax(0,1fr)] xl:grid-cols-[370px_minmax(0,1fr)] lg:h-[calc(100dvh-176px)] lg:min-h-[540px]">
-      {/* Consultation index */}
-      <aside className="app-card flex min-h-0 min-w-0 flex-col !p-5">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pb-5 border-b border-[var(--line)]">
-          <div>
-            <span className="eyebrow">Chats</span>
-            <h2 className="mt-2 text-[22px] leading-tight font-normal text-[var(--text)]">Your conversations</h2>
+    <div className="mx-auto flex h-[calc(100dvh-88px)] min-h-[500px] w-full max-w-[820px] flex-col">
+      {/* Counsel column */}
+      <section className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <header className="flex flex-wrap items-center justify-between gap-3 pb-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <h1 className="text-[24px] font-medium leading-tight text-[var(--text)]">Legal Copilot</h1>
+            <button type="button" onClick={handleNewConsultation} className="rounded-full border border-[var(--line-strong)] px-3 py-1.5 text-[14px] font-semibold text-[var(--brass)]">+ New</button>
           </div>
-          <button
-            type="button"
-            onClick={handleNewConsultation}
-            className="shrink-0 whitespace-nowrap rounded-full border border-[var(--line-strong)] px-4 py-2 text-[15px] font-semibold text-[var(--brass)] hover:bg-[var(--surface-hover)] editorial-transition"
-          >
-            + New chat
-          </button>
-        </div>
-
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-2 max-h-44 lg:max-h-none">
-          {conversations.length === 0 ? (
-            <p className="text-sm text-[var(--text-muted)] py-6 leading-relaxed">
-              No prior consultations yet. Your first question begins the archive.
-            </p>
-          ) : (
-            conversations.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => handleSelectConversation(c.id)}
-                aria-current={activeConvId === c.id ? "true" : undefined}
-                className={`w-full text-left px-3 py-3 rounded-[14px] editorial-transition group ${
-                  activeConvId === c.id ? "" : "opacity-70 hover:opacity-100"
-                }`}
-              >
-                <span className={`block text-[15.5px] leading-snug break-words [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden group-hover:text-[var(--olive)] editorial-transition ${activeConvId === c.id ? "text-[var(--olive)]" : "text-[var(--text)]"}`}>
-                  {c.title}
-                </span>
-                <span className="block mt-1 text-[14px] text-[var(--text-muted)]">
-                  {new Date(c.updatedAt).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
-                </span>
-              </button>
-            ))
-          )}
-        </div>
-
-        <div className="pt-6">
-          <span id="copilot-jurisdiction-label" className="mb-3 block break-words text-[15px] font-semibold text-[var(--text-muted)]">
+        <div className="flex items-center gap-2">
+          <span id="copilot-jurisdiction-label" className="text-[14px] font-semibold text-[var(--text-muted)]">
             Governing law
           </span>
-          <div className="grid grid-cols-3 border border-[var(--line)]" role="radiogroup" aria-labelledby="copilot-jurisdiction-label">
+          <div className="grid grid-cols-3 overflow-hidden rounded-full border border-[var(--line)]" role="radiogroup" aria-labelledby="copilot-jurisdiction-label">
             {(["BD", "US", "EU"] as const).map((code) => (
               <button
                 key={code}
@@ -342,7 +306,7 @@ function CopilotContent() {
                 role="radio"
                 aria-checked={jurisdiction === code}
                 onClick={() => setJurisdiction(code)}
-                className={`min-h-[48px] text-sm tracking-[0.14em] border-r last:border-r-0 border-[var(--line)] editorial-transition ${
+                className={`min-h-[40px] px-3 text-sm tracking-[0.08em] border-r last:border-r-0 border-[var(--line)] editorial-transition ${
                   jurisdiction === code
                     ? "bg-[var(--surface-selected)] text-[var(--olive)] font-medium"
                     : "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
@@ -352,21 +316,9 @@ function CopilotContent() {
               </button>
             ))}
           </div>
-          <p className="mt-3 text-xs text-[var(--text-muted)]">
-            {jurisdiction === "BD" ? "Bangladesh" : jurisdiction === "US" ? "United States" : "European Union"} statutory codes
-          </p>
         </div>
-      </aside>
-
-      {/* Counsel column */}
-      <section className="flex min-h-0 min-w-0 flex-col border-t border-[var(--line)] pt-5 lg:border-t-0 lg:pt-0">
-        <header className="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-[var(--line)]">
-          <div>
-            <span className="eyebrow">Legal Copilot</span>
-            <h1 className="page-title mt-3 text-[var(--text)]">Legal Copilot</h1>
-          </div>
           {linkedAnalysis && (
-            <p className="text-xs text-[var(--text-secondary)] pb-2">
+            <p className="w-full text-xs text-[var(--text-secondary)]">
               <span className="font-mono text-[var(--olive)]">{linkedAnalysis.referenceCode}</span>
               {" · "}
               <span className="font-medium text-[var(--text)]">{linkedAnalysis.docName}</span>
@@ -374,7 +326,7 @@ function CopilotContent() {
           )}
         </header>
 
-        <div className="min-h-[280px] flex-1 overflow-y-auto overscroll-contain py-5 pb-8">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-2 pb-4">
           {convError && (
             <div className="max-w-[760px] mx-auto mb-6 p-4 rounded-[14px] bg-[var(--risk-high-bg)] border border-[var(--risk-high-text)]/30 text-[var(--risk-high-text)] text-xs font-medium flex items-center justify-between gap-3">
               <span>{convError}</span>
@@ -391,24 +343,23 @@ function CopilotContent() {
             </div>
           )}
           {messages.length === 0 && !convError && (
-            <div className="max-w-[760px] mx-auto pt-2 pb-4">
-              <h2 className="text-center text-[clamp(26px,3.5vw,34px)] font-normal leading-tight text-[var(--text)]">
+            <div className="mx-auto flex min-h-full max-w-[760px] flex-col justify-center py-2">
+              <h2 className="text-center text-[clamp(24px,3vw,30px)] font-normal leading-tight text-[var(--text)]">
                 Where should your review begin?
               </h2>
-              <p className="mt-4 text-center text-[15px] font-normal leading-relaxed text-[var(--text-muted)] max-w-xl mx-auto">
-                Statutory remedies, enforceability, and negotiation strategy under
-                your governing law. Not legal advice: have qualified counsel review before acting.
+              <p className="mt-2 text-center text-[15px] font-normal leading-relaxed text-[var(--text-muted)] max-w-xl mx-auto">
+                Statutory remedies, enforceability, and negotiation strategy under your governing law.
               </p>
-              <div className="mt-8 grid gap-2 sm:grid-cols-2">
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
                 {prompts.map((prompt, i) => (
                   <button
                     key={prompt}
                     type="button"
                     onClick={() => setInput(prompt)}
-                    className="w-full flex items-center gap-3 text-left px-4 py-3 rounded-[16px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] editorial-transition group"
+                    className="w-full flex items-center gap-3 text-left px-3.5 py-2.5 rounded-[16px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] editorial-transition group"
                   >
                     <span className="text-[12px] tracking-[0.14em] text-[var(--olive)] pt-1">0{i + 1}</span>
-                    <span className="min-w-0 text-[15.5px] font-normal leading-snug text-[var(--text)]">{prompt}</span>
+                    <span className="min-w-0 text-[15px] font-normal leading-snug text-[var(--text)]">{prompt}</span>
                     <span className="ml-auto text-[var(--text-muted)] group-hover:text-[var(--olive)] editorial-transition" aria-hidden="true">→</span>
                   </button>
                 ))}
@@ -465,7 +416,7 @@ function CopilotContent() {
                   </div>
                   <div className="mt-5 flex items-center gap-1">
                     <button type="button" onClick={() => navigator.clipboard?.writeText(m.content)} aria-label="Copy response" title="Copy" className="min-h-[40px] min-w-[40px] rounded-full text-[var(--text-muted)] hover:text-[var(--olive)] hover:bg-[var(--surface-hover)] editorial-transition">⧉</button>
-                    <span className="text-[12px] uppercase tracking-[0.14em] text-[var(--text-muted)] ml-2">AI draft · check citations before use</span>
+                    <span className="text-[12px] uppercase tracking-[0.14em] text-[var(--text-muted)] ml-2">AI draft, check citations</span>
                   </div>
                 </article>
               )
@@ -474,7 +425,7 @@ function CopilotContent() {
 
           {sending && (
             <div className="max-w-[760px] mx-auto mt-12" role="status" aria-label="Formulating counsel">
-              <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)] mb-3">AI draft · check citations before use</p>
+              <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--olive)] mb-3">AI draft, check citations</p>
               <div className="h-px bg-[var(--line)] overflow-hidden" aria-hidden="true">
                 <div className="pulse-line h-px bg-[var(--olive)]" />
               </div>
@@ -490,12 +441,12 @@ function CopilotContent() {
           <div ref={bottomRef} />
         </div>
 
-        <form onSubmit={handleSend} className="pt-4 pb-2 max-w-[760px] mx-auto w-full">
+        <form onSubmit={handleSend} className="sticky bottom-0 z-10 mx-auto w-full max-w-[760px] bg-[var(--bg)]/95 pb-[max(0.25rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur">
           <div className="flex items-end gap-2 rounded-[24px] bg-[var(--surface)] border border-[var(--line)] shadow-[0_12px_40px_var(--shadow)] px-3 py-2">
             <textarea
               id="copilot-composer"
               aria-label="Legal question or clause to review"
-              rows={2}
+              rows={1}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
@@ -505,7 +456,7 @@ function CopilotContent() {
                 }
               }}
               placeholder="Ask Juris AI"
-              className="flex-1 resize-none bg-transparent outline-none px-4 py-3 text-base font-normal text-[var(--text)] placeholder:text-[var(--text-muted)]"
+              className="flex-1 resize-none bg-transparent outline-none px-3 py-2.5 text-base font-normal text-[var(--text)] placeholder:text-[var(--text-muted)]"
             />
             <button
               type="submit"
@@ -516,8 +467,8 @@ function CopilotContent() {
               {sending ? "Sending" : "Send →"}
             </button>
           </div>
-          <p className="mt-3 text-center text-[12px] text-[var(--text-muted)]">
-            Not legal advice: Juris AI provides automated legal information and contract analysis assistance, not formal legal counsel. Have a qualified lawyer review before acting. · Enter to send
+          <p className="mt-2 text-center text-[13px] leading-snug text-[var(--text-muted)]">
+            Not legal advice. Have a qualified lawyer review before acting.
           </p>
         </form>
       </section>
@@ -527,7 +478,7 @@ function CopilotContent() {
 
 export default function CopilotPage() {
   return (
-    <Suspense fallback={<LoadingScreen label="Preparing Legal Copilot" />}>
+    <Suspense fallback={<LoadingScreen label="Preparing Copilot" />}>
       <CopilotContent />
     </Suspense>
   );

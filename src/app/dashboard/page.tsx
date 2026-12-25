@@ -125,34 +125,23 @@ export default function HomeWorkspacePage() {
   return (
     <div className="pb-10">
       {/* Chambers header */}
-      <header className="flex flex-wrap items-end justify-between gap-6 pb-7 border-b border-[var(--line)]">
+      <header className="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-[var(--line)]">
         <div>
           <span className="eyebrow">Chambers Overview</span>
           <h1 className="page-title mt-4 text-[var(--text)]">
             Hello, <span className="text-[var(--olive)]">{firstName}.</span>
           </h1>
-          <p className="mt-4 text-base text-[var(--text-secondary)]">
+          <p className="mt-2 text-base text-[var(--text-secondary)]">
             {user?.fullName} · {user?.region || "BD"} jurisdiction ·{" "}
             <span className="capitalize">{user?.subscriptionTier || "Standard"}</span> tier
           </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-5 pb-2">
-          <Link href="/chat" className="cta-primary">
-            Legal Copilot
-          </Link>
-          <Link
-            href="/analyze"
-            className="cta-primary"
-          >
-            Analyze a document
-          </Link>
         </div>
       </header>
 
       {/* Allowance as a Shanta-style stats band: olive numerals, hairlines */}
       <section aria-label="Usage allowance" className="grid grid-cols-1 sm:grid-cols-3 border-b border-[var(--line)]">
         <div className="py-6 pr-6 sm:border-r border-[var(--line)]">
-          <p className="text-[clamp(34px,4vw,44px)] font-normal leading-none text-[var(--olive)] tabular-nums">
+          <p className="text-[clamp(28px,3.2vw,36px)] font-normal leading-none text-[var(--olive)] tabular-nums">
             {analysesLimit >= 9999 ? "Unlimited" : Math.max(0, analysesLimit - analysesUsed)}
           </p>
           <p className="mt-3 text-sm text-[var(--text-secondary)]">
@@ -164,7 +153,7 @@ export default function HomeWorkspacePage() {
           </div>
         </div>
         <div className="py-6 sm:px-6 sm:border-r border-[var(--line)] border-t sm:border-t-0">
-          <p className="text-[clamp(34px,4vw,44px)] font-normal leading-none text-[var(--olive)] tabular-nums">
+          <p className="text-[clamp(28px,3.2vw,36px)] font-normal leading-none text-[var(--olive)] tabular-nums">
             {chatsLimit >= 9999 ? "Unlimited" : Math.max(0, chatsLimit - chatsUsed)}
           </p>
           <p className="mt-3 text-sm text-[var(--text-secondary)]">
@@ -176,7 +165,7 @@ export default function HomeWorkspacePage() {
           </div>
         </div>
         <div className="py-6 sm:pl-6 border-t sm:border-t-0 border-[var(--line)]">
-          <p className="text-[clamp(34px,4vw,44px)] font-normal leading-none text-[var(--olive)] tabular-nums">
+          <p className="text-[clamp(28px,3.2vw,36px)] font-normal leading-none text-[var(--olive)] tabular-nums">
             {mattersCount}
           </p>
           <p className="mt-3 text-sm text-[var(--text-secondary)]">
@@ -189,19 +178,19 @@ export default function HomeWorkspacePage() {
       </section>
 
       {/* Recent work as an index, not cards */}
-      <form action="/chat" method="get" className="flex flex-col sm:flex-row gap-3 py-8" role="search">
+      <form action="/chat" method="get" className="flex flex-col sm:flex-row gap-3 py-5" role="search">
           <label className="sr-only" htmlFor="dashboard-ask">Ask Copilot anything</label>
           <input id="dashboard-ask" name="q" placeholder="Ask Copilot anything about a contract or law" className="flex-1 min-h-[54px] rounded-full border-[1.5px] border-[var(--line-strong)] bg-[var(--surface)] px-5 text-[16px] text-[var(--text)]" />
           <button type="submit" className="cta-primary">Ask</button>
         </form>
-        <section aria-label="Start" className="grid grid-cols-1 md:grid-cols-2 gap-5 py-7">
+        <section aria-label="Start" className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
           <Link href="/analyze" className="feature-card feature-card-primary block">
-            <h2 className="text-[23px] font-medium">Analyze a document</h2>
+            <h2 className="text-[21px] font-medium">Analyze a document</h2>
             <p className="text-[16px] text-[var(--text-secondary)] mt-2">Upload or paste a contract and see risky clauses in plain language.</p>
             <span className="cta-primary mt-5">Start analysis</span>
           </Link>
           <Link href="/chat" className="feature-card feature-card-primary block">
-            <h2 className="text-[23px] font-medium">Ask Copilot</h2>
+            <h2 className="text-[21px] font-medium">Ask Copilot</h2>
             <p className="text-[16px] text-[var(--text-secondary)] mt-2">Ask a legal question and get the relevant law named in the answer.</p>
             <span className="cta-primary mt-5">Open Copilot</span>
           </Link>

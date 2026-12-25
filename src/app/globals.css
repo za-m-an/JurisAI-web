@@ -92,8 +92,8 @@
     background-color: var(--bg);
     color: var(--text);
     font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.55;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -224,7 +224,7 @@
 
 
 /* ---- Shanta-style editorial system (Juris AI adaptation) ---- */
-.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:15px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:13.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--olive)}
 
 .display{font-weight:300;letter-spacing:-.03em;line-height:1.02}
 .hairline-t{border-top:1px solid var(--line)}
@@ -268,8 +268,8 @@
 .pulse-line{transform-origin:left;animation:juris-pulse-line 1.8s var(--ease-in-out) infinite}
 @media (prefers-reduced-motion: reduce){.loading-line,.pulse-line{animation:none!important}}
 /* Big quiet page titles, Shanta display scale */
-.page-title{font-weight:400;letter-spacing:-.02em;line-height:1.08;font-size:clamp(30px,4vw,46px)}
-.section-title{font-weight:400;letter-spacing:-.015em;line-height:1.15;font-size:clamp(24px,3vw,34px)}
+.page-title{font-weight:400;letter-spacing:-.02em;line-height:1.08;font-size:clamp(27px,3.4vw,38px)}
+.section-title{font-weight:400;letter-spacing:-.015em;line-height:1.15;font-size:clamp(22px,2.6vw,30px)}
 /* Underline text fields (search / composer) */
 .field-line{background:transparent;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;outline:none;transition:border-color var(--duration-micro) var(--ease-out)}
 .field-line:focus{border-bottom-color:var(--olive)}
@@ -346,15 +346,15 @@ html, body { overflow-x: clip; max-width: 100%; }
 img, video { max-width: 100%; }
 
 /* Appropriate readable scale: smaller than previous, still legible. */
-.text-xs,.text-\[11px\],.text-\[12px\]{font-size:15px!important;line-height:1.5!important}
-.text-sm,.text-\[13px\],.text-\[14px\]{font-size:16px!important;line-height:1.55!important}
-.text-base,.text-\[15px\],.text-\[16px\]{font-size:17px!important;line-height:1.6!important}
-.text-lg{font-size:18px!important;line-height:1.55!important}
+.text-xs,.text-\[11px\],.text-\[12px\]{font-size:13.5px!important;line-height:1.45!important}
+.text-sm,.text-\[13px\],.text-\[14px\]{font-size:15px!important;line-height:1.5!important}
+.text-base,.text-\[15px\],.text-\[16px\]{font-size:16px!important;line-height:1.55!important}
+.text-lg{font-size:17px!important;line-height:1.5!important}
 button{min-height:48px}
 input,select,textarea{min-height:48px;font-size:16px}
-.cta-primary{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:.8rem 1.4rem;border-radius:999px;background:var(--brass);color:var(--brass-text);font-size:17px;font-weight:600;line-height:1.2;box-shadow:0 10px 26px var(--shadow);transition:transform var(--duration-ui) var(--ease-out),background-color var(--duration-micro) var(--ease-out);text-align:center}
+.cta-primary{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:.8rem 1.4rem;border-radius:999px;background:var(--brass);color:var(--brass-text);font-size:16px;font-weight:600;line-height:1.2;box-shadow:0 10px 26px var(--shadow);transition:transform var(--duration-ui) var(--ease-out),background-color var(--duration-micro) var(--ease-out);text-align:center}
 .cta-primary:hover{background:var(--action-hover);transform:translateY(-2px)}
-.cta-secondary{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:.8rem 1.35rem;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--text);font-size:17px;text-align:center;font-weight:500;line-height:1.2}
+.cta-secondary{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:.8rem 1.35rem;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--text);font-size:16px;text-align:center;font-weight:500;line-height:1.2}
 .cta-secondary:hover{background:var(--surface-hover)}
 .feature-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem;min-height:100%;min-width:0;overflow-wrap:anywhere}
 .feature-card-primary{border:2px solid var(--brass);background:var(--surface-raised)}
@@ -372,7 +372,7 @@ input,select,textarea{min-height:48px;font-size:16px}
 .door-card:hover{transform:translateY(-1px);background:var(--surface-hover)}
 .door-filled{background:var(--brass);color:var(--brass-text);border-color:var(--brass)}
 .door-filled:hover{background:var(--action-hover)}
-.quiet-row{display:flex;align-items:center;gap:.8rem;min-height:50px;padding:.65rem .8rem;border-radius:12px;color:var(--text);font-size:16.5px;min-width:0}
+.quiet-row{display:flex;align-items:center;gap:.8rem;min-height:48px;padding:.6rem .8rem;border-radius:12px;color:var(--text);font-size:15.5px;min-width:0}
 .quiet-row:hover,.quiet-row[data-active="true"]{background:var(--surface-hover)}
 @keyframes juris-drawer{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 .drawer-in{animation:juris-drawer 300ms var(--ease-out) both}
