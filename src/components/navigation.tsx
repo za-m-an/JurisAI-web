@@ -12,7 +12,6 @@ interface Recent { id:string; title:string; href:string; kind:string; }
 export default function Navigation(){
  const pathname=usePathname(); const router=useRouter();
  const {preference,resolved,setPreference,toggleThemeAt}=useTheme();
- const [language,setLanguage]=useState<"en"|"bn">("en");
  const [user,setUser]=useState<UserProfile|null>(null);
  const [open,setOpen]=useState(false); const [signingOut,setSigningOut]=useState(false);
  const [loading,setLoading]=useState(true); const [recent,setRecent]=useState<Recent[]>([]);
@@ -32,11 +31,8 @@ export default function Navigation(){
   }).catch(()=>{if(a)setUser(null)}).finally(()=>{if(a)setLoading(false)});
   return ()=>{a=false}; },[pathname,isConsole]);
 
- useEffect(()=>{try{const s=localStorage.getItem("juris-lang"); if(s==="bn"||s==="en")setLanguage(s); const c=localStorage.getItem("juris-rail"); if(c==="1")setCollapsed(true);}catch{}},[]);
- useEffect(()=>{if(user?.language)setLanguage(user.language)},[user?.language]);
+ useEffect(()=>{document.documentElement.lang="en";try{const c=localStorage.getItem("juris-rail"); if(c==="1")setCollapsed(true);}catch{}},[]);
  useEffect(()=>{document.documentElement.style.setProperty("--rail",collapsed?"76px":"340px")},[collapsed]);
- async function changeLanguage(next:"en"|"bn"){setLanguage(next);document.documentElement.lang=next;try{localStorage.setItem("juris-lang",next)}catch{}
-  if(user){try{await fetch("/api/account",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({language:next})})}catch{}}}
  const close=useCallback(()=>{setOpen(false);menuRef.current?.focus();},[]);
  useEffect(()=>{ if(!open)return; closeRef.current?.focus(); const prev=document.body.style.overflow; document.body.style.overflow="hidden";
   const onKey=(e:KeyboardEvent)=>{ if(e.key==="Escape")close();
@@ -94,13 +90,6 @@ export default function Navigation(){
     </div>)}
    <div className={`mt-auto grid gap-4 border-t border-[var(--line)] pt-5 ${collapsed&&!inDrawer?"w-full":""}`}>
     {(!collapsed||inDrawer)&&<>
-     <div>
-      <p className="mb-2 text-[15px] font-semibold text-[var(--text-muted)]">Language</p>
-      <div className="grid grid-cols-2 rounded-full border border-[var(--line)] p-1" role="group" aria-label="Language">
-       <button type="button" onClick={()=>changeLanguage("en")} aria-pressed={language==="en"} className={`rounded-full px-3 text-[15px] font-semibold ${language==="en"?"bg-[var(--brass)] text-[var(--brass-text)]":""}`}>English</button>
-       <button type="button" onClick={()=>changeLanguage("bn")} aria-pressed={language==="bn"} className={`rounded-full px-3 text-[15px] font-semibold ${language==="bn"?"bg-[var(--brass)] text-[var(--brass-text)]":""}`}>বাংলা</button>
-      </div>
-     </div>
      <div>
       <p className="mb-2 text-[15px] font-semibold text-[var(--text-muted)]">Appearance</p>
       <div className="grid grid-cols-3 rounded-full border border-[var(--line)] p-1" role="radiogroup" aria-label="Appearance">

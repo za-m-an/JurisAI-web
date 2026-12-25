@@ -52,16 +52,8 @@ export default function SettingsHubPage() {
       current: user?.fullName || "Manage profile",
     },
     {
-      href: "/settings/language",
-      num: "02",
-      tag: "Localization",
-      title: "Language & Regional Format",
-      desc: "Switch application language (English / বাংলা) and regional legal formatting preferences.",
-      current: user?.language === "bn" ? "বাংলা (Bengali)" : "English",
-    },
-    {
       href: "/settings/subscription",
-      num: "03",
+      num: "02",
       tag: "Plan & Billing",
       title: "Subscription & Tier",
       desc: "Review monthly document allowance, upgrade your legal tier, or manage plan limits.",
@@ -69,7 +61,7 @@ export default function SettingsHubPage() {
     },
     {
       href: "/settings/security",
-      num: "04",
+      num: "03",
       tag: "Account Security",
       title: "Password & Account Control",
       desc: "Update your password, revoke all active browser sessions, or permanently delete your account.",
@@ -121,7 +113,7 @@ export default function SettingsHubPage() {
         <span className="eyebrow">Preferences</span>
         <h1 className="display text-[clamp(36px,5vw,64px)] text-[var(--text)]">Account settings.</h1>
         <p className="text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
-          Appearance, profile, language, subscription, and account security , 
+          Appearance, profile, subscription, and account security, 
           arranged as one quiet index.
         </p>
         {user && (
