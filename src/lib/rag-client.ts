@@ -1,4 +1,5 @@
 import { decryptSecret } from "./crypto";
+import { trimContractByPriority } from "./clause-trim";
 import { ensureMigrated, query } from "./db";
 
 export interface RagContextItem {
@@ -397,11 +398,11 @@ export async function ragAnalyze(params: {
   const optimize = await isTokenOptimizationEnabled();
   const payload = { ...params };
   if (optimize && payload.document_text) {
-    payload.document_text = payload.document_text
+    const normalized = payload.document_text
       .replace(/[ \t]+/g, " ")
       .replace(/\n{3,}/g, "\n\n")
-      .trim()
-      .slice(0, 40_000);
+      .trim();
+    payload.document_text = trimContractByPriority(normalized, 40_000);
   }
   return ragFetch<RagAnalyzeResponse>("/analyze", {
     method: "POST",
