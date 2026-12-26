@@ -329,11 +329,17 @@ async function ragFetch<T>(
       );
     }
     if (response.status === 503) {
+      let detail = "";
+      try {
+        const body = await response.clone().json();
+        detail = String(body?.message || body?.error || "").slice(0, 500);
+      } catch {}
+      console.error("RAG 503 llm_unavailable", path, detail);
       throw new RagClientError(
         503,
         "llm_unavailable",
         "AI model temporarily unavailable",
-        "AI model temporarily unavailable"
+        detail || "AI model temporarily unavailable"
       );
     }
     if (response.status === 413) {
