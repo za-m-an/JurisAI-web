@@ -5,6 +5,7 @@ import bcrypt from "bcryptjs";
 import * as jose from "jose";
 import { NextRequest } from "next/server";
 import { ensureMigrated, query } from "./db";
+import { getClientIpFromHeaders } from "./client-ip";
 
 export const SESSION_COOKIE_NAME = "juris_session";
 const DEV_SECRET_PATH = path.resolve(process.cwd(), ".data", "dev-secret");
@@ -257,7 +258,6 @@ export function verifyCsrfOrigin(req: NextRequest | Request): void {
 }
 
 export function getClientIp(req: NextRequest | Request): string {
-  const xff = req.headers.get("x-forwarded-for");
-  if (xff) return xff.split(",")[0].trim();
-  return req.headers.get("x-real-ip") || "127.0.0.1";
+  const platformIp = (req as NextRequest).ip ?? null;
+  return getClientIpFromHeaders(req.headers, platformIp);
 }

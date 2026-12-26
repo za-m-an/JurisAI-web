@@ -23,31 +23,29 @@ export async function checkRateLimit(params: {
   const now = new Date();
   const windowStartCutoff = new Date(now.getTime() - params.windowSeconds * 1000);
 
-  const existing = await query<{ key: string; window_start: string | Date; count: number }>(
-    "SELECT key, window_start, count FROM rate_limits WHERE key = $1",
-    [params.key]
+  // Single atomic upsert: concurrent requests cannot slip past the limit
+  // between a separate read and write. An expired window resets to 1,
+  // otherwise the count increments and the original window start is kept.
+  const result = await query<{ count: number; window_start: string | Date }>(
+    `INSERT INTO rate_limits (key, window_start, count)
+     VALUES ($1, $2, 1)
+     ON CONFLICT (key) DO UPDATE SET
+       window_start = CASE
+         WHEN rate_limits.window_start < $3 THEN EXCLUDED.window_start
+         ELSE rate_limits.window_start
+       END,
+       count = CASE
+         WHEN rate_limits.window_start < $3 THEN 1
+         ELSE rate_limits.count + 1
+       END
+     RETURNING count, window_start`,
+    [params.key, now.toISOString(), windowStartCutoff.toISOString()]
   );
 
-  if (existing.rows.length === 0) {
-    await query(
-      "INSERT INTO rate_limits (key, window_start, count) VALUES ($1, $2, 1) ON CONFLICT (key) DO UPDATE SET window_start = $2, count = 1",
-      [params.key, now.toISOString()]
-    );
-    return;
-  }
-
-  const row = existing.rows[0];
-  const windowStart = new Date(row.window_start);
-  if (windowStart < windowStartCutoff) {
-    await query("UPDATE rate_limits SET window_start = $2, count = 1 WHERE key = $1", [
-      params.key,
-      now.toISOString(),
-    ]);
-    return;
-  }
-
+  const row = result.rows[0];
   const currentCount = Number(row.count);
-  if (currentCount >= params.limit) {
+  if (currentCount > params.limit) {
+    const windowStart = new Date(row.window_start);
     const elapsedSec = (now.getTime() - windowStart.getTime()) / 1000;
     const retryAfter = Math.max(1, Math.ceil(params.windowSeconds - elapsedSec));
     await logAudit({
@@ -59,6 +57,4 @@ export async function checkRateLimit(params: {
     });
     throw new RateLimitError("Too many requests. Please try again later.", retryAfter);
   }
-
-  await query("UPDATE rate_limits SET count = count + 1 WHERE key = $1", [params.key]);
 }

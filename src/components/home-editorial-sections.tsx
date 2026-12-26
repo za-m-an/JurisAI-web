@@ -239,6 +239,8 @@ export function JurisdictionCounselDiscovery() {
   useEffect(() => {
     let active = true;
     setLoadingRegion(true);
+    setLiveFirms(null);
+    setTotalInRegion(null);
     fetch(`/api/law-firms?public=1&region=${region}&limit=3`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
@@ -275,9 +277,11 @@ export function JurisdictionCounselDiscovery() {
             <div className="flex items-center gap-3">
               
               <span className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--olive)] font-medium">
-                {totalInRegion
-                  ? `Regional counsel directory · ${totalInRegion} chambers in ${region}`
-                  : "Regional counsel directory"}
+                {loadingRegion
+                  ? "Regional counsel directory · Loading chambers"
+                  : totalInRegion
+                    ? `Regional counsel directory · ${totalInRegion} chambers in ${region}`
+                    : "Regional counsel directory"}
               </span>
             </div>
             <h2 className="text-[clamp(26px,3.4vw,38px)] font-normal text-[var(--text)] leading-[1.06]">
@@ -312,8 +316,8 @@ export function JurisdictionCounselDiscovery() {
         </div>
 
         {loadingRegion ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6" aria-busy="true">
-            {[1, 2, 3, 4].map((n) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" aria-busy="true">
+            {[1, 2, 3].map((n) => (
               <div
                 key={n}
                 className="bg-[var(--surface)] border border-[var(--line)] rounded-[16px] p-6 sm:p-7 space-y-4 animate-pulse"
@@ -326,7 +330,7 @@ export function JurisdictionCounselDiscovery() {
           </div>
         ) : liveFirms && liveFirms.length > 0 ? (
           <div className="space-y-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {liveFirms.map((firm) => (
                 <div
                   key={firm.id}
@@ -346,8 +350,8 @@ export function JurisdictionCounselDiscovery() {
                     {firm.recentNews || "Commercial & statutory representation."}
                   </p>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--line)]">
-                    <div className="flex flex-wrap gap-1.5">
+                  <div className="mt-auto flex w-full flex-col items-start gap-4 pt-4 border-t border-[var(--line)]">
+                    <div className="flex min-h-[52px] flex-wrap content-start gap-1.5">
                       {firm.specialties.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
@@ -401,8 +405,8 @@ export function JurisdictionCounselDiscovery() {
 
                 <p className="text-base text-[var(--text-secondary)] leading-relaxed">{firm.positioning}</p>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--line)]">
-                  <div className="flex flex-wrap gap-1.5">
+                <div className="mt-auto flex w-full flex-col items-start gap-4 pt-4 border-t border-[var(--line)]">
+                  <div className="flex min-h-[52px] flex-wrap content-start gap-1.5">
                     {firm.practice.map((tag) => (
                       <span
                         key={tag}

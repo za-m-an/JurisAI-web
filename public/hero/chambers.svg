@@ -6,5 +6,5 @@
 <path d="M180 620V300l300-170 300 170v320" fill="none" stroke="#C9A227" stroke-width="5"/>
 <path d="M255 620V365M390 620V365M525 620V365M660 620V365" stroke="#F0E7D3" stroke-width="22" stroke-linecap="round"/>
 <rect x="150" y="620" width="660" height="22" rx="11" fill="#C9A227"/>
-<text x="300" y="245" font-family="Poppins,Arial" font-size="36" fill="#F0E7D3">109 chambers</text>
-<text x="345" y="292" font-family="Poppins,Arial" font-size="24" fill="#A9C2B2">Find human counsel</text></svg>
+<text x="480" y="252" text-anchor="middle" font-family="Poppins,Arial" font-size="32" fill="#F0E7D3">109 chambers</text>
+<text x="480" y="296" text-anchor="middle" font-family="Poppins,Arial" font-size="22" fill="#A9C2B2">Find human counsel</text></svg>

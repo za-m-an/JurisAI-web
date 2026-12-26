@@ -9,6 +9,7 @@ const nextConfig = {
       { source: "/analyzer", destination: "/analyze", permanent: true },
       { source: "/law-firms", destination: "/lawyers", permanent: true },
       { source: "/chambers", destination: "/dashboard", permanent: true },
+      { source: "/copilot", destination: "/chat", permanent: true },
     ];
   },
   async headers() {

@@ -129,7 +129,7 @@ export default function Navigation(){
     ):(!loading&&(
      <div className="grid gap-2">
       <Link href="/register" className="cta-primary w-full">Get started free</Link>
-      <Link href="/login" className="cta-secondary w-full">Sign in</Link>
+      {pathname!=="/login"&&<Link href="/login" className="cta-secondary w-full">Sign in</Link>}
      </div>))}
     <p className="text-[15px] leading-relaxed text-[var(--text-muted)] [@media(max-height:980px)]:hidden">Legal information, not legal advice. A qualified lawyer should review important decisions.</p>
    </div>
@@ -147,7 +147,7 @@ export default function Navigation(){
     </div>
     <div className="flex shrink-0 items-center gap-2 sm:gap-4">
      <button type="button" onClick={e=>toggleThemeAt(e.clientX,e.clientY)} aria-label={`Switch to ${resolved==="dark"?"light":"dark"} theme`} aria-pressed={resolved==="dark"} className="grid h-11 w-11 place-items-center rounded-full border-[1.5px] border-[var(--brass)] bg-[var(--surface)]/95 text-[18px] text-[var(--brass)] shadow-[0_8px_28px_var(--shadow)]">{resolved==="dark"?"☀":"☾"}</button>
-     {!loading&&!user&&<Link href="/login" className="inline-flex min-h-[48px] items-center px-2 text-[16px] font-medium hover:text-[var(--brass)]">Sign in</Link>}
+     {!loading&&!user&&pathname!=="/login"&&<Link href="/login" className="inline-flex min-h-[48px] items-center px-2 text-[16px] font-medium hover:text-[var(--brass)]">Sign in</Link>}
      {!loading&&user&&<Link href="/settings/profile" aria-label="Profile" title="Profile" className="ml-1 shrink-0">{user.avatarUrl?<img src={user.avatarUrl} alt="" className="h-11 w-11 rounded-full object-cover"/>:<span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-full bg-[var(--surface-selected)] text-[15px] font-semibold">{initials}</span>}</Link>}
     </div>
    </div>

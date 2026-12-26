@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as jose from "jose";
+import { getClientIpFromHeaders, isIpAllowed } from "./lib/client-ip";
 
 const SESSION_COOKIE_NAME = "juris_session";
 const ADMIN_SESSION_COOKIE_NAME = "juris_admin_session";
@@ -61,24 +62,6 @@ function return404(req: NextRequest, isApi = false): NextResponse {
   return resp;
 }
 
-function isIpAllowed(clientIp: string, allowedListStr: string): boolean {
-  const allowed = allowedListStr.split(",").map((s) => s.trim()).filter(Boolean);
-  if (allowed.length === 0) return true;
-  for (const item of allowed) {
-    if (item === clientIp || clientIp === "127.0.0.1" || clientIp === "::1") return true;
-    if (item.includes("/")) {
-      const [subnet, bitsStr] = item.split("/");
-      const bits = parseInt(bitsStr, 10);
-      const subParts = subnet.split(".");
-      const ipParts = clientIp.split(".");
-      if (bits === 24 && subParts.slice(0, 3).join(".") === ipParts.slice(0, 3).join(".")) return true;
-      if (bits === 16 && subParts.slice(0, 2).join(".") === ipParts.slice(0, 2).join(".")) return true;
-      if (bits === 8 && subParts[0] === ipParts[0]) return true;
-    }
-  }
-  return false;
-}
-
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const isApi = pathname.startsWith("/api/");
@@ -133,9 +116,9 @@ export async function middleware(req: NextRequest) {
     process.env.ADMIN_ALLOWED_IPS &&
     (pathname.startsWith("/console") || pathname.startsWith("/api/console"))
   ) {
-    const xff = req.headers.get("x-forwarded-for");
-    const clientIp = (xff ? xff.split(",")[0].trim() : req.ip) || "127.0.0.1";
-    if (!isIpAllowed(clientIp, process.env.ADMIN_ALLOWED_IPS)) {
+    const clientIp = getClientIpFromHeaders(req.headers, req.ip);
+    const allowLocalhost = process.env.NODE_ENV === "development";
+    if (!isIpAllowed(clientIp, process.env.ADMIN_ALLOWED_IPS, { allowLocalhost })) {
       return return404(req, isApi);
     }
   }
@@ -164,23 +147,16 @@ export async function middleware(req: NextRequest) {
 
     try {
       const secret = getEdgeJwtSecret();
-      if (secret) {
-        const { payload } = await jose.jwtVerify(adminToken, secret, {
-          algorithms: ["HS256"],
-          audience: ADMIN_AUDIENCE,
-        });
-        if (payload.role !== "admin") {
-          return return404(req, isApi);
-        }
-      } else {
-        const decoded = jose.decodeJwt(adminToken);
-        if (
-          decoded.aud !== ADMIN_AUDIENCE ||
-          decoded.role !== "admin" ||
-          (decoded.exp && decoded.exp * 1000 < Date.now())
-        ) {
-          return return404(req, isApi);
-        }
+      if (!secret) {
+        // Fail closed: never trust an unverified token for the console gate.
+        return return404(req, isApi);
+      }
+      const { payload } = await jose.jwtVerify(adminToken, secret, {
+        algorithms: ["HS256"],
+        audience: ADMIN_AUDIENCE,
+      });
+      if (payload.role !== "admin") {
+        return return404(req, isApi);
       }
 
       const resp = nextWithCsp();
@@ -207,20 +183,14 @@ export async function middleware(req: NextRequest) {
 
     try {
       const secret = getEdgeJwtSecret();
-      if (secret) {
-        const { payload } = await jose.jwtVerify(token, secret, { algorithms: ["HS256"] });
-        // Console token must NOT authorize user portal
-        if (payload.aud === ADMIN_AUDIENCE) {
-          throw new Error("Admin token rejected on public routes");
-        }
-      } else {
-        const decoded = jose.decodeJwt(token);
-        if (
-          decoded.aud === ADMIN_AUDIENCE ||
-          (decoded.exp && decoded.exp * 1000 < Date.now())
-        ) {
-          throw new Error("Token expired or invalid audience");
-        }
+      if (!secret) {
+        // Fail closed: never trust an unverified token for protected routes.
+        throw new Error("JWT_SECRET is not configured");
+      }
+      const { payload } = await jose.jwtVerify(token, secret, { algorithms: ["HS256"] });
+      // Console token must NOT authorize user portal
+      if (payload.aud === ADMIN_AUDIENCE) {
+        throw new Error("Admin token rejected on public routes");
       }
       return nextWithCsp();
     } catch {
